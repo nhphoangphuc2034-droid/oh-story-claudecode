@@ -17,3 +17,7 @@ __pycache__/
 
 # 第三方原作正文不入库：拆文 demo 只收录我们生成的分析产物
 demo/拆文库/盘龙/原文/
+dist/
+build/
+*.log
+.env
