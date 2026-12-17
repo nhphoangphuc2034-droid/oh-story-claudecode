@@ -1,0 +1,31 @@
+# localization-allowlist.txt — các literal Hán được phép còn lại trong tập quét của scripts/check-vi-cjk.py
+# Định dạng: mỗi dòng là literal<TAB>lý do. Dòng bắt đầu bằng # là chú thích; dòng trống bị bỏ qua.
+# Literal là chuỗi thường (substring, không phải regex). Chỉ liệt kê path-literal/hợp đồng dữ liệu
+# bất biến theo quyết định 5 của spec và đường dẫn demo bất biến theo quyết định 2 — không liệt kê Hán phổ thông.
+# Chốt ở batch B1; danh sách đầy đủ từ code sẽ được duyệt lại ở B2.
+正文/	Đường dẫn thư mục văn bản chính là hợp đồng dữ liệu bất biến (quyết định 5).
+追踪/	Thư mục trạng thái/truy vết là hợp đồng dữ liệu bất biến (quyết định 5).
+追踪/上下文.md	Tệp ngữ cảnh truy vết là hợp đồng dữ liệu bất biến (quyết định 5).
+拆文库/	Thư mục thư viện phân tích đối chiếu là literal đường dẫn bất biến, bao phủ cả 拆文库/对标 (quyết định 5).
+状态修订：	Khớp trạng thái sửa đổi là nhãn hợp đồng dữ liệu trong tệp truy vết (quyết định 5).
+第N章	Mẫu tên chương dạng placeholder schema 第N章 là hợp đồng đặt tên bất biến (quyết định 5).
+第{N}章	Mẫu tên chương dạng placeholder schema 第{N}章 là hợp đồng đặt tên bất biến (quyết định 5).
+第XXX章	Mẫu tên chương dạng placeholder schema 第XXX章 là hợp đồng đặt tên bất biến (quyết định 5).
+第NNN章	Mẫu tên chương dạng placeholder schema 第NNN章 là hợp đồng đặt tên bất biến (quyết định 5).
+第X章	Mẫu tên chương dạng placeholder schema 第X章 là hợp đồng đặt tên bất biến (quyết định 5).
+第A-B章	Mẫu tên chương dạng placeholder khoảng chương là hợp đồng đặt tên bất biến (quyết định 5).
+第几章	Mẫu tên chương dạng placeholder là hợp đồng đặt tên bất biến (quyết định 5).
+demo/长篇/让你管账号，你高燃混剪炸全网/追踪/上下文.md	Đường dẫn demo bất biến: cấu trúc demo được neo cứng bởi lint-repo.py và current-contract (quyết định 2); README liên kết tới tệp này.
+demo/长篇/让你管账号，你高燃混剪炸全网/正文/第022章_他没回来.md	Đường dẫn demo bất biến theo neo cứng ở trên; README liên kết tới tệp này.
+demo/长篇/让你管账号，你高燃混剪炸全网/大纲/细纲_第022章.md	Đường dẫn demo bất biến theo neo cứng ở trên; README liên kết tới tệp này.
+demo/长篇/让你管账号，你高燃混剪炸全网/设定/角色/韩树生.md	Đường dẫn demo bất biến theo neo cứng ở trên; README liên kết tới tệp này.
+demo/长篇/让你管账号，你高燃混剪炸全网/追踪/逐章记录/第022章.md	Đường dẫn demo bất biến theo neo cứng ở trên; README liên kết tới tệp này.
+demo/拆文库/盘龙/拆文报告.md	Đường dẫn demo bất biến theo neo cứng ở trên; README liên kết tới tệp này.
+demo/拆文库/曾将爱意私藏/	Đường dẫn thư mục demo bất biến theo neo cứng ở trên; README liên kết tới thư mục này.
+demo/去AI味对照/README.md	Đường dẫn demo bất biến theo neo cứng ở trên; README liên kết tới tệp này.
+demo/封面-剑道独尊.png	Đường dẫn ảnh bìa demo bất biến theo neo cứng ở trên; README nhúng ảnh này.
+正文/第022章_他没回来.md	Tên tệp demo bất biến dùng làm văn bản hiển thị liên kết trong README (đường dẫn demo neo cứng, quyết định 2).
+大纲/细纲_第022章.md	Tên tệp demo bất biến dùng làm văn bản hiển thị liên kết trong README (đường dẫn demo neo cứng, quyết định 2).
+设定/角色/韩树生.md	Tên tệp demo bất biến dùng làm văn bản hiển thị liên kết trong README (đường dẫn demo neo cứng, quyết định 2).
+追踪/逐章记录/第022章.md	Tên tệp demo bất biến dùng làm văn bản hiển thị liên kết trong README (đường dẫn demo neo cứng, quyết định 2).
+demo/去AI味对照/	Thư mục demo bất biến dùng làm văn bản hiển thị liên kết trong README (đường dẫn demo neo cứng, quyết định 2).

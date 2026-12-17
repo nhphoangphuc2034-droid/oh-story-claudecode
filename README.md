@@ -5,17 +5,17 @@
 <h1 align="center">Oh Story</h1>
 
 <p align="center">
-  <b>网文写作 skill 包：扫榜、拆文、写作、去AI味、封面图一套流程，装进你正在用的编程 Agent。</b>
+  <b>Bộ kỹ năng viết tiểu thuyết mạng: quét bảng xếp hạng, phân tích tác phẩm, viết truyện, khử mùi AI, ảnh bìa — trọn một quy trình, lắp vào coding Agent bạn đang dùng.</b>
 </p>
 
 <p align="center">
-  <a href="https://zenstory.ai/zh/oh-story"><b>项目主页</b></a>
+  <a href="https://zenstory.ai/zh/oh-story"><b>Trang chủ dự án</b></a>
   &nbsp;·&nbsp;
-  <a href="https://app.zenstory.ai/?utm_source=gh-oh-story&utm_medium=readme"><b>在线写作工作台</b></a>
+  <a href="https://app.zenstory.ai/?utm_source=gh-oh-story&utm_medium=readme"><b>Bàn làm việc viết trực tuyến</b></a>
   &nbsp;·&nbsp;
-  <a href="#安装"><b>安装</b></a>
+  <a href="#cài-đặt"><b>Cài đặt</b></a>
   &nbsp;·&nbsp;
-  <a href="#常见问题"><b>常见问题</b></a>
+  <a href="#câu-hỏi-thường-gặp"><b>Câu hỏi thường gặp</b></a>
   &nbsp;·&nbsp;
   <a href="README_EN.md"><b>English</b></a>
 </p>
@@ -28,173 +28,173 @@
 </p>
 
 <p align="center">
-  <a href="https://t.me/ohstoryclaudecode"><img alt="Telegram 交流群" src="https://img.shields.io/badge/Telegram%20%E4%BA%A4%E6%B5%81%E7%BE%A4-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
+  <a href="https://t.me/ohstoryclaudecode"><img alt="Nhóm giao lưu Telegram" src="https://img.shields.io/badge/Telegram%20%E4%BA%A4%E6%B5%81%E7%BE%A4-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
   <a href="https://github.com/zenstory-ai/oh-story-claudecode/discussions"><img alt="GitHub Discussions" src="https://img.shields.io/badge/GitHub%20Discussions-181717?style=for-the-badge&logo=github&logoColor=white"></a>
 </p>
 
-## 这是什么
+## Đây là gì
 
-Oh Story 覆盖长篇与短篇网文全流程：**扫榜选材 → 拆解爆款 → 搭大纲写正文 → 去AI味 → 生成封面图**。它以 14 个 skill 的形式装进你正在用的编程 Agent，直接复用该工具的模型。
+Oh Story bao phủ toàn bộ quy trình tiểu thuyết mạng dài kỳ và ngắn kỳ: **quét bảng chọn đề tài → phân tích tác phẩm nổi bật → dựng cương viết chính văn → khử mùi AI → tạo ảnh bìa**. Nó được lắp vào coding Agent bạn đang dùng dưới dạng 14 skill, dùng trực tiếp mô hình của công cụ đó. Đây là bản dịch tiếng Việt từ kho zenstory-ai/oh-story-claudecode (MIT).
 
-- **用文件系统当记忆** — 设定、大纲、正文、追踪分目录保存，追踪数据统一记在 `追踪/_tracking-state.json` 里，自动生成状态卡、伏笔清单、角色状态与「作者真相 / 读者已知」双时间线；压缩上下文或换新会话后照样从文件接着写。
-- **7 个专职角色与读写守卫** — 大纲、正文、一致性检查、人设、考据、书稿检索、拆书抽取各司其职；内置 **62 份五段题材包**（38 长篇 + 24 短篇）按排纲/写正文分节读取，长短篇拆文成果自动带入排纲与正文写作；长篇缺细纲（支持单章与区间细纲）或追踪状态异常时先拦下，上一章未入账等软条件写前提醒，写完自动扫半截断章、大纲词漏入正文与常见 AI 腔（详见[架构与目录说明](docs/architecture.md)、[知识库清单](docs/knowledge-base.md)）。
-- **零依赖 Node.js 18+ 运行时，适配 7 款编程 Agent** — Claude Code · Codex CLI · Google Antigravity · OpenCode · ZCode · OpenClaw · Reasonix；核心检查与五端 hooks 统一基于零依赖 Node.js 18+（Python 3 仅长篇拆文可选人物关系图需要），支持子代理与 hooks 的工具由 `/story-setup` 自动部署，其他能读项目文件的通用 Agent 环境也能按 skill 流程直接用。
-- **面向主流长短篇平台** — 长篇覆盖起点中文网、番茄小说、晋江文学城、七猫小说、刺猬猫；短篇覆盖知乎盐言故事、番茄短篇、七猫短篇、黑岩、点众。
+- **Dùng hệ thống tệp làm bộ nhớ** — bối cảnh, cương, chính văn, truy vết được lưu theo thư mục riêng, dữ liệu truy vết thống nhất ghi trong `追踪/_tracking-state.json`, tự động sinh thẻ trạng thái, danh sách manh mối, trạng thái nhân vật và hai đường thời gian “sự thật của tác giả / điều độc giả đã biết”; sau khi nén ngữ cảnh hoặc đổi phiên mới vẫn tiếp tục viết từ tệp được.
+- **7 vai trò chuyên trách và lớp bảo vệ đọc-ghi** — cương, chính văn, kiểm tra nhất quán, dựng nhân vật, tra cứu tư liệu, truy xuất bản thảo, trích xuất phân tích sách mỗi người một việc; tích hợp sẵn **62 gói đề tài năm đoạn** (38 dài kỳ + 24 ngắn kỳ) đọc theo phân đoạn dựng cương/viết chính văn, thành quả phân tích dài ngắn kỳ tự động mang vào dựng cương và viết chính văn; dài kỳ thiếu cương chi tiết (hỗ trợ cương một chương và cương theo khoảng chương) hoặc trạng thái truy vết bất thường thì trước tiên chặn lại, chương trước chưa vào sổ và các điều kiện mềm khác nhắc trước khi viết, viết xong tự động quét chương cụt nửa chừng, từ cương lọt vào chính văn và giọng AI thường gặp (chi tiết xem [Giải thích kiến trúc và cấu trúc thư mục](docs/architecture.md), [Danh mục kho kiến thức](docs/knowledge-base.md)).
+- **Runtime Node.js 18+ không phụ thuộc, thích ứng 7 coding Agent** — Claude Code · Codex CLI · Google Antigravity · OpenCode · ZCode · OpenClaw · Reasonix; kiểm tra cốt lõi và hooks năm đầu dùng thống nhất Node.js 18+ không phụ thuộc (Python 3 chỉ tùy chọn cho đồ thị quan hệ nhân vật khi phân tích dài kỳ), các công cụ hỗ trợ subagent và hooks do `/story-setup` tự động triển khai, môi trường Agent thông dụng đọc được tệp dự án cũng có thể dùng trực tiếp theo quy trình skill.
+- **Hướng tới các nền tảng dài ngắn kỳ chủ đạo** — dài kỳ bao phủ Qidian, Fanqie, Jinjiang, Qimao, Ciweimao; ngắn kỳ bao phủ Zhihu YanYan Stories, Fanqie ngắn kỳ, Qimao ngắn kỳ, Heiyan, Dianzhong.
 
-> **套路 = 确定性的情绪满足**
+> **Mô típ = sự thỏa mãn cảm xúc mang tính xác định**
 
-先**扫榜**摸清题材风口、人设与开篇切入点，再**拆文**扒出爆款的黄金三章、爽点节奏与钩子写法，最后用钩子、爽点和期待感搭自己的书。剧情走向由作者拍板，Agent 按敲定的方案推进。
+Trước tiên **quét bảng** nắm bắt xu hướng đề tài, nhân vật và điểm vào mở đầu, rồi **phân tích văn** bóc ra ba chương vàng của tác phẩm nổi bật, nhịp điểm khoái cảm và cách viết móc câu, cuối cùng dùng móc câu, điểm khoái cảm và cảm giác chờ đợi dựng cuốn sách của riêng bạn. Hướng đi cốt truyện do tác giả quyết định, Agent tiến hành theo phương án đã định.
 
-## 安装
+## Cài đặt
 
 ```bash
 npx skills add zenstory-ai/oh-story-claudecode -y -g
 ```
 
-`-g` 全局安装，所有目录可用；去掉 `-g` 只装到当前目录。**更新时重新执行同一条命令即可。**
+`-g` cài toàn cục, mọi thư mục đều dùng được; bỏ `-g` chỉ cài vào thư mục hiện tại. **Khi cập nhật thì chạy lại đúng lệnh này là được.**
 
-也可以直接对编程 Agent 说一句话（支持导入 GitHub 仓库或 skill 的工具都适用，例如 WorkBuddy，见社区写的[开书实操](https://zhuanlan.zhihu.com/p/2087452622655592204)）：
+Cũng có thể trực tiếp nói một câu với coding Agent (các công cụ hỗ trợ nhập kho GitHub hoặc skill đều áp dụng, như WorkBuddy chẳng hạn, xem [thực hành mở sách mới](https://zhuanlan.zhihu.com/p/2087452622655592204) do cộng đồng viết):
 
 ```
-安装这个 skill https://github.com/zenstory-ai/oh-story-claudecode
+Cài đặt skill này https://github.com/zenstory-ai/oh-story-claudecode
 ```
 
-装好后，在写作项目根目录运行 `/story-setup`（Codex 用 `$story-setup`）部署当前工具支持的 hooks、子代理与参考资料，**随后新开会话**。也可在 [ClawHub](https://clawhub.ai/) 查找，发布范围见 [ClawHub 发布清单](.clawhub/publish.json)。
+Cài xong, ở gốc dự án viết chạy `/story-setup` (Codex dùng `$story-setup`) để triển khai hooks, subagent và tài liệu tham khảo mà công cụ hiện tại hỗ trợ, **rồi mở phiên mới**. Cũng có thể tìm trên [ClawHub](https://clawhub.ai/), phạm vi phát hành xem [Danh sách phát hành ClawHub](.clawhub/publish.json).
 
-> 各编程 Agent 的部署差异、已知限制与安装排查（Windows `ENOENT`、Antigravity `agy -p`、旧目录残留等）见 **[部署与安装排查](docs/hosts.md)**。版本记录见 [CHANGELOG.md](CHANGELOG.md) 和 [Releases](https://github.com/zenstory-ai/oh-story-claudecode/releases)，旧项目更新见[升级指南](skills/story-setup/UPGRADING.md)。
+> Khác biệt triển khai của từng coding Agent, hạn chế đã biết và tra lỗi cài đặt (Windows `ENOENT`, Antigravity `agy -p`, thư mục cũ sót lại, v.v.) xem **[Triển khai và tra lỗi cài đặt](docs/hosts.md)**. Nhật ký phiên bản xem [CHANGELOG.md](CHANGELOG.md) và [Releases](https://github.com/zenstory-ai/oh-story-claudecode/releases), dự án cũ cập nhật xem [Hướng dẫn nâng cấp](skills/story-setup/UPGRADING.md).
 
-## 看看实际效果
+## Xem hiệu quả thực tế
 
-以下示例均来自 skill 真实运行产出（外加一段专门构造的 AI 腔反例），完整文件见 **[demo/](demo/README.md)**。
+Các ví dụ dưới đây đều đến từ sản phẩm chạy thật của skill (cộng thêm một ví dụ ngược giọng AI được dựng chuyên biệt), tệp đầy đủ xem **[demo/](demo/README.md)**.
 
-### 续写状态卡：连载几百章不崩盘
+### Thẻ trạng thái tiếp nối: liên tải mấy trăm chương không vỡ vỡ
 
-以作者自己的长篇为例：先用 `/story-import` 导入前 20 章并续写到第 21 章，开写第 22 章前的 `追踪/上下文.md` 如下。动笔前只挑本章用得上的状态，连同本章细纲、相关设定与出场角色卡交给写手，不把整张状态卡塞进提示词：
+Lấy tác phẩm dài kỳ của chính tác giả làm ví dụ: trước dùng `/story-import` nhập 20 chương đầu và tiếp nối tới chương 21, `追踪/上下文.md` trước khi viết chương 22 như sau. Trước khi động bút chỉ chọn trạng thái dùng đến ở chương này, cùng cương chi tiết chương này, bối cảnh liên quan và thẻ nhân vật xuất hiện giao cho người viết, không nhồi cả tấm thẻ trạng thái vào gợi ý:
 
 ```markdown
-## 当前位置
-- 当前章：第21章   卷：第一卷·军宣整顿   故事时间：《如愿》点击破亿后的第二天夜里
+## Vị trí hiện tại
+- Chương hiện tại: Chương 21   Quyển: Quyển một · chỉnh đốn tuyên truyền quân sự   Thời gian câu chuyện: Đêm thứ hai sau khi “Ruyuan” vượt một trăm triệu lượt nhấp
 
-## 长期约束
-- 军宣爽点必须通过作品效果、传播数据和围观反应链兑现，不能只靠系统播报。
-- 钟嘉嘉未公开的军方培养安排属于作者真相，正文揭示前不能当成读者已知。
+## Ràng buộc dài hạn
+- Điểm khoái cảm tuyên truyền quân sự phải được thực hiện qua hiệu quả tác phẩm, dữ liệu truyền thông và chuỗi phản ứng người xem, không thể chỉ dựa vào hệ thống phát thanh.
+- Việc sắp xếp bí mật bồi dưỡng quân sự của Zhong Jiajia thuộc sự thật của tác giả, trước khi chính văn tiết lộ thì không thể coi là điều độc giả đã biết.
 
-## 活跃伏笔
-- F054｜谭守义已给邻市地址，江晨定次日上门听故事｜埋第20章｜第22章｜高
-- F057｜谭守义有个讲了五十年没人听全过的故事，内容未揭示｜埋第21章｜第22章｜高
-- F055｜《离别开出花》伴奏已定为任务三作品，只弹过旋律，词未写｜埋第20章｜第25章｜高
+## Manh mối đang hoạt động
+- F054｜Tan Shouyi đã cho địa chỉ thành phố lân cận, Jiang Chen định ngày mai tìm tới cửa nghe chuyện｜Chôn chương 20｜Chương 22｜Cao
+- F057｜Tan Shouyi có một câu chuyện kể năm mươi năm không ai nghe trọn, nội dung chưa tiết lộ｜Chôn chương 21｜Chương 22｜Cao
+- F055｜Bản đệm nhạc 《Li Bie Kai Chu Hua》 đã định là tác phẩm nhiệm vụ ba, chỉ đàn giai điệu, lời chưa viết｜Chôn chương 20｜Chương 25｜Cao
 
-## 下一章承诺
-- 江晨向周薄森请假出营，赴邻市听谭守义讲完整故事并录音，揭示F057。
+## Hứa hẹn chương tiếp theo
+- Jiang Chen xin phép Zhou Bosen ra khỏi doanh, tới thành phố lân cận nghe Tan Shouyi kể trọn câu chuyện và thu âm, tiết lộ F057.
 ```
 
-**「作者真相」与「读者已知」分开记录**，防止角色未卜先知或提前漏出伏笔。完整文件：[`demo/长篇/.../追踪/上下文.md`](demo/长篇/让你管账号，你高燃混剪炸全网/追踪/上下文.md)
+**“Sự thật của tác giả” và “điều độc giả đã biết” được ghi riêng**, đề phòng nhân vật tiên tri hoặc tiết lộ manh mối sớm. Tệp đầy đủ：[`demo/长篇/让你管账号，你高燃混剪炸全网/追踪/上下文.md`](demo/长篇/让你管账号，你高燃混剪炸全网/追踪/上下文.md)
 
-### 续写第 22 章：从补细纲、写正文到追踪回写
+### Tiếp nối chương 22: từ bổ sung cương chi tiết, viết chính văn tới ghi lại truy vết
 
-下面是在 v0.13.1 下用 Antigravity CLI（`agy` · Gemini 4 Neon）真实运行 `/story-long-write 写第22章` 的完整产出与检查：
+Dưới đây là sản phẩm đầy đủ và kiểm tra khi dùng Antigravity CLI (`agy` · Gemini 4 Neon) chạy thật `/story-long-write` để viết chương 22 trong v0.13.1:
 
 ```text
-细纲       细纲_第022章.md              白话三列细纲：这章怎么走、分场、8 个情节点三列表格与账目核对，check-outline-contract.js 0 阻断
-章级检查   storyctl.js chapter check   ready · 可见字数 2308 / 目标 2300（短段 28%，叙述句中位 17.5 字）
-             ├ check-ai-patterns.js     0 命中
-             ├ check-degeneration.js    0 命中
-             └ normalize-punctuation    0 命中
-追踪提交   storyctl.js chapter commit  tracking_committed=true · state_revision 2 → 3
-追踪文件   tracking_commit.js check    上下文.md / 伏笔.md / 角色状态/ / 时间线/ / 逐章记录/ 全部由 state 重生成，0 警告、0 漂移
+Cương chi tiết  outline_ch22.md              Cương ba cột bạch thoại: chương này đi thế nào, phân cảnh, bảng ba cột 8 nút tình tiết và đối chiếu sổ sách, check-outline-contract.js 0 chặn
+Kiểm tra cấp chương   storyctl.js chapter check   ready · số chữ thấy được 2308 / mục tiêu 2300（đoạn ngắn 28%，trung vị câu kể 17.5 chữ）
+             ├ check-ai-patterns.js     0 trúng
+             ├ check-degeneration.js    0 trúng
+             └ normalize-punctuation    0 trúng
+Gửi truy vết   storyctl.js chapter commit  tracking_committed=true · state_revision 2 → 3
+Tệp truy vết   tracking_commit.js check    tệp ngữ cảnh / tệp manh mối / trạng thái nhân vật / dòng thời gian / ghi chép từng chương — toàn bộ từ state tái sinh, 0 cảnh báo, 0 trôi
 ```
 
-细纲通过校验后，`narrative-writer` 整章一次写完正文，自查核对设定、年代与伏笔（并顺手修掉初稿中韩树生妹妹年龄换算的一处出入），再跑完收尾检查。提交后，所有追踪文件都从 `_tracking-state.json` 自动重生成，不用手动维护；对照写前状态卡，本章实际回写了这些变化（节选）：
+Cương chi tiết qua kiểm chứng xong, `narrative-writer` một lần viết trọn chương chính văn, tự kiểm đối chiếu bối cảnh, niên đại và manh mối (và tiện tay sửa một chỗ lệch trong tính tuổi em gái của Han Shusheng ở bản sơ thảo), rồi chạy hết kiểm tra thu đuôi. Sau khi nộp, toàn bộ tệp truy vết đều từ `_tracking-state.json` tự động tái sinh, không cần bảo trì thủ công; đối chiếu thẻ trạng thái trước viết, chương này thực tế ghi lại những thay đổi sau (trích đoạn):
 
 ```diff
- ## 当前位置
--- 当前章：第21章   场景：火箭军文工团办公室，江晨收到谭守义地址回信后
-+- 当前章：第22章   场景：火箭军文工团排练厅旧钢琴前，江晨听完录音写下首稿词眼
- ## 活跃伏笔
--- F054｜谭守义已给邻市地址，江晨定次日上门听故事｜埋第20章｜第22章｜高
--- F057｜谭守义有个讲了五十年没人听全过的故事，内容未揭示｜埋第21章｜第22章｜高
--- F055｜《离别开出花》伴奏已定为任务三作品，只弹过旋律，词未写｜埋第20章｜第25章｜高
-+- F055｜《离别开出花》伴奏已结合谭守义录音写出首稿词眼，待成词成片与开放日首演｜埋第20章｜第25章｜高
-+- F057｜谭守义五十年家书往事已揭示（韩树生1974年关阀未归、家书未寄、妹妹韩秀兰在世），原信暂留老人处，待开放日以作品回收去处｜埋第21章｜第25章｜高
- ## 下一章承诺
--- 江晨向周薄森请假出营，赴邻市听谭守义讲完整故事并录音，揭示F057。
-+- 次日早八点全团开会过开放日筹备组审核清单，展开创作与素材边界受阻线。
-+- 引入军事自媒体大V陆振国质疑「离别」主题与新人一手包办，推高开放日前舆论压力。
- ## 连贯性风险
--- 谭守义故事的作者真相为候选（E015），作者可在第22章细纲前改；揭示前不当读者已知。
-+- 韩树生在世妹妹韩秀兰的具体去向及原信在开放日现场的交接方式，须在第24章细纲前落定。
+ ## Vị trí hiện tại
+-- Chương hiện tại: Chương 21   Cảnh: văn phòng văn công đoàn quân tên lửa, sau khi Jiang Chen nhận thư hồi địa chỉ của Tan Shouyi
++- Chương hiện tại: Chương 22   Cảnh: trước cây đàn piano cũ ở phòng tập đoàn văn công quân tên lửa, Jiang Chen nghe xong thu âm viết xuống nét lời đầu tiên
+ ## Manh mối đang hoạt động
+-- F054｜Tan Shouyi đã cho địa chỉ thành phố lân cận, Jiang Chen định ngày mai tìm tới cửa nghe chuyện｜Chôn chương 20｜Chương 22｜Cao
+-- F057｜Tan Shouyi có một câu chuyện kể năm mươi năm không ai nghe trọn, nội dung chưa tiết lộ｜Chôn chương 21｜Chương 22｜Cao
+-- F055｜《Li Bie Kai Chu Hua》bản đệm đã định là tác phẩm nhiệm vụ ba, chỉ đàn giai điệu, lời chưa viết｜Chôn chương 20｜Chương 25｜Cao
++- F055｜《Li Bie Kai Chu Hua》bản đệm đã kết hợp ghi âm của Tan Shouyi viết ra nét lời sơ thảo, chờ thành lời thành phim và biểu diễn mở ngày hội｜Chôn chương 20｜Chương 25｜Cao
++- F057｜việc nhà thư năm mươi năm của Tan Shouyi đã tiết lộ (Han Shusheng năm 1974 đóng van không về, thư nhà chưa gửi, em gái Han Xiulan còn sống), thư gốc tạm giữ ở chỗ cụ già, chờ ngày mở hội lấy tác phẩm thu hồi điểm đi｜Chôn chương 21｜Chương 25｜Cao
+ ## Hứa hẹn chương tiếp theo
+-- Jiang Chen xin phép Zhou Bosen ra khỏi doanh, tới thành phố lân cận nghe Tan Shouyi kể trọn câu chuyện và thu âm, tiết lộ F057.
++- Sáng hôm sau tám giờ cả đoàn họp qua danh sách thẩm tra của tổ chuẩn bị ngày mở hội, triển khai tuyến bị cản bởi ranh giới sáng tác và tư liệu.
++- Đưa vào đại V tự truyền thông quân sự Lu Zhenguo chất vấn chủ đề “Ly biệt” và người mới một tay bao biện, đẩy cao áp lực dư luận trước ngày mở hội.
+ ## Rủi ro nhất quán
+-- Sự thật của tác giả về câu chuyện của Tan Shouyi là ứng viên (E015), tác giả có thể sửa trước cương chương 22; trước khi tiết lộ không coi là điều độc giả đã biết.
++- Điểm đi cụ thể của Han Xiulan, em gái còn sống của Han Shusheng, và cách giao tiếp thư gốc tại hiện trường ngày mở hội, phải định xuống trước cương chương 24.
 ```
 
-新引出的故去战友韩树生自动建好角色卡，谭守义档案与关系表同步补齐；已兑现的登门邀约（`F054`）自动移出活跃伏笔，老兵五十年家书往事（`E015`）从候选真相晋升并写入 `时间线/读者已知.md`，已解决的旧风险归档进 `逐章记录/第022章.md`——**状态不会无声漏掉**。
+Người chiến hữu vừa mới nhắc tới, chiến hữu đã qua đời Han Shusheng, tự động được dựng thẻ nhân vật, hồ sơ Tan Shouyi và bảng quan hệ đồng bộ bổ sung; lời mời tới cửa đã thực hiện (`F054`) tự động rời khỏi manh mối đang hoạt động, việc cũ nhà thư năm mươi năm của lão binh (`E015`) từ sự thật ứng viên thăng cấp và được ghi vào dòng thời gian “điều độc giả đã biết”, rủi ro cũ đã giải quyết được lưu vào ghi chép từng chương 22——**trạng thái sẽ không bị sót một cách lặng lẽ**。
 
-成品：[`正文/第022章_他没回来.md`](demo/长篇/让你管账号，你高燃混剪炸全网/正文/第022章_他没回来.md) · [`大纲/细纲_第022章.md`](demo/长篇/让你管账号，你高燃混剪炸全网/大纲/细纲_第022章.md) · [`设定/角色/韩树生.md`](demo/长篇/让你管账号，你高燃混剪炸全网/设定/角色/韩树生.md) · [`追踪/逐章记录/第022章.md`](demo/长篇/让你管账号，你高燃混剪炸全网/追踪/逐章记录/第022章.md)
+Thành phẩm：[`正文/第022章_他没回来.md`](demo/长篇/让你管账号，你高燃混剪炸全网/正文/第022章_他没回来.md) · [`大纲/细纲_第022章.md`](demo/长篇/让你管账号，你高燃混剪炸全网/大纲/细纲_第022章.md) · [`设定/角色/韩树生.md`](demo/长篇/让你管账号，你高燃混剪炸全网/设定/角色/韩树生.md) · [`追踪/逐章记录/第022章.md`](demo/长篇/让你管账号，你高燃混剪炸全网/追踪/逐章记录/第022章.md)
 
-### 长篇拆文：拆出跨章伏笔链、可复用技法与平台踩坑边界
+### Phân tích tiểu thuyết dài kỳ: bóc ra chuỗi manh mối liên chương, kỹ pháp có thể tái dùng và ranh giới dễ vấp lỗi trên nền tảng
 
-`/story-long-analyze` 拆解《盘龙》前 23 章（约 6.2 万字，仅作分析素材），抽成 4 条主线剧情、角色档案、设定集与跨章伏笔地图，直接拆出能学什么、不能照搬什么：
+`/story-long-analyze` phân tích 23 chương đầu của 《Panlong》（khoảng 6.2 vạn chữ, chỉ làm tư liệu phân tích），rút ra 4 tuyến cốt truyện chính, hồ sơ nhân vật, tập thiết lập và bản đồ manh mối liên chương, trực tiếp bóc xem học được gì, không thể sao chép gì:
 
-| 拆出的模块 | 实测结论（节选） |
+| Mô-đun bóc ra | Kết luận đo thực tế（trích đoạn） |
 |------|------|
-| 跨章伏笔链（盘龙戒指的三副面孔） | 第 6–7 章被主角嫌雕工烂、穿麻线当日常玩具；第 17 章护弟染血却被衣服遮挡，读者先知而书中人浑然不觉；第 18 章灵魂出戒翻成核心金手指。同一物件横跨 12 章承担三层功能，靠视角欺骗拉大反转落差。 |
-| 设定投喂与一笔两用 | 斗气等级、终极战士血脉全借导师训话和父子宗堂问答自然带出，不靠旁白硬塞；第 1 章当遥远传说讲的「四大终极战士」，第 2 章直接回扣成主角家世血脉，一笔信息两章闭环。 |
-| 平台迁移边界（学什么 vs 别学什么） | 拆出来的局部技法（导师代言设定、延迟点名、善行触发机缘）高度可复用；但前三章 9000+ 字零传统爽点、第 8–19 章主角长期当旁观者的慢热结构，直接照搬到当代番茄等快节奏平台会劝退读者。 |
+| Chuỗi manh mối liên chương（ba khuôn mặt của chiếc nhẫn Panlong） | Chương 6–7 bị nhân vật chính chê chạm trổ tệ, xâu dây gai làm đồ chơi hằng ngày; chương 17 hộ em nhuốm máu lại bị quần áo che lại, độc giả biết trước mà người trong sách hoàn toàn không hay; chương 18 linh hồn ra khỏi nhẫn lật thành ngón tay vàng cốt lõi. Cùng một vật vượt 12 chương đảm nhiệm ba tầng chức năng, dựa vào lừa dối góc nhìn kéo lớn chênh lệch đảo ngược. |
+| Cho ăn thiết lập và một nét hai dùng | Cấp bậc đấu khí, huyết mạch chiến sĩ tối thượng toàn mượn lời huấn đạo sư và hỏi đáp tông đường phụ tử tự nhiên mang ra, không dựa vào lời thuật cứng nhồi; “Bốn chiến sĩ tối thượng” chương 1 khi kể như truyền thuyết xa xôi, chương 2 trực tiếp hồi khấu thành huyết mạch gia thế của nhân vật chính, một nét tin tức hai chương khép kín. |
+| Ranh giới chuyển nền tảng（học gì vs đừng học gì） | Kỹ pháp cục bộ bóc ra（thiết lập do đạo sư thay lời, gọi tên trì hoãn, thiện hành kích phát cơ duyên）mức độ có thể tái dùng rất cao; nhưng ba chương đầu 9000+ chữ không có điểm khoái cảm truyền thống, kết cấu chậm nhiệt chương 8–19 nhân vật chính dài kỳ làm người ngoài cuộc, trực tiếp sao chép sang các nền tảng nhịp nhanh đương đại như Fanqie sẽ khuyên lui độc giả. |
 
-写新书排纲或写正文时，`/story-long-write` 会自动召回这份拆文报告里的结构与技法。完整报告：[`demo/拆文库/盘龙/拆文报告.md`](demo/拆文库/盘龙/拆文报告.md)
+Khi viết sách mới dựng cương hoặc viết chính văn, `/story-long-write` sẽ tự động triệu hồi kết cấu và kỹ pháp trong báo cáo phân tích này. Báo cáo đầy đủ：[`demo/拆文库/盘龙/拆文报告.md`](demo/拆文库/盘龙/拆文报告.md)
 
-### 短篇拆文：把旧作拆成可复用的结构
+### Phân tích truyện ngắn: biến tác phẩm cũ thành kết cấu có thể tái dùng
 
-`/story-short-analyze` 拆解作者自己的短篇《曾将爱意私藏》（约 8,500 字，追妻火葬场 · 死遁），抽出 54 个情节节点与 11 项写作手法，逐段锚定原文并标出情绪走向（−9~+9）：
+`/story-short-analyze` phân tích truyện ngắn của chính tác giả 《Từng cất giấu ái ý riêng》（khoảng 8,500 chữ, truy thê hỏa táng tràng · chết giả ra đi），rút ra 54 nút tình tiết và 11 hạng kỹ pháp viết, từng đoạn neo định nguyên văn và đánh dấu xu hướng cảm xúc（−9~+9）：
 
-| 原文 | 抽出的结构 |
+| Nguyên văn | Kết cấu rút ra |
 |---|---|
-| 「霍总还不打算让沈暮月母子进门吗？」<br>「没必要，私生子而已。」<br>我正准备推门而入，听到这话，手停在了半空。 | **N1 门口偷听到「私生子而已」**<br>类型{信息} · 情绪{震惊}{−7}<br>手法{开篇即冲突+信息差} |
-| 霍庭煜对我没有爱。<br>我默然抽回了手。<br>该放弃自己的执念了。 | **N2 认清对方无爱，决意放弃执念**<br>类型{情绪} · 情绪{心酸}{−5} |
+| “Tổng giám đốc Huo còn không định để mẹ con Shen Muyue vào cửa sao?”<br>“Không cần thiết, chỉ là con riêng thôi.”<br>Tôi đang chuẩn bị đẩy cửa vào, nghe thấy câu này, tay dừng ở giữa không trung. | **N1 Ở cửa trộm nghe thấy “chỉ là con riêng thôi”**<br>Loại{thông tin} · Cảm xúc{sốc}{−7}<br>Kỹ pháp{mở đầu tức xung đột+chênh lệch thông tin} |
+| Huo Tingyu đối với tôi không có ái tình.<br>Tôi lặng lẽ rút tay về.<br>Nên từ bỏ chấp niệm của mình rồi. | **N2 Nhận rõ đối phương không ái tình, quyết định từ bỏ chấp niệm**<br>Loại{cảm xúc} · Cảm xúc{xót xa}{−5} |
 
-同一份产出里，`写作手法.md` 直接点出原作的短板：
+Cùng một sản phẩm, tệp kỹ pháp viết trực tiếp chỉ ra điểm yếu của nguyên tác:
 
-> **第一人称视角的局限**：男主的转变缺少情节铺垫，到 N47 才靠大段内心独白把「早就原谅、夜不能寐、深爱」一次性倒出来，
-> 光靠心理说明，没用细节和行动演出来——这是第一人称追妻文的通病。
+> **Hạn chế của góc nhìn ngôi thứ nhất**: sự chuyển biến của nam chủ thiếu thốn trải đệm tình tiết, tới N47 mới dựa vào đoạn độc thoại nội tâm dài vạch trần “sớm đã tha thứ, đêm không thể ngủ, thâm ái” một lần đổ ra,
+> chỉ dựa vào thuyết minh tâm lý, không dùng chi tiết và hành động diễn ra——đây là bệnh chung của văn truy thê ngôi thứ nhất.
 
-写新篇时，`/story-short-write` 直接调用这份报告、情节节点与手法卡构思。完整产出：[`demo/拆文库/曾将爱意私藏/`](demo/拆文库/曾将爱意私藏/)
+Khi viết truyện mới, `/story-short-write` trực tiếp gọi báo cáo này, nút tình tiết và thẻ kỹ pháp để cấu tứ. Sản phẩm đầy đủ：[`demo/拆文库/曾将爱意私藏/`](demo/拆文库/曾将爱意私藏/)
 
-### 去 AI 味：先跑句式扫描，再按语境改稿
+### Khử mùi AI: trước chạy quét câu thức, rồi sửa bản thảo theo ngữ cảnh
 
-`/story-deslop` 先用本地脚本扫描高频 AI 句式，标出行号、片段与改写方向。扫描一段人工构造的 AI 腔反例，共命中 7 处（2 处需复核 / 5 处建议）：
+`/story-deslop` trước dùng script cục bộ quét các câu thức AI tần suất cao, đánh dấu số dòng, đoạn trích và hướng viết lại. Quét một đoạn ví dụ ngược giọng AI do người tạo, tổng trúng 7 chỗ（2 chỗ cần soát lại / 5 chỗ đề nghị）：
 
 ```text
-改前.md:23:6     [review_required] trailer-ending      (才刚刚开始)
-改前.md:25:1     [review_required] trailer-ending      (没人知道)
-改前.md:7:22     [advisory]        not-is-comparison   (不是巧合，而是一种冥冥之中的注定)
-改前.md:11:1     [advisory]        negation-parade     (没有犹豫，没有生涩，)
-改前.md:19:3     [advisory]        voice-contrast      (声音不大，却)
-改前.md:21:2     [advisory]        not-is-comparison   (不是一次简单的弹奏，而是一场蓄谋已久的惊艳亮相)
-改前.md:3:1      [advisory]        cliche-density-tic  (仿佛 一丝 深吸一口气 缓缓 微微)
+before_edit.md:23:6     [review_required] trailer-ending      (mới vừa bắt đầu)
+before_edit.md:25:1     [review_required] trailer-ending      (không ai biết)
+before_edit.md:7:22     [advisory]        not-is-comparison   (không phải trùng hợp, mà là một định mệnh mơ hồ nào đó)
+before_edit.md:11:1     [advisory]        negation-parade     (không do dự, không sinh sáp,)
+before_edit.md:19:3     [advisory]        voice-contrast      (giọng không lớn, lại)
+before_edit.md:21:2     [advisory]        not-is-comparison   (không phải một lần đàn tấu đơn giản, mà là một màn ra mắt kinh diễm đã mưu tính từ lâu)
+before_edit.md:3:1      [advisory]        cliche-density-tic  (phảng phất một tia hít sâu một hơi chậm rãi hơi hơi)
 ```
 
-第 21 章正文同一场戏跑同一套检查：**零命中，exit 0**。两段字数相近，改前用抽象判词替读者下结论，改后把人物的判断、对话和当场反应直接写出来。完整对照：**[demo/去AI味对照/](demo/去AI味对照/README.md)**
+Chính văn chương 21 cùng một cảnh chạy cùng bộ kiểm tra: **không trúng lần nào, exit 0**. Hai đoạn số chữ tương cận, trước sửa dùng phán từ trừu tượng thay độc giả hạ kết luận, sau sửa đưa nhân vật phán đoán, đối thoại và phản ứng tại hiện trường trực tiếp viết ra. Đối chiếu đầy đủ: **[demo/去AI味对照/](demo/去AI味对照/README.md)**
 
-### 本地工作台与封面生成
+### Bàn làm việc cục bộ và tạo ảnh bìa
 
-运行 `/story dashboard`（Codex 用 `$story dashboard`）打开本地网页工作台，浏览拆文库与书稿目录，支持搜索、Markdown 预览、冲突保护编辑保存、刷新恢复阅读位置、按章一键跳转正文或细纲（兼容区间细纲）、拖动调整双栏分隔线与浅色/深色主题。服务仅监听 `127.0.0.1`，书稿不上传。
+Chạy `/story dashboard`（Codex dùng `$story dashboard`）mở bàn làm việc web cục bộ, duyệt thư mục thư viện phân tích và bản thảo, hỗ trợ tìm kiếm, xem trước Markdown, bảo vệ xung đột khi sửa và lưu, làm mới khôi phục vị trí đọc, nhảy theo chương một phím tới chính văn hoặc cương chi tiết（tương thích cương khoảng chương）, kéo điều chỉnh đường phân cách hai cột và chủ đề sáng/tối. Dịch vụ chỉ lắng nghe `127.0.0.1`, bản thảo không tải lên.
 
-| 工作台 | `/story-cover` 生成的封面 |
+| Bàn làm việc | Ảnh bìa do `/story-cover` tạo |
 |---|---|
 | <img src="demo/story-dashboard.png" width="420"> | <img src="demo/封面-剑道独尊.png" width="200"> |
 
-## 安装后的第一条请求
+## Yêu cầu đầu tiên sau khi cài đặt
 
-复制对应的一条，把〈括号里的内容〉换成你的书即可开始：
+Sao chép một câu tương ứng, thay nội dung trong 〈dấu ngoặc〉 bằng sách của bạn là bắt đầu được:
 
-1. **开一本新书（先盘黄金三章与人设）**
-   > 我想开一本〈番茄男频都市脑洞 / 晋江古言穿书〉新书，核心卖点是〈一句话脑洞或金手指〉。先帮我理清已有的设定和还没定下来的地方，搭一个黄金三章的开篇框架（核心冲突、视角限制、前三章怎么起钩子和兑现爽点）。先别写正文，题材取舍、人物动机和后续走向等我拍板再动笔。
-2. **导入已有书稿接着写**
-   > 用 `/story-import` 把这份旧稿整理成连载项目。第 1–〈N〉章是定稿，〈文件名〉是第〈N+1〉章没写完的残稿；保留原稿别覆盖，残稿先别算正式章节，反推出来的人物设定和伏笔单列出来等我确认。先把章节范围、人物状态、前后矛盾的地方和待确认项列给我看，先不续写。
-3. **改一段不得劲或 AI 味重的正文**
-   > 用 `/story-deslop` 帮我改改这段戏，现在读着太〈水 / 像总结陈词 / 解释味太重〉了。别改剧情事实和人物当下知道的信息，也别提前漏出后面的伏笔；先挑出哪几句出戏，给一版改前改后对照和改法说明，不用全书通改，改哪几处由我定。
+1. **Mở một cuốn sách mới（trước tiên rà soát ba chương vàng và nhân vật）**
+   > Tôi muốn mở một cuốn sách mới 〈Fanqie nam tần đô thị não động / Jinjiang cổ ngôn xuyên thư〉, điểm bán cốt lõi là 〈một câu não động hoặc ngón tay vàng〉. Trước giúp tôi làm rõ bối cảnh đã có và chỗ chưa định xuống, dựng một khung mở đầu ba chương vàng（xung đột cốt lõi, hạn chế góc nhìn, ba chương đầu làm móc câu và thực hiện điểm khoái cảm thế nào）. Trước đừng viết chính văn, lựa chọn đề tài, động cơ nhân vật và hướng đi tiếp theo chờ tôi quyết định rồi mới động bút.
+2. **Nhập bản thảo đã có tiếp tục viết**
+   > Dùng `/story-import` sắp xếp bản thảo cũ này thành dự án liên tải. Chương 1–〈N〉là bản đã hoàn định, 〈tên tệp〉là bản thảo dở chương 〈N+1〉chưa viết xong; giữ nguyên bản thảo đừng ghi đè, bản thảo dở trước đừng tính là chương chính thức, nhân vật và manh mối suy ngược ra liệt riêng chờ tôi xác nhận. Trước liệt phạm vi chương, trạng thái nhân vật, mâu thuẫn trước sau và hạng mục chờ xác nhận cho tôi xem, trước không tiếp tục viết.
+3. **Sửa một đoạn chính văn không vừa ý hoặc mùi AI nặng**
+   > Dùng `/story-deslop` giúp tôi sửa đoạn kịch này, giờ đọc rất 〈loãng nước / giống lời kết luận tổng kết / mùi giải thích quá nặng〉. Đừng đổi sự thật cốt truyện và thông tin nhân vật đương trường biết, cũng đừng tiết lộ trước manh mối phía sau; trước chọn ra mấy câu làm lệch điệu ra, cho một bản đối chiếu trước sửa sau sửa và thuyết minh cách sửa, không thông sửa toàn sách, sửa mấy chỗ do tôi định.
 
-## 流程总览
+## Tổng quan quy trình
 
-扫榜和拆文按需选用，已有脑洞可以直接聊人设和大纲；正式写正文前，先在项目根目录跑一次 `/story-setup`。
+Quét bảng và phân tích văn theo nhu cầu chọn dùng, đã có não động có thể trực tiếp bàn nhân vật và cương; trước khi chính thức viết chính văn, trước ở gốc dự án chạy một lần `/story-setup`.
 
 ```mermaid
 flowchart LR
@@ -202,36 +202,36 @@ flowchart LR
     classDef phase fill:#e8f4fd,color:#1a1a2e,stroke:#4a9be8,stroke-width:1px
     classDef final fill:#fce4ec,color:#333,stroke:#e57373,stroke-width:1px
 
-    entry_l{{"长篇作者"}}:::entry
-    entry_s{{"短篇作者"}}:::entry
-    entry_r{{"已有方向"}}:::entry
-    entry_i{{"已有小说"}}:::entry
+    entry_l{{"Tác giả tiểu thuyết dài"}}:::entry
+    entry_s{{"Tác giả truyện ngắn"}}:::entry
+    entry_r{{"Đã có hướng đi"}}:::entry
+    entry_i{{"Đã có tiểu thuyết"}}:::entry
 
-    subgraph S0 ["  环境部署"]
+    subgraph S0 ["  Triển khai môi trường"]
         setup["/story-setup"]:::phase
     end
 
-    subgraph S1 ["  扫榜选材"]
+    subgraph S1 ["  Quét bảng chọn đề tài"]
         direction TB
-        scan_l["长篇扫榜"]:::phase
-        scan_s["短篇扫榜"]:::phase
+        scan_l["Quét bảng dài kỳ"]:::phase
+        scan_s["Quét bảng ngắn kỳ"]:::phase
     end
 
-    subgraph S2 ["  拆文学习"]
+    subgraph S2 ["  Học tập qua phân tích văn"]
         direction TB
-        analyze_l["长篇拆文"]:::phase
-        analyze_s["短篇拆文"]:::phase
-        import_l["已有小说导入"]:::phase
+        analyze_l["Phân tích dài kỳ"]:::phase
+        analyze_s["Phân tích ngắn kỳ"]:::phase
+        import_l["Nhập tiểu thuyết đã có"]:::phase
     end
 
-    subgraph S3 ["  落笔创作"]
+    subgraph S3 ["  Sáng tác hạ bút"]
         direction TB
-        write_l["长篇写作"]:::phase
-        write_s["短篇写作"]:::phase
+        write_l["Viết dài kỳ"]:::phase
+        write_s["Viết ngắn kỳ"]:::phase
     end
 
-    subgraph S4 ["  精修定稿"]
-        deslop["去 AI 味"]:::final
+    subgraph S4 ["  Tinh tu định bản"]
+        deslop["Khử mùi AI"]:::final
     end
 
     entry_l --> setup
@@ -242,89 +242,90 @@ flowchart LR
     scan_s --> analyze_s
     analyze_l --> write_l
     analyze_s --> write_s
-    entry_r -.->|直接规划| write_l
-    entry_r -.->|直接规划| write_s
-    entry_i -.->|推荐先部署| setup
-    setup -.->|逆向导入| import_l
-    import_l -.->|续写| write_l
+    entry_r -.->|Quy hoạch trực tiếp| write_l
+    entry_r -.->|Quy hoạch trực tiếp| write_s
+    entry_i -.->|Đề nghị trước tiên triển khai| setup
+    setup -.->|Nhập ngược| import_l
+    import_l -.->|Tiếp nối| write_l
     write_l --> deslop
     write_s --> deslop
 ```
 
 ## Skills
 
-**日常写书用这 5 个就够**：装一次 `story-setup`，长篇用 `story-long-write`、短篇用 `story-short-write`，写完用 `story-deslop` 去 AI 味；拿不准叫哪个就直接说 `/story` 加一句话。
+**Viết sách hằng ngày dùng 5 kỹ năng này là đủ**: cài một lần `story-setup`, dài kỳ dùng `story-long-write`, ngắn kỳ dùng `story-short-write`, viết xong dùng `story-deslop` khử mùi AI; không chắc gọi cái nào thì trực tiếp nói `/story` thêm một câu.
 
-| Skill | 触发 | 说明 |
+| Skill | Kích hoạt | Mô tả |
 |:------|:-----|:-----|
-| `story-setup` | `/story-setup` `$story-setup` `/准备写书` | 环境部署 · 适配 Claude/Antigravity/OpenCode/Codex/ZCode/OpenClaw/Reasonix 与通用环境（保留已有配置） |
-| `story` | `/story` `$story` `/story dashboard` | 工具箱入口 · 按一句话需求转交对应 skill、记录写作习惯、打开本地工作台 |
-| `story-long-write` | `/story-long-write` `/写长篇` | 长篇写作 · 38 份题材包按阶段分读、大纲细纲、对标自动召回、正文写作与作者习惯管理 |
-| `story-short-write` | `/story-short-write` `/写短篇` | 短篇写作 · 24 份题材包按阶段分读、情绪反转构思、对标自动召回、精修出稿与作者习惯管理 |
-| `story-deslop` | `/story-deslop` `/去AI味` | 去AI味 · 扫描高频 AI 句式并结合语境改稿 |
+| `story-setup` | `/story-setup` `$story-setup` | Triển khai môi trường · thích ứng Claude/Antigravity/OpenCode/Codex/ZCode/OpenClaw/Reasonix và môi trường thông dụng（giữ cấu hình đã có） |
+| `story` | `/story` `$story` `/story dashboard` | Cổng hộp công cụ · theo nhu cầu một câu chuyển giao cho skill tương ứng, ghi thói quen viết, mở bàn làm việc cục bộ |
+| `story-long-write` | `/story-long-write` | Viết dài kỳ · 38 gói đề tài đọc phân giai đoạn, cương dàn ý cương chi tiết, đối chiếu tự động triệu hồi, viết chính văn và quản lý thói quen tác giả |
+| `story-short-write` | `/story-short-write` | Viết ngắn kỳ · 24 gói đề tài đọc phân giai đoạn, cấu tứ đảo ngược cảm xúc, đối chiếu tự động triệu hồi, tinh tu ra bản thảo và quản lý thói quen tác giả |
+| `story-deslop` | `/story-deslop` | Khử mùi AI · quét câu thức AI tần suất cao và kết hợp ngữ cảnh sửa bản thảo |
 
-**按需选用的进阶工具**：拆对标书、扫榜、导入旧稿、多视角审稿、发布资料、生成封面。
+**Công cụ nâng cao dùng theo nhu cầu**: phân tích sách đối chiếu, quét bảng, nhập bản thảo cũ, thẩm đọc đa góc nhìn, chuẩn bị phát hành, tạo ảnh bìa.
 
-| Skill | 触发 | 说明 |
+| Skill | Kích hoạt | Mô tả |
 |:------|:-----|:-----|
-| `story-long-analyze` | `/story-long-analyze` `/长篇拆文` | 长篇拆文 · 黄金三章、剧情线与伏笔地图、节奏与可复用技法 |
-| `story-long-scan` | `/story-long-scan` `/长篇扫榜` | 长篇扫榜 · 起点/番茄/晋江/七猫/刺猬猫榜单趋势 |
-| `story-short-analyze` | `/story-short-analyze` `/短篇拆文` | 短篇拆文 · 故事核、结构、情感线、反转、实测文风指标与写作手法 |
-| `story-short-scan` | `/story-short-scan` `/短篇扫榜` | 短篇扫榜 · 知乎盐言/番茄/七猫/黑岩/点众等短篇热门选题 |
-| `story-import` | `/story-import` | 逆向导入 · 把已有书稿整理为可续写的标准目录 |
-| `story-review` | `/story-review` `/审查` | 多视角审稿 · full / lean / solo 三档模式 + 番茄/七猫/起点/女频专项/知乎盐言/商业短篇评分标准 |
-| `story-publish` | `/story-publish` `/发布资料` | 发布准备 · 根据设定和大纲整理书名、简介与标签（当前适配番茄） |
-| `story-cover` | `/story-cover` `/封面` | 封面生成 · 输出封面提示词或调用 GPT-Image-2.6 出图（Codex 内置额度 / API） |
-| `browser-cdp` | `/browser-cdp` | 浏览器操控 · 复用本机浏览器登录态抓取榜单数据 |
+| `story-long-analyze` | `/story-long-analyze` | Phân tích dài kỳ · ba chương vàng, tuyến cốt truyện và bản đồ manh mối, nhịp điệu và kỹ pháp có thể tái dùng |
+| `story-long-scan` | `/story-long-scan` | Quét bảng dài kỳ · xu hướng bảng Qidian/Fanqie/Jinjiang/Qimao/Ciweimao |
+| `story-short-analyze` | `/story-short-analyze` | Phân tích ngắn kỳ · hạt nhân câu chuyện, kết cấu, tuyến cảm xúc, đảo ngược, chỉ số văn phong thực đo và kỹ pháp viết |
+| `story-short-scan` | `/story-short-scan` | Quét bảng ngắn kỳ · các đề tài nóng ngắn kỳ như Zhihu YanYan, Fanqie, Qimao, Heiyan, Dianzhong |
+| `story-import` | `/story-import` | Nhập ngược · sắp xếp bản thảo đã có thành thư mục chuẩn có thể tiếp nối viết |
+| `story-review` | `/story-review` | Thẩm đọc đa góc nhìn · ba cấp chế độ full / lean / solo + tiêu chuẩn chấm điểm Fanqie/Qimao/Qidian/chuyên đề nữ tần/Zhihu YanYan/ngắn kỳ thương mại |
+| `story-publish` | `/story-publish` | Chuẩn bị phát hành · theo bối cảnh và cương sắp xếp tên sách, tóm tắt và nhãn（hiện thích ứng Fanqie） |
+| `story-cover` | `/story-cover` | Tạo ảnh bìa · xuất gợi ý ảnh bìa hoặc gọi GPT-Image-2.6 tạo hình（Codex có hạn mức tích hợp / API） |
+| `browser-cdp` | `/browser-cdp` | Thao tác trình duyệt · tái dùng trạng thái đăng nhập trình duyệt cục bộ lấy dữ liệu bảng |
 
-> 本地检查区分硬底线与文风提示：退化截断、未闭合注释与机械标点硬伤直接阻断，`story-deslop` 的句式规则标为需复核（`review_required`，长篇可改写或附理由 `--ack` 放行）与建议项（`advisory`），按实际读感取舍；朱雀等外部检测工具仅作自测参考。
+> Kiểm tra cục bộ phân biệt đường đáy cứng và gợi ý văn phong: cắt cụt thoái hóa, comment chưa đóng và lỗi cứng dấu câu cơ học chặn trực tiếp, quy tắc câu thức của `story-deslop` đánh dấu cần soát lại（`review_required`, dài kỳ có thể viết lại hoặc kèm lý do `--ack` cho qua）với mục đề nghị（`advisory`）, tùy cảm nhận thực tế mà lựa chọn; công cụ kiểm tra ngoài như Zhuque chỉ làm tham khảo tự trắc.
 
-平时直接说白话也能触发：
-- 「帮我开书」→ `story-long-write`
-- 「整理番茄发布资料」→ `story-publish`
-- 「这段太像 AI 写的了」→ `story-deslop`
-- 「把我的旧稿导进来」→ `story-import`
-- 「打开工作台」→ `story dashboard`
-- 「记住我的写作习惯」→ `story` 转交写作 skill 记入作者习惯卡（保留原话、确认后生效、随时可改）
-- 「沈栀现在什么状态」→ 检索书稿设定与追踪，环境支持子代理时交给 `story-explorer`
+Ngày thường trực tiếp nói văn bạch thoại cũng có thể kích hoạt:
+- “Giúp tôi mở sách mới” → `story-long-write`
+- “Sắp xếp tư liệu phát hành Fanqie” → `story-publish`
+- “Đoạn này quá giống AI viết rồi” → `story-deslop`
+- “Đưa bản thảo cũ của tôi vào” → `story-import`
+- “Mở bàn làm việc” → `story dashboard`
+- “Ghi nhớ thói quen viết của tôi” → `story` chuyển giao cho kỹ năng viết ghi vào thẻ thói quen tác giả（giữ nguyên lời, xác nhận xong mới có hiệu lực, tùy lúc có thể sửa）
+- “Shen Zhi hiện tại trạng thái thế nào” → truy xuất bối cảnh và truy vết bản thảo, môi trường hỗ trợ subagent thì giao cho `story-explorer`
 
-## 常见问题
+## Câu hỏi thường gặp
 
-### 已经写了一部分的小说，能导入后接着写吗？
+### Tiểu thuyết đã viết một phần, có thể nhập vào rồi tiếp tục viết không?
 
-可以。先在项目根目录运行 `/story-setup` 并新开会话，再用 `/story-import` 把旧稿反向拆成设定、大纲和追踪文件；核对完反推结果后，长篇用 `/story-long-write 写第N章`（先补该章细纲再动笔），短篇补完构思即可续写。反推一律以原稿写明的内容为准，详见[旧稿导入与续写指南](https://zenstory.ai/zh/oh-story/import-and-continue)。
+Có thể. Trước ở gốc dự án chạy `/story-setup` và mở phiên mới, rồi dùng `/story-import` biến bản thảo cũ ngược thành tệp bối cảnh, cương và truy vết; kiểm tra xong kết quả suy ngược, dài kỳ dùng `/story-long-write` viết chương N（trước bổ sung cương chi tiết chương đó rồi mới động bút）, ngắn kỳ bổ xong cấu tứ là có thể tiếp tục viết. Phản suy nhất luật lấy nội dung nguyên bản viết rõ làm chuẩn, chi tiết xem [Hướng dẫn nhập bản thảo cũ và tiếp tục viết](https://zenstory.ai/zh/oh-story/import-and-continue).
 
-### 长篇连载怎么避免前后矛盾、漏伏笔或角色未卜先知？
+### Liên tải dài kỳ làm sao tránh trước sau mâu thuẫn, sót manh mối hoặc nhân vật biết trước điều chưa biết?
 
-项目把「作者真相」「读者已知」和角色当前状态分别存成文件，每章动笔前只挑本章用得上的状态与待回收伏笔交给写手，写完再由脚本统一回写到 `_tracking-state.json`。具体机制见[长篇人设与连贯性说明](docs/ai-long-novel-character-consistency.md)，三章连写实操见[长篇连载一致性指南](https://zenstory.ai/zh/oh-story/long-novel-continuity)。
+Dự án lưu riêng “sự thật của tác giả”, “điều độc giả đã biết” và trạng thái hiện tại của nhân vật thành tệp, mỗi chương trước khi động bút chỉ chọn trạng thái dùng đến ở chương này và manh mối chờ thu hồi giao cho người viết, viết xong lại do script thống nhất ghi lại vào `_tracking-state.json`. Cơ chế cụ thể xem [Giải thích nhân vật dài kỳ và nhất quán](docs/ai-long-novel-character-consistency.md), thực thao viết liền ba chương xem [Hướng dẫn nhất quán liên tải dài kỳ](https://zenstory.ai/zh/oh-story/long-novel-continuity).
 
-### 跑完 `/story-deslop` 去 AI 味，为什么外部检测器还可能标红？
+### Chạy xong `/story-deslop` khử mùi AI, vì sao bộ kiểm tra ngoài còn có thể đánh dấu đỏ?
 
-`/story-deslop` 先用本地脚本清掉高频 AI 句式、破折号泛滥和复读截断，再由 Agent 顺着上下文把总结腔与空泛套话改回具体对话、判断和现场反应。目标是让读者读着自然不出戏，朱雀等外部检测工具仅作自测参考；具体改法见[去 AI 味文档](docs/how-to-remove-ai-flavor-from-web-fiction.md)与[改稿指南](https://zenstory.ai/zh/oh-story/revise-ai-prose)。
+`/story-deslop` trước dùng script cục bộ dọn các câu thức AI tần suất cao, gạch nối tràn lan và cắt cụt lặp lại, rồi do Agent thuận theo ngữ cảnh đưa giọng tổng kết và lời rỗng đổi hồi đối thoại cụ thể, phán đoán và phản ứng hiện trường. Mục tiêu là để độc giả đọc tự nhiên không ra điệu, các công cụ kiểm tra ngoài như Zhuque chỉ làm tham khảo tự trắc; cách sửa cụ thể xem [Tài liệu khử mùi AI](docs/how-to-remove-ai-flavor-from-web-fiction.md) và [Hướng dẫn sửa bản thảo](https://zenstory.ai/zh/oh-story/revise-ai-prose).
 
-### Windows 上安装报 `ENOENT ... mkdir`，但最后显示 Done，算装好吗？
+### Windows trên cài đặt báo `ENOENT ... mkdir`, nhưng cuối cùng hiển thị Done, có tính là cài xong không?
 
-说明部分 skill 没装全。直接重跑同一条安装命令即可自动补齐；若参考资料目录仍有缺漏，运行 `/story-setup` 时会明确报错提醒。Windows 上的 Codex 用户还需在 Git 中开启 `core.symlinks=true`。
+Giải thích một phần skill chưa cài đủ toàn. Trực tiếp chạy lại cùng lệnh cài là tự động bổ đầy đủ; nếu thư mục tài liệu tham khảo vẫn thiếu sót, chạy `/story-setup` sẽ báo lỗi rõ ràng để nhắc nhở. Người dùng Codex trên Windows còn cần ở Git mở `core.symlinks=true`.
 
-### 升级版本或换了编程 Agent 后要做什么？
+### Nâng cấp phiên bản hoặc đổi coding Agent rồi phải làm gì?
 
-先重跑安装命令并新开会话。如果新版本改动了项目内的子代理、hooks 或参考资料包，或者你换了另一款编程 Agent，在写作项目根目录补跑一次 `/story-setup` 再新开会话即可；各版本要求见[升级指南](skills/story-setup/UPGRADING.md)。
+Trước hết chạy lại lệnh cài và mở phiên mới. Nếu bản mới đã đổi subagent, hooks hoặc gói tài liệu tham khảo trong dự án, hoặc bạn đổi một coding Agent khác, ở gốc dự án viết bổ chạy một lần `/story-setup` lại rồi mở phiên mới là được; yêu cầu các phiên bản xem [Hướng dẫn nâng cấp](skills/story-setup/UPGRADING.md).
 
-## 致谢
+## Lời cảm ơn
 
 - <https://linux.do>
 - <https://github.com/wen1701/FanqieRankTracker>
 - <https://github.com/Sophomoresty/zhuque>
 
-## ZenStory AI 项目
+## Dự án ZenStory AI
 
-Oh Story 是 [ZenStory AI](https://zenstory.ai/zh) 开源故事创作与改编工具集的一部分（GitHub 组织：[zenstory-ai](https://github.com/zenstory-ai)）：
+Oh Story là một phần của bộ công cụ sáng tác và chuyển thể câu chuyện mã nguồn mở [ZenStory AI](https://zenstory.ai/zh) (tổ chức GitHub: [zenstory-ai](https://github.com/zenstory-ai)):
 
-| 项目 | 用途 |
+| Dự án | Công dụng |
 | --- | --- |
-| [oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode) | 网文写作技能包：扫榜、拆文、大纲细纲、长短篇写作、伏笔追踪、去 AI 味与封面生成（本仓库） |
-| [drama-skills](https://github.com/zenstory-ai/drama-skills) | AI 短剧与漫剧制作技能包：原著与对标拆解、剧本、视觉设定、分镜、生图/生视频提示词、确认后生产与剪辑成片 |
-| [novel-to-game](https://github.com/zenstory-ai/novel-to-game) | 小说改游戏技能包：通读拆书、玩法与美术设计、代码构建与盲玩验收，支持网页、互动影游与微信/抖音/TapTap 小游戏 |
-| [video-recap-skills](https://github.com/zenstory-ai/video-recap-skills) | AI 视频解说技能包：自动切镜、看画面写解说词、配音混音合成硬字幕成片，并可导出剪映 / CapCut 草稿 |
-| [oh-story-dsh](https://github.com/zenstory-ai/oh-story-dsh) | DeepSeek Harness 社区插件：集成网文写作、短剧漫剧、小说改游戏与视频解说四个可视化工作台 |
-| [zenstory](https://github.com/zenstory-ai/zenstory) | 对话即创作的 AI 小说与短剧网页工作台（[app.zenstory.ai](https://app.zenstory.ai)） |
+| [oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode) | Bộ kỹ năng viết tiểu thuyết mạng: quét bảng, phân tích văn, cương dài ngắn kỳ, viết dài ngắn kỳ, truy vết manh mối, khử mùi AI và tạo ảnh bìa (kho này) |
+| [drama-skills](https://github.com/zenstory-ai/drama-skills) | Bộ kỹ năng chế tác phim ngắn AI và hoạt kịch: phân tích nguyên tác và đối chiếu, kịch bản, thiết lập hình ảnh, phân cảnh, sinh hình/sinh video gợi ý, xác nhận rồi sản xuất và cắt nối thành phim |
+| [novel-to-game](https://github.com/zenstory-ai/novel-to-game) | Bộ kỹ năng tiểu thuyết cải game: thông đọc sách mẫu, thiết kế lối chơi và mỹ thuật, xây dựng code và nghiệm thu mù chơi, hỗ trợ web, ảnh động tương tác và trò chơi nhỏ WeChat/Douyin/TapTap |
+| [video-recap-skills](https://github.com/zenstory-ai/video-recap-skills) | Bộ kỹ năng giải thích video AI: tự động cắt cảnh, xem hình viết lời giải, phối âm hòa âm tổng hợp phụ đề cứng thành phim, và có thể xuất bản nháp Jianying / CapCut |
+| [oh-story-dsh](https://github.com/zenstory-ai/oh-story-dsh) | Plugin cộng đồng DeepSeek Harness: tích hợp bốn bàn làm việc trực quan gồm viết tiểu thuyết mạng, phim ngắn hoạt kịch, cải game tiểu thuyết và giải thích video |
+| [zenstory](https://github.com/zenstory-ai/zenstory) | Bàn làm việc tiểu thuyết web AI đối thoại là sáng tác ([app.zenstory.ai](https://app.zenstory.ai)) |
+
