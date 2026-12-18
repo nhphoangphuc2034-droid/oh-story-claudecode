@@ -28,10 +28,16 @@ Contract (batch B1, localization spec):
   docs/localization-allowlist.txt (under the scan root) lists plain
   literal substrings (never regex), one per line as
   literal<TAB>reason; blank lines and lines starting with # are
-  ignored. Occurrences of an allowlisted literal are removed before
-  the Han search, in both content and path. Exit 1 if any Han remains
-  outside the allowlist (hits printed as file:line:col, capped),
-  exit 0 when clean.
+  ignored. A non-comment, non-blank allowlist line without a TAB is
+  malformed (fail closed): it is reported with its line number and
+  the run exits 1. Occurrences of an allowlisted literal are removed
+  before the Han search, in both content and path. A scan-set file
+  that cannot be read/decoded is never skipped silently: a warning
+  goes to stderr and the run exits 1. An explicitly named file that
+  is a meta-artifact or inside an excluded host directory prints an
+  "excluded: <path>" warning (run still exits 0). Exit 1 if any Han
+  remains outside the allowlist (hits printed as file:line:col,
+  capped), exit 0 when clean.
 
   --parity <git-ref>: for each scanned file present in both the
   worktree and <git-ref>:<path> (files present on only one side are
@@ -128,24 +134,33 @@ def collect_files(scan_root: Path):
 
 
 def read_allowlist(allowlist_path: Path):
+    """Return (literals, errors); errors are (lineno, raw) for malformed lines.
+
+    A non-comment, non-blank line without a TAB separator is malformed
+    (fail closed): it is reported instead of being silently treated as a
+    bare literal.
+    """
     literals = []
+    errors = []
     if not allowlist_path.is_file():
-        return literals
+        return literals, errors
     text = allowlist_path.read_text(encoding="utf-8-sig", errors="replace")
-    for raw in text.splitlines():
+    for lineno, raw in enumerate(text.splitlines(), start=1):
         if not raw.strip():
             continue
         if raw.lstrip().startswith("#"):
             continue
-        if "\t" in raw:
-            literal = raw.split("\t", 1)[0].strip()
-        else:
-            literal = raw.strip()
+        if "\t" not in raw:
+            errors.append((lineno, raw))
+            continue
+        literal = raw.split("\t", 1)[0].strip()
         if literal:
             literals.append(literal)
+        else:
+            errors.append((lineno, raw))
     # Longest first so specific path literals win over short ones.
     literals.sort(key=len, reverse=True)
-    return literals
+    return literals, errors
 
 
 def strip_literals(text: str, literals) -> str:
@@ -159,9 +174,16 @@ def read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8-sig", errors="replace")
 
 
+def read_text_strict(path: Path) -> str:
+    # Strict decoding so undecodable content fails closed in scan mode
+    # instead of being silently coerced via errors="replace".
+    return path.read_text(encoding="utf-8-sig")
+
+
 def scan_han(scan_root: Path, rels, literals):
     hits = []  # (rel, line, col)
     files_with_han = set()
+    read_errors = []
     for rel in rels:
         full = scan_root / rel
         cleaned_path = strip_literals(rel, literals)
@@ -169,15 +191,22 @@ def scan_han(scan_root: Path, rels, literals):
             hits.append((rel, 0, 0))
             files_with_han.add(rel)
         try:
-            text = read_text(full)
-        except OSError:
+            text = read_text_strict(full)
+        except (OSError, UnicodeDecodeError) as exc:
+            # Never skip an unreadable scan-set file silently: warn on
+            # stderr and fail the run (exit 1 in main).
+            print(
+                f"warning: cannot read {rel}: {exc}",
+                file=sys.stderr,
+            )
+            read_errors.append(rel)
             continue
         for lineno, line in enumerate(text.splitlines(), start=1):
             cleaned = strip_literals(line, literals)
             for match in HAN_RE.finditer(cleaned):
                 hits.append((rel, lineno, match.start() + 1))
                 files_with_han.add(rel)
-    return hits, files_with_han
+    return hits, files_with_han, read_errors
 
 
 def parity_counts(text: str):
@@ -215,6 +244,7 @@ def git_show(scan_root: Path, ref: str, rel: str):
 def run_parity(scan_root: Path, rels, ref: str) -> int:
     compared = 0
     mismatches = 0
+    read_errors = 0
     for rel in rels:
         full = scan_root / rel
         if not full.is_file():
@@ -223,7 +253,12 @@ def run_parity(scan_root: Path, rels, ref: str) -> int:
         if ref_text is None:
             continue
         compared += 1
-        work_text = read_text(full)
+        try:
+            work_text = read_text_strict(full)
+        except (OSError, UnicodeDecodeError) as exc:
+            print(f"warning: cannot read {rel}: {exc}", file=sys.stderr)
+            read_errors += 1
+            continue
         work_counts = parity_counts(work_text)
         ref_counts = parity_counts(ref_text)
         if work_counts != ref_counts:
@@ -236,7 +271,9 @@ def run_parity(scan_root: Path, rels, ref: str) -> int:
     print(f"parity_ref: {ref}")
     print(f"files_compared: {compared}")
     print(f"files_mismatched: {mismatches}")
-    return 1 if mismatches else 0
+    if read_errors:
+        print(f"files_unreadable: {read_errors}", file=sys.stderr)
+    return 1 if (mismatches or read_errors) else 0
 
 
 def resolve_scan(path_arg):
@@ -277,10 +314,21 @@ def main(argv=None) -> int:
 
     scan_root, explicit_rels = resolve_scan(args.path)
     if explicit_rels is not None:
-        rels = [r for r in explicit_rels if r in META_ARTIFACTS or is_in_scan_set(r)]
         # An explicitly named file is scanned even if a prefix rule
-        # would not normally include it, unless it is a meta-artifact.
-        rels = [r for r in explicit_rels if r not in META_ARTIFACTS]
+        # would not normally include it, unless it is a meta-artifact
+        # or inside an excluded other-host directory. Excluded files
+        # get a visible warning (still exit 0) so "excluded" is
+        # distinguishable from "clean".
+        rels = []
+        for r in explicit_rels:
+            excluded_host = any(
+                r.startswith(f"skills/story-setup/references/{host}/")
+                for host in EXCLUDED_HOST_DIRS
+            )
+            if r in META_ARTIFACTS or excluded_host:
+                print(f"excluded: {r}", file=sys.stderr)
+            else:
+                rels.append(r)
     else:
         rels = collect_files(scan_root)
 
@@ -296,9 +344,15 @@ def main(argv=None) -> int:
             # self-test root that intentionally has its own allowlist.
             if scan_root.resolve() == default_repo_root():
                 allowlist_path = fallback
-    literals = read_allowlist(allowlist_path)
+    literals, allowlist_errors = read_allowlist(allowlist_path)
+    for lineno, raw in allowlist_errors:
+        print(
+            f"{allowlist_path}:{lineno}: allowlist line without TAB "
+            f"separator: {raw}",
+            file=sys.stderr,
+        )
 
-    hits, files_with_han = scan_han(scan_root, rels, literals)
+    hits, files_with_han, read_errors = scan_han(scan_root, rels, literals)
     for rel, lineno, col in hits[:MAX_PRINTED_HITS]:
         if lineno == 0:
             print(f"{rel}:0:0: path contains Han")
@@ -309,7 +363,11 @@ def main(argv=None) -> int:
     print(f"files_scanned: {len(rels)}")
     print(f"files_with_han: {len(files_with_han)}")
     print(f"han_hits: {len(hits)}")
-    return 1 if hits else 0
+    if read_errors:
+        print(f"files_unreadable: {len(read_errors)}", file=sys.stderr)
+    if allowlist_errors:
+        print(f"allowlist_errors: {len(allowlist_errors)}", file=sys.stderr)
+    return 1 if (hits or read_errors or allowlist_errors) else 0
 
 
 if __name__ == "__main__":
