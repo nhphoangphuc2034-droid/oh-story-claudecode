@@ -95,6 +95,60 @@ REPORT_CITE_RE = re.compile(r"拆文报告·([\u4e00-\u9fff]+?)第")
 EM_TEMPLATE_HEADING = r"^#{2,3}\s+(?:Stage 3\s+|\d+\.\s*)?情绪模块\.md"
 RHYTHM_TEMPLATE_HEADING = r"^#{2,3}\s+(?:Stage 3\s+|\d+\.\s*)?节奏\.md"
 
+# Cầu tạm song ngữ (B2-fix, OH-B2-FIX-001): các file B2 đã dịch sang tiếng Việt trong
+# khi một số references thuộc B3 còn tiếng Trung, và cùng một thuật ngữ gốc được B2
+# dịch thành các cách diễn đạt khác nhau ở các file khác nhau. Các bảng dưới chuẩn
+# hoá mọi biến thể về một dạng canonical duy nhất để so khớp — không thả lỏng: mỗi
+# biến thể vẫn phải khớp đúng một canonical, tên lạ vẫn fail. Khi B3 dịch xong các
+# references còn lại và thuật ngữ được thống nhất trong prose, phải rà lại và bỏ
+# các cầu tạm này.
+EMOTION_ALIASES = {
+    # Gốc Hán (còn trong topic-match thuộc B3) và biến thể tiếng Việt trong bảng
+    # cảm xúc của story-short-scan -> tên canonical trong bảng Phase 1 của
+    # story-short-write (Loại cảm xúc).
+    "意难平": "Khó nguôi",
+    "Khó nguôi ngoai": "Khó nguôi",
+    "反转震撼": "Đảo ngược chấn động",
+    "Chấn động đảo ngược": "Đảo ngược chấn động",
+    "爽感释放": "Sảng cảm phóng thích",
+    "Giải tỏa sảng khoái": "Sảng cảm phóng thích",
+    "治愈温暖": "Chữa lành ấm áp",
+    "细思极恐": "Càng nghĩ càng sợ",
+    "Sợ hãi khi nghĩ kỹ": "Càng nghĩ càng sợ",
+    "共鸣感动": "Cộng minh cảm động",
+    "Đồng cảm cảm động": "Cộng minh cảm động",
+}
+PLATFORM_ALIASES = {"未定": "chưa định", "其他": "Khác", "khác": "Khác"}
+LENGTH_ALIASES = {"长篇": "Truyện dài", "短篇": "Truyện ngắn"}
+TASK_LABEL_ALIASES = {
+    # Nhãn nhiệm vụ khử mùi: writer template (B2) đã Việt, agent-calls (B3) còn Hán.
+    "审查+去AI味": "thẩm tra + khử mùi AI",
+    "审查去味": "thẩm tra + khử mùi AI",
+}
+SHORT_SCAN_SECTION_ALIASES = {"khớp chọn đề": "选题匹配"}
+
+
+def canon_emotion(name: str) -> str:
+    name = name.strip()
+    return EMOTION_ALIASES.get(name, name)
+
+
+def canon_platform(value: str) -> str:
+    value = value.strip()
+    return PLATFORM_ALIASES.get(value, value)
+
+
+def canon_length(value: str) -> str:
+    value = value.strip()
+    return LENGTH_ALIASES.get(value, value)
+
+
+def canon_task_label(label: str) -> str:
+    label = re.sub(r"\s*\+\s*", " + ", label.strip())
+    if label in TASK_LABEL_ALIASES:
+        return TASK_LABEL_ALIASES[label]
+    return TASK_LABEL_ALIASES.get(label.replace(" + ", "+"), label)
+
 
 class Repo:
     """读仓库文件；负例测试用 overrides 换掉个别文件的内容。"""
@@ -513,11 +567,14 @@ def check_short_platforms(repo: Repo) -> list[str]:
             elif not accepted.match(target):
                 failures.append(f"{TOPIC_MATCH}: 对照表目标平台「{target}」过不了 check-phase2-contract.js")
 
-    described = re.search(r"分析(.+?)等平台", repo.text(SHORT_SCAN_SKILL))
+    described = (
+        re.search(r"các nền tảng (.+?), nắm bắt", repo.text(SHORT_SCAN_SKILL))
+        or re.search(r"分析(.+?)等平台", repo.text(SHORT_SCAN_SKILL))
+    )
     if not described:
-        failures.append(f"{SHORT_SCAN_SKILL}: 没从 description 解析出扫榜平台，确认写法后更新本测试")
+        failures.append(f"{SHORT_SCAN_SKILL}: 没从 description 解析出扫榜平台 (các nền tảng …)，确认写法后更新本测试")
     else:
-        for platform in split_terms(described.group(1), "、"):
+        for platform in split_terms(described.group(1), "、,"):
             if not any(platform in name or name in platform for name in covered):
                 failures.append(f"{TOPIC_MATCH}: 扫榜支持「{platform}」，对照表里没有这一行")
     return failures
@@ -531,8 +588,10 @@ SHORT_WRITE_SKILL = "skills/story-short-write/SKILL.md"
 def short_write_emotions(repo: Repo) -> list[str]:
     """写作端 Phase 1 情绪表：六种情绪名称。"""
     for header, rows in tables(repo.text(SHORT_WRITE_SKILL)):
-        if header and header[0] == "情绪类型" and "常见流派" in header:
-            return [row[0] for row in rows if row]
+        if header and header[0] in ("情绪类型", "Loại cảm xúc") and any(
+            "常见流派" in cell or "Thể loại thường gặp" in cell for cell in header
+        ):
+            return [canon_emotion(row[0]) for row in rows if row]
     return []
 
 
@@ -550,19 +609,28 @@ def check_short_scan_handoff(repo: Repo) -> list[str]:
         failures.append(f"{SHORT_WRITE_SKILL}: 没找到读取 `短篇扫榜结论.md` 的写法，确认读取写法后更新本测试")
     else:
         where = f"{SHORT_WRITE_SKILL}:{line_no(write, read_line.start())}"
-        for name in QUOTED_RE.findall(read_line.group(0)):
-            if not re.search(rf"^##\s+{re.escape(name)}\s*$", template, re.M):
-                failures.append(f"{where}: 读结论文件的「{name}」，topic-match 模板里没有这一节")
-        if "复扫日期" in read_line.group(0) and not re.search(r"^- 复扫日期：", template, re.M):
-            failures.append(f"{where}: 读结论文件的「复扫日期」，topic-match 模板文件头里没有这个字段")
+        read_names = QUOTED_RE.findall(read_line.group(0)) + re.findall(r"«([^»]+)»", read_line.group(0))
+        for name in read_names:
+            template_name = SHORT_SCAN_SECTION_ALIASES.get(name, name)
+            if not (
+                re.search(rf"^##\s+{re.escape(name)}\s*$", template, re.M)
+                or re.search(rf"^##\s+{re.escape(template_name)}\s*$", template, re.M)
+            ):
+                failures.append(f"{where}: 读结论文件的「{template_name}」，topic-match 模板里没有这一节")
+        if ("复扫日期" in read_line.group(0) or "ngày quét lại" in read_line.group(0)) and not re.search(
+            r"^- (?:复扫日期|Ngày quét lại)：", template, re.M
+        ):
+            failures.append(f"{where}: 读结论文件的「复扫日期」(ngày quét lại)，topic-match 模板文件头里没有这个字段")
     if "`短篇扫榜结论.md`" not in repo.text(SHORT_SCAN_SKILL):
         failures.append(f"{SHORT_SCAN_SKILL}: 没写结论落到 `短篇扫榜结论.md`，写作端按这个文件名找")
 
     # 选题时读 `征稿要求.md`：存这份文件的写法要在 SKILL 里。平台参考只读所选的那份，
     # 写在某个平台参考里，选了别的平台的作者发来的征稿要求就不会落盘。
     skill = repo.text(SHORT_SCAN_SKILL)
-    if "`征稿要求.md`" in skill and not re.search(r"^.*存进.*`征稿要求\.md`.*$", skill, re.M):
-        failures.append(f"{SHORT_SCAN_SKILL}: 选题时读 `征稿要求.md`，SKILL 里没写把征稿要求存进这个文件")
+    if "`征稿要求.md`" in skill and not re.search(
+        r"^.*(?:存进|存入|lưu vào).*`征稿要求\.md`.*$", skill, re.M
+    ):
+        failures.append(f"{SHORT_SCAN_SKILL}: 选题时读 `征稿要求.md`，SKILL 里没写把征稿要求存进这个文件 (lưu vào `征稿要求.md`)")
 
     # 目标情绪以写作端 Phase 1 情绪表为准。
     emotions = short_write_emotions(repo)
@@ -570,17 +638,17 @@ def check_short_scan_handoff(repo: Repo) -> list[str]:
         return failures + [f"{SHORT_WRITE_SKILL}: 没解析出 Phase 1 情绪表（表头「情绪类型 … 常见流派」），确认写法后更新本测试"]
     scan_table = None
     for header, rows in tables(repo.text(SHORT_SCAN_SKILL)):
-        if header and header[0] == "情绪":
+        if header and header[0] in ("情绪", "Cảm xúc"):
             scan_table = rows
             break
     if scan_table is None:
-        failures.append(f"{SHORT_SCAN_SKILL}: 缺少情绪对照表（表头「情绪 …」）")
+        failures.append(f"{SHORT_SCAN_SKILL}: 缺少情绪对照表（表头「情绪/Cảm xúc …」）")
     else:
         seen = set()
         for row in scan_table:
             name = row[0]
-            seen.add(name)
-            if name not in emotions:
+            seen.add(canon_emotion(name))
+            if canon_emotion(name) not in emotions:
                 failures.append(f"{SHORT_SCAN_SKILL}: 情绪对照表的「{name}」不在写作端情绪表里（{' / '.join(emotions)}）")
         for name in emotions:
             if name not in seen:
@@ -590,7 +658,7 @@ def check_short_scan_handoff(repo: Repo) -> list[str]:
         failures.append(f"{TOPIC_MATCH}: 模板缺「- 目标情绪：{{…}}」，写作端拿它当候选情绪")
     else:
         for choice in split_terms(re.sub(r"[，,].*$", "", match.group(1)), "/"):
-            if choice not in emotions:
+            if canon_emotion(choice) not in emotions:
                 failures.append(f"{TOPIC_MATCH}: 目标情绪可选「{choice}」，写作端情绪表里没有")
     return failures
 
@@ -728,11 +796,18 @@ def check_import_short(repo: Repo) -> list[str]:
     baseline = re.search(r"^## (已写部分的写法)", repo.text(IMPORT_SHORT), re.M)
     if not baseline:
         failures.append(f"{IMPORT_SHORT}: 设定模板没有「## 已写部分的写法」，确认写法后更新本测试")
-    elif "只补缺项" in repo.text(IMPORT_SHORT) and not (f"有「{baseline.group(1)}」" in design_text and "[待补充]" in design_text):
-        failures.append(f"{SHORT_DESIGN}: 导入说续写构思只补缺项，构思步骤没写有「{baseline.group(1)}」时只补 [待补充]")
-    draft_lines = [line for line in repo.text(SHORT_DRAFT).splitlines() if "**导入的书**" in line]
-    if not any("第 N+1 节" in line for line in draft_lines):
-        failures.append(f"{SHORT_DRAFT}: 导入的半成品要从下一节接着写，「导入的书」一段没写第 N+1 节")
+    elif "只补缺项" in repo.text(IMPORT_SHORT) and not re.search(
+        rf"(?:`{re.escape(baseline.group(1))}`|「{re.escape(baseline.group(1))}」)[^\n]*(?:只补|chỉ bổ sung)[^\n]*\[待补充\]",
+        design_text,
+    ):
+        failures.append(f"{SHORT_DESIGN}: 导入说续写构思只补缺项，构思步骤没写有「{baseline.group(1)}」时只补 [待补充] (khi có `{baseline.group(1)}` thì chỉ bổ sung `[待补充]`)")
+    draft_lines = [
+        line
+        for line in repo.text(SHORT_DRAFT).splitlines()
+        if "**导入的书**" in line or "**Sách đã nhập vào**" in line
+    ]
+    if not any("第 N+1 节" in line or "tiết N+1" in line for line in draft_lines):
+        failures.append(f"{SHORT_DRAFT}: 导入的半成品要从下一节接着写，「导入的书」一段没写第 N+1 节 (tiết N+1)")
     return failures
 
 
@@ -758,15 +833,25 @@ def check_agent_dispatch(repo: Repo) -> list[str]:
     explorer = repo.text(EXPLORER)
     researcher = repo.text(RESEARCHER)
     for label, heading, template, rel in (
-        ("story-explorer", r"「查故事资料」交 `story-explorer`", explorer, EXPLORER),
-        ("story-researcher", r"「查资料」交 `story-researcher`", researcher, RESEARCHER),
+        (
+            "story-explorer",
+            r"(?:「查故事资料」交|«Tra tư liệu câu chuyện» giao cho) `story-explorer`",
+            explorer,
+            EXPLORER,
+        ),
+        (
+            "story-researcher",
+            r"(?:「查资料」交|«Tra tài liệu» giao cho) `story-researcher`",
+            researcher,
+            RESEARCHER,
+        ),
     ):
         block = fenced_block_after(router, heading)
         keys = prompt_keys(block)
         if not keys:
             failures.append(f"{ROUTER}: 找不到派 {label} 的 prompt 模板")
             continue
-        protocol = section_body(template, "被调用协议")
+        protocol = section_body(template, "Giao thức được gọi") or section_body(template, "被调用协议")
         for key in keys:
             if f"`{key}`" not in protocol:
                 failures.append(f"{ROUTER}: 派 {label} 的 prompt 字段「{key}」不在 {rel} 的被调用协议里")
@@ -774,15 +859,19 @@ def check_agent_dispatch(repo: Repo) -> list[str]:
         row[0].strip("`") for header, rows in tables(explorer) if header and header[0] == "query_type" for row in rows
     }
     for header, rows in tables(router):
-        if len(header) >= 2 and header[1] == "查询类型":
+        if len(header) >= 2 and header[1] in ("查询类型", "Loại truy vấn"):
             for row in rows:
                 # 单元格第一个反引号值是查询类型，括号里的是参数取值。
                 for query_type in re.findall(r"^`([a-z_]+)`", row[1]):
                     if query_type not in explorer_types:
                         failures.append(f"{ROUTER}: 查询类型 {query_type} 不在 {EXPLORER} 的 query_type 表里")
     # 审稿给短篇填「无追踪」，检查员要认得这个写法，否则会把缺追踪判成证据不足。
-    if "「无追踪」" in repo.text(REVIEW_PROMPTS) and "「无追踪」" not in repo.text(CHECKER):
-        failures.append(f"{CHECKER}: 审稿给短篇写「无追踪」，检查员模板没有对应的短篇分支")
+    # Cầu tạm song ngữ: agent-prompts (B3) còn 「无追踪」, checker template (B2) đã
+    # viết “không theo dõi”. Nhận cả hai phía; thiếu phía checker thì fail như cũ.
+    review_no_tracking = any(token in repo.text(REVIEW_PROMPTS) for token in ("无追踪", "không theo dõi"))
+    checker_no_tracking = any(token in repo.text(CHECKER) for token in ("无追踪", "không theo dõi"))
+    if review_no_tracking and not checker_no_tracking:
+        failures.append(f"{CHECKER}: 审稿给短篇写「无追踪」/“không theo dõi”，检查员模板没有对应的短篇分支")
     return failures
 
 
@@ -864,13 +953,13 @@ IMPORT_SKILL = "skills/story-import/SKILL.md"
 def review_platform_rows(repo: Repo) -> list[tuple[str, set[str], str]]:
     """审稿端「篇幅 | 目标平台 | 叠加的平台表」映射表：[(篇幅, 平台取值, 平台表单元格)]。"""
     for header, rows in tables(repo.text(REVIEW_SKILL)):
-        if header[:2] == ["篇幅", "目标平台"]:
+        if header[:2] in (["篇幅", "目标平台"], ["Độ dài", "Nền tảng mục tiêu"]):
             parsed = []
             for row in rows:
                 if len(row) < 3:
                     continue
-                values = {re.sub(r"[（(].*?[）)]", "", v).strip() for v in split_terms(row[1], "、")}
-                parsed.append((row[0], values, row[2]))
+                values = {canon_platform(re.sub(r"[（(].*?[）)]", "", v)) for v in split_terms(row[1], "、,")}
+                parsed.append((canon_length(row[0]), values, row[2]))
             return parsed
     return []
 
@@ -880,11 +969,11 @@ def check_review_platforms(repo: Repo) -> list[str]:
     failures: list[str] = []
     rows = review_platform_rows(repo)
     if not rows:
-        return [f"{REVIEW_SKILL}: 找不到「篇幅 | 目标平台 | 叠加的平台表」映射表"]
-    covered: dict[str, set[str]] = {"长篇": set(), "短篇": set()}
+        return [f"{REVIEW_SKILL}: 找不到「篇幅 | 目标平台 | 叠加的平台表」映射表 (Độ dài | Nền tảng mục tiêu | Bảng nền tảng cộng thêm)"]
+    covered: dict[str, set[str]] = {"Truyện dài": set(), "Truyện ngắn": set()}
     for length, values, target in rows:
         if length not in covered:
-            failures.append(f"{REVIEW_SKILL}: 平台映射表的篇幅「{length}」不是长篇/短篇")
+            failures.append(f"{REVIEW_SKILL}: 平台映射表的篇幅「{length}」不是长篇/短篇 (Truyện dài/Truyện ngắn)")
             continue
         covered[length] |= values
         for path in re.findall(r"`(story-review/references/rubrics/[^`]+\.md)`", target):
@@ -894,24 +983,26 @@ def check_review_platforms(repo: Repo) -> list[str]:
     producers: list[tuple[str, str, list[str]]] = []
     setup = re.search(r"- 目标平台：\{([^}；]+)", repo.text(LONG_SETUP))
     if setup:
-        producers.append((LONG_SETUP, "长篇", split_terms(setup.group(1), "/")))
+        producers.append((LONG_SETUP, "Truyện dài", split_terms(setup.group(1), "/")))
     else:
         failures.append(f"{LONG_SETUP}: 没找到题材定位模板的「目标平台」取值，确认写法后更新本测试")
     design = re.search(r"- 目标平台：\{([^}]+)\}", repo.text(SHORT_DESIGN))
     if design:
-        producers.append((SHORT_DESIGN, "短篇", split_terms(design.group(1), "/")))
+        producers.append((SHORT_DESIGN, "Truyện ngắn", split_terms(design.group(1), "/")))
     else:
         failures.append(f"{SHORT_DESIGN}: 没找到设定模板的「目标平台」取值，确认写法后更新本测试")
-    imported = re.search(r"目标平台（长篇：([^；]+)；短篇：([^）]+)）", repo.text(IMPORT_SKILL))
+    imported = re.search(
+        r"nền tảng mục tiêu \(truyện dài: ([^;]+); truyện ngắn: ([^)]+)\)", repo.text(IMPORT_SKILL)
+    ) or re.search(r"目标平台（长篇：([^；]+)；短篇：([^）]+)）", repo.text(IMPORT_SKILL))
     if imported:
-        producers.append((IMPORT_SKILL, "长篇", split_terms(imported.group(1), "/")))
-        producers.append((IMPORT_SKILL, "短篇", split_terms(imported.group(2), "/")))
+        producers.append((IMPORT_SKILL, "Truyện dài", split_terms(imported.group(1), "/")))
+        producers.append((IMPORT_SKILL, "Truyện ngắn", split_terms(imported.group(2), "/")))
     else:
         failures.append(f"{IMPORT_SKILL}: 没找到 Phase 1 的目标平台选项，确认写法后更新本测试")
 
     for where, length, values in producers:
         for value in values:
-            if value not in covered[length]:
+            if canon_platform(value) not in covered[length]:
                 failures.append(f"{where}: {length}目标平台可写「{value}」，{REVIEW_SKILL} 的平台映射表没有这一项")
     return failures
 
@@ -919,9 +1010,11 @@ def check_review_platforms(repo: Repo) -> list[str]:
 def check_review_checker_fields(repo: Repo) -> list[str]:
     """consistency-checker 模板要调用方随 prompt 传的字段，审稿端的 prompt 要逐个给出。"""
     template = repo.text(CHECKER)
-    match = re.search(r"用调用方随 prompt 传入的((?:\s*/?\s*`[a-z_]+`)+)", template)
+    match = re.search(r"用调用方随 prompt 传入的((?:\s*/?\s*`[a-z_]+`)+)", template) or re.search(
+        r"((?:`[a-z_]+`\s*/?\s*)+)do bên gọi truyền kèm prompt", template
+    )
     if not match:
-        return [f"{CHECKER}: 没找到「调用方随 prompt 传入的」字段，确认写法后更新本测试"]
+        return [f"{CHECKER}: 没找到「调用方随 prompt 传入的」字段 (do bên gọi truyền kèm prompt)，确认写法后更新本测试"]
     fields = re.findall(r"`([a-z_]+)`", match.group(1))
     prompts = repo.text(REVIEW_PROMPTS)
     start = re.search(r"^\*\*Agent 3: consistency-checker\*\*", prompts, re.M)
@@ -983,15 +1076,21 @@ def check_deslop_handoff(repo: Repo) -> list[str]:
     scans = [line for line in deslop.splitlines() if line.startswith('node scripts/check-ai-patterns.js ')]
     if '由正文路径定书目录与篇幅' in deslop or len(scans) < 2 or any('--mode=MODE' not in line.split() for line in scans):
         failures.append("去味预检和复扫须沿用主会话判定的篇幅模式")
-    protocol = template[template.find("## 被调用协议"):]
-    known_labels = set(re.findall(r"prompt 标「([^」]+)」", protocol))
+    protocol_start = template.find("## Giao thức được gọi")
+    if protocol_start < 0:
+        protocol_start = template.find("## 被调用协议")
+    protocol = template[protocol_start:] if protocol_start >= 0 else ""
+    known_labels = set(re.findall(r"prompt (?:标|đánh dấu) [“「]([^”」]+)[”」]", protocol))
+    known_canon = {canon_task_label(label) for label in known_labels}
     gate_headings = set(re.findall(r"^## (.+)$", repo.text(DESLOP_GATES), re.M))
     for rel in DESLOP_WRITER_CALLERS:
         text = repo.text(rel).replace("\\n", "\n")
-        for label in re.findall(r"任务描述：([^\n`{]*去AI味[^\n`{]*)", text):
-            if label.strip() not in known_labels:
+        for label in re.findall(r"(?:任务描述|Mô tả nhiệm vụ)：([^\n`{]*(?:去AI味|khử mùi AI)[^\n`{]*)", text):
+            if canon_task_label(label) not in known_canon:
                 failures.append(f"{rel}：任务标签「{label.strip()}」写手不认得（认得：{sorted(known_labels)}）")
-        for cited in re.findall(r"deslop-(?:gates|guide)(?:\.md)?「([^」]+)」", text):
+        cited_all = re.findall(r"deslop-(?:gates|guide)(?:\.md)?「([^」]+)」", text)
+        cited_all += re.findall(r"mục `([^`]+)`[^\n]*deslop-guide", text)
+        for cited in cited_all:
             if cited not in gate_headings:
                 failures.append(f"{rel}：点名的 deslop-guide.md「{cited}」不存在")
     return failures
@@ -1469,9 +1568,9 @@ NEGATIVE_CASES = (
     ("扫榜结论改了「选题匹配」标题", TOPIC_MATCH, "## 选题匹配", "## 选题方向", "选题匹配"),
     ("扫榜结论文件头丢了复扫日期", TOPIC_MATCH, "- 复扫日期：{YYYYMMDD}\n", "", "复扫日期"),
     ("征稿要求只在平台参考里落盘", SHORT_SCAN_SKILL,
-     "5. 作者发来征稿要求：原文存进输出目录的 `征稿要求.md`，题材、字数、截止日期当硬条件。\n", "", "征稿要求.md"),
+     "5. Tác giả gửi yêu cầu mời viết bài đến: nguyên văn lưu vào `征稿要求.md` trong thư mục đầu ra, đề tài, số chữ, ngày hết hạn làm điều kiện cứng.\n", "", "征稿要求.md"),
     ("选题匹配目标情绪写成题材名", TOPIC_MATCH, "{意难平 / 反转震撼", "{虐恋 / 反转震撼", "虐恋"),
-    ("扫榜情绪表写进写作端不存在的情绪", SHORT_SCAN_SKILL, "| 反转震撼 |",
+    ("扫榜情绪表写进写作端不存在的情绪", SHORT_SCAN_SKILL, "| Chấn động đảo ngược |",
      "| 震撼反转 |", "震撼反转"),
     ("选题决策模板丢了题材组合", TOPIC_DECISION, "- 题材组合：", "- 题材：", "题材组合"),
     ("待拆文验证挪出能爆的原因那一行", TOPIC_DECISION,
@@ -1481,15 +1580,15 @@ NEGATIVE_CASES = (
     ("导入短篇设定改了「这篇靠什么撑住」小节名", IMPORT_SHORT, "### 这篇靠什么撑住", "### 核心支点", "这篇靠什么撑住"),
     ("导入短篇设定丢了付费点字段", IMPORT_SHORT, "- 付费点：第 {N} 节末\n", "", "付费点"),
     ("导入短篇设定没写反派", IMPORT_SHORT, "- 反派：没有（{原因}）\n", "", "villain-contract"),
-    ("短篇构思不认导入的续写基线", SHORT_DESIGN, "有「已写部分的写法」", "有续写基线", "只补缺项"),
-    ("短篇写正文不从导入的下一节接着写", SHORT_DRAFT, "正文从第 N+1 节接着写", "正文接着写", "第 N+1 节"),
+    ("短篇构思不认导入的续写基线", SHORT_DESIGN, "khi có `已写部分的写法` thì", "khi có `基线续写` thì", "只补缺项"),
+    ("短篇写正文不从导入的下一节接着写", SHORT_DRAFT, "chính văn từ tiết N+1 viết tiếp", "chính văn viết tiếp", "tiết N+1"),
     ("路由派查资料助手用了模板不认的字段", ROUTER, "查询参数：{", "查询内容：{", "查询内容"),
-    ("资料研究助手模板丢了 cdp_port", RESEARCHER, "- `cdp_port`：CDP 端口号（可选，默认 9222）\n", "", "cdp_port"),
-    ("检查员模板丢了短篇分支", CHECKER, "或 prompt 写「无追踪」", "", "无追踪"),
+    ("资料研究助手模板丢了 cdp_port", RESEARCHER, "- `cdp_port`: số cổng CDP (tùy chọn, mặc định 9222)\n", "", "cdp_port"),
+    ("检查员模板丢了短篇分支", CHECKER, "hoặc prompt viết “không theo dõi”", "", "không theo dõi"),
     ("导入卷纲剧情段丢了单元编号注释", IMPORT_LONG, "{一句话} <!-- L1-01 -->", "{一句话}", "outline_view"),
     ("导入卷纲剧情段丢了这段让读者图什么", IMPORT_LONG, "- 这段让读者图什么：", "- 情绪引擎：", "这段让读者图什么"),
-    ("审稿平台映射漏了晋江", REVIEW_SKILL, "| 长篇 | 晋江 | `story-review/references/rubrics/female.md` |\n", "", "晋江"),
-    ("审稿平台映射漏了黑岩", REVIEW_SKILL, "七猫、黑岩、小程序", "七猫、小程序", "黑岩"),
+    ("审稿平台映射漏了晋江", REVIEW_SKILL, "| Truyện dài | 晋江 | `story-review/references/rubrics/female.md` |\n", "", "晋江"),
+    ("审稿平台映射漏了黑岩", REVIEW_SKILL, "七猫, 黑岩, 小程序", "七猫, 小程序", "黑岩"),
     ("审稿端不给 consistency-checker 传修订号", REVIEW_PROMPTS, "  state_revision：", "  修订号：", "state_revision"),
     ("去味索引漏了一类 blocking", DESLOP_EXPRESSION, "**`em-dash`**", "**`em_dash`**", "em-dash"),
     ("短篇派写手用了写手不认的去味标签", "skills/story-short-write/references/agent-calls.md",
