@@ -132,12 +132,12 @@ function sessionContextOutput(directory: string): string {
   return sessionStartMessages(projectRoot(directory), {
     host: "opencode",
     setupCommand: "/story-setup",
-    missingTargetMsg: "[story-setup] .story-deployed 缺少 target_cli；建议重新运行 /story-setup。",
+    missingTargetMsg: "[story-setup] .story-deployed thiếu target_cli; hãy chạy lại /story-setup.",
     wrongTargetMsg:
-      "[story-setup] 当前部署标记未包含 opencode；如需 OpenCode 项目适配，请重新运行 /story-setup 并选择 OpenCode。",
+      "[story-setup] Dấu mốc triển khai hiện tại chưa chứa opencode; nếu cần dùng cho dự án OpenCode, hãy chạy lại /story-setup và chọn OpenCode.",
     bookContextMsg: (bookRel: string, ctxRel: string) =>
-      `[story context] 当前书目：${bookRel}。继续长篇写作前先读取 ${ctxRel}。`,
-    bookProjectMsg: (bookRel: string) => `[story context] 检测到写作项目：${bookRel}。`,
+      `[story context] Thư mục sách hiện tại: ${bookRel}. Trước khi tiếp tục viết truyện dài, hãy đọc ${ctxRel}.`,
+    bookProjectMsg: (bookRel: string) => `[story context] Phát hiện dự án viết: ${bookRel}.`,
   }).join("\n")
 }
 
@@ -245,8 +245,8 @@ export default {
           const abs = resolveTarget(root, target, base)
           const reason = proseBlockReason(root, abs)
           if (reason) {
-            const source = event.tool === "shell" ? "已从 Shell 命令识别到正文写入目标。" : "已识别到正文写入目标。"
-            throw new Error(`${reason}（${source}）`)
+            const source = event.tool === "shell" ? "Đã nhận diện mục tiêu ghi chính văn từ lệnh Shell." : "Đã nhận diện mục tiêu ghi chính văn.";
+            throw new Error(`${reason} (${source})`)
           }
           warnings.push(...prosePreWriteWarnings(root, abs))
         }

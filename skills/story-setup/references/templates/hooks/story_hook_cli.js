@@ -195,7 +195,7 @@ function checkVersionUpdate(root) {
   } catch {}
 
   if (latest && latest !== cur && compareSemver(latest, cur) > 0) {
-    return `[INFO] 网文工具箱有新版本 v${latest}（当前 v${cur}）。更新：npx skills add zenstory-ai/oh-story-claudecode -y -g 后重跑 /story-setup；或对 /story 说“检查更新”。关掉提醒：export STORY_NO_UPDATE_CHECK=1\n`
+    return `[INFO] Hộp công cụ tiểu thuyết mạng có phiên bản mới v${latest} (hiện tại v${cur}). Cập nhật: npx skills add zenstory-ai/oh-story-claudecode -y -g rồi chạy lại /story-setup; hoặc nói với /story “kiểm tra cập nhật”. Tắt nhắc nhở: export STORY_NO_UPDATE_CHECK=1\n`
   }
   return ""
 }
@@ -234,8 +234,8 @@ function handleSessionStart(core) {
 
   const pendingRestart = path.join(root, ".claude", ".agents-pending-restart")
   if (fs.existsSync(pendingRestart) && source !== "compact" && source !== "clear") {
-    output += "[INFO] story-setup 刚部署/更新了 agents，本会话已重新加载——story-architect、narrative-writer 等 custom agent 现已注册可用。\n"
-    output += "  若写作 skill 仍提示 spawn 失败 / 降级 solo，说明你还在部署时的旧会话里，请再新开一个 Claude Code 会话。\n\n"
+    output += "[INFO] story-setup vừa triển khai/cập nhật agents, phiên này đã nạp lại——các custom agent như story-architect, narrative-writer hiện đã đăng ký dùng được.\n"
+    output += "  Nếu skill viết vẫn báo spawn thất bại / hạ cấp solo, nghĩa là bạn còn trong phiên cũ lúc triển khai, hãy mở một phiên Claude Code mới.\n\n"
     try { fs.unlinkSync(pendingRestart) } catch {}
   }
 
@@ -243,8 +243,8 @@ function handleSessionStart(core) {
   if (sentinel !== null) {
     const missingHooks = REQUIRED_HOOK_FILES.filter((file) => !fs.existsSync(path.join(root, ".claude", "hooks", file)))
     if (missingHooks.length) {
-      output += `[WARN] .story-deployed 存在但缺少 hook：${missingHooks.join(" ")} \n`
-      output += "  修复：重新运行 /story-setup 恢复缺失的 hook。\n\n"
+      output += `[WARN] .story-deployed tồn tại nhưng thiếu hook: ${missingHooks.join(" ")} \n`
+      output += "  Sửa chữa: chạy lại /story-setup để khôi phục hook bị thiếu.\n\n"
     }
 
     const versionNotice = core.agentsVersionNotice(root, { sentinel, setupCommand: "/story-setup" })
@@ -254,7 +254,7 @@ function handleSessionStart(core) {
 
     for (const field of ["setup_skill_version", "target_cli", "resolver_strategy", "references_dir"]) {
       if (!sentinel[field]) {
-        output += `[WARN] .story-deployed 缺少 ${field} 字段。重新运行 /story-setup 刷新部署元信息。\n\n`
+        output += `[WARN] .story-deployed thiếu trường ${field}. Chạy lại /story-setup để làm mới metadata triển khai.\n\n`
       }
     }
 
@@ -266,17 +266,17 @@ function handleSessionStart(core) {
         if (!hasTopLevelMarkdown(resolved)) missingRefs.push(entry)
       }
       if (missingRefs.length) {
-        output += `[WARN] story-setup 参考资料包缺失或为空：${missingRefs.join(", ")}。重新运行 /story-setup；若重跑后仍报这条，是 skill 包本身没装全，按你的安装方式重装 oh-story-claudecode（npx skills add 或 marketplace 面板）再部署。\n\n`
+        output += `[WARN] Gói tư liệu tham khảo của story-setup bị thiếu hoặc trống: ${missingRefs.join(", ")}. Chạy lại /story-setup; nếu chạy lại vẫn báo dòng này, là gói skill bản thân chưa cài đủ, hãy cài lại oh-story-claudecode theo cách cài của bạn (npx skills add hoặc bảng marketplace) rồi triển khai.\n\n`
       }
     }
   } else {
-    output += "[WARN] 写作环境未部署。运行 /story-setup 初始化。\n\n"
+    output += "[WARN] Môi trường viết chưa triển khai. Chạy /story-setup để khởi tạo.\n\n"
   }
 
   const branch = gitText(root, ["branch", "--show-current"])
   if (branch) {
-    output += "=== 写作进度 ===\n"
-    output += `分支：${branch}\n`
+    output += "=== Tiến độ viết ===\n"
+    output += `Nhánh: ${branch}\n`
     const recent = gitText(root, ["log", "--oneline", "-5"])
     if (recent) output += `${recent}\n`
     output += "\n"
@@ -290,13 +290,13 @@ function handleSessionStart(core) {
       try {
         snapshot = fs.readFileSync(contextFile, "utf8").split(/\r?\n/).slice(0, 18).join("\n")
       } catch {}
-      output += `--- 当前位置 ---\n${snapshot}\n---\n\n`
+      output += `--- Vị trí hiện tại ---\n${snapshot}\n---\n\n`
     }
   }
 
   const incomplete = core.discoverIncompleteAnalyses(root)
   if (incomplete.length > 0) {
-    output += `[INFO] 拆文库/ 中有 ${incomplete.length} 个未完成拆文。运行 /story-long-analyze 或 /story-short-analyze。\n`
+    output += `[INFO] Trong 拆文库/ có ${incomplete.length} phân tích chưa hoàn thành. Chạy /story-long-analyze hoặc /story-short-analyze.\n`
   }
 
   output += checkVersionUpdate(root)
@@ -355,7 +355,7 @@ function handlePostCompact(core) {
   if (book && fs.existsSync(ctx)) {
     process.stdout.write(`Context was compacted. Read ${core.safeRelative(root, ctx)} (${countFileLines(ctx)} lines) to restore writing context.\n`)
   } else {
-    process.stdout.write("Context was compacted. Check 追踪/上下文.md to restore context.\n")
+    process.stdout.write("Ngữ cảnh đã nén. Kiểm tra 追踪/上下文.md để khôi phục ngữ cảnh.\n")
   }
 }
 
@@ -367,7 +367,7 @@ function handlePreToolProseGuard(core) {
     obj = JSON.parse(raw)
   } catch (error) {
     const detail = error && error.message ? error.message : String(error)
-    process.stderr.write(`⚠ Bash 正文写入守卫解析失败，本次按 fail-open 放行；请改用 Write/Edit 或修复 hook：${detail}\n`)
+    process.stderr.write(`⚠ Phân tích chốt chặn ghi chính văn qua Bash thất bại, lần này cho qua theo fail-open; hãy đổi sang Write/Edit hoặc sửa hook: ${detail}\n`)
     return
   }
 
@@ -403,7 +403,7 @@ function handlePreToolProseGuard(core) {
     seen.add(abs)
     const reason = core.proseBlockReason(root, abs)
     if (reason) {
-      process.stderr.write(`${reason}（已从 Bash 命令识别到正文写入目标。）\n`)
+      process.stderr.write(`${reason} (Đã nhận diện mục tiêu ghi chính văn từ lệnh Bash.)\n`)
       process.exit(2)
     }
     warnings.push(...core.prosePreWriteWarnings(root, abs))
@@ -490,19 +490,19 @@ function handleAnalysisInputGuard() {
   const absolute = canonicalPath(path.resolve(root, target))
   const reasons = []
   const match = /^输入-(RAW|REUSE)-(\d+)-(\d+)\.md$/.exec(path.basename(absolute))
-  if (!match) reasons.push("文件名必须是 输入-{RAW|REUSE}-{起章}-{止章}.md")
-  else if (Number(match[2]) < 1 || Number(match[3]) < Number(match[2])) reasons.push("批次章号范围无效")
+  if (!match) reasons.push("Tên file phải là 输入-{RAW|REUSE}-{起章}-{止章}.md (kiểu mẫu bất biến)")
+  else if (Number(match[2]) < 1 || Number(match[3]) < Number(match[2])) reasons.push("Phạm vi số chương của lô không hợp lệ")
   const cacheDir = path.dirname(absolute)
   const bookDir = path.dirname(cacheDir)
-  if (path.basename(cacheDir) !== "_analysis_cache") reasons.push("只能写在拆文目录的 _analysis_cache/ 下")
+  if (path.basename(cacheDir) !== "_analysis_cache") reasons.push("Chỉ được viết dưới _analysis_cache/ của thư mục phân tích")
   else if (!["chapter_index.csv", "_progress.md"].some((name) => fs.existsSync(path.join(bookDir, name)))) {
-    reasons.push("上级目录不是拆文目录（缺 chapter_index.csv 与 _progress.md）")
+    reasons.push("Thư mục cha không phải thư mục phân tích (thiếu chapter_index.csv và _progress.md)")
   }
-  if (!isPathInside(root, absolute)) reasons.push("路径在项目目录之外")
+  if (!isPathInside(root, absolute)) reasons.push("Đường dẫn nằm ngoài thư mục dự án")
   if (reasons.length) {
     process.stderr.write(
-      `⛔ chapter-extractor 写入被拦截：${target}\n${reasons.join("；")}。\n` +
-        "只允许写调用方给的 {拆文目录}/_analysis_cache/输入-{批次ID}.md（批次 ID 如 RAW-4-6），不写其他文件。"
+      `⛔ Ghi của chapter-extractor bị chặn: ${target}\n${reasons.join("; ")}.\n` +
+        "Chỉ cho phép viết {拆文目录}/_analysis_cache/输入-{批次ID}.md (ID lô như RAW-4-6) do bên gọi đưa, không viết file khác."
     )
     process.exit(2)
   }
@@ -521,11 +521,11 @@ function main() {
   } catch (error) {
     const detail = error && error.message ? error.message : String(error)
     if (command === "pre-tool-prose-guard") {
-      process.stderr.write(`⚠ Bash 正文写入守卫解析失败，本次按 fail-open 放行；请改用 Write/Edit 或修复 hook：${detail}\n`)
+      process.stderr.write(`⚠ Phân tích chốt chặn ghi chính văn qua Bash thất bại, lần này cho qua theo fail-open; hãy đổi sang Write/Edit hoặc sửa hook: ${detail}\n`)
       return
     }
     if (command === "session-start") {
-      process.stdout.write(`[WARN] story_hook_core.js 加载失败：${detail}。重新运行 /story-setup 恢复。\n`)
+      process.stdout.write(`[WARN] Nạp story_hook_core.js thất bại: ${detail}. Chạy lại /story-setup để khôi phục.\n`)
       return
     }
     process.stderr.write(`[oh-story claude hook] failed to load story_hook_core.js: ${detail}\n`)
@@ -548,7 +548,7 @@ function main() {
   } catch (error) {
     const detail = error && error.message ? error.message : String(error)
     if (command === "pre-tool-prose-guard") {
-      process.stderr.write(`⚠ Bash 正文写入守卫解析失败，本次按 fail-open 放行；请改用 Write/Edit 或修复 hook：${detail}\n`)
+      process.stderr.write(`⚠ Phân tích chốt chặn ghi chính văn qua Bash thất bại, lần này cho qua theo fail-open; hãy đổi sang Write/Edit hoặc sửa hook: ${detail}\n`)
       return
     }
     process.stderr.write(`[oh-story claude hook] ${detail}\n`)

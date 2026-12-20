@@ -783,7 +783,7 @@ def extract_sentinel_fields(text: str) -> Optional[dict[str, str]]:
     section_start: Optional[int] = None
     heading_level = 0
     for index, line in enumerate(lines):
-        match = re.match(r"^(#{2,6})\s+Step\s+[A-Za-z0-9]+[：:]\s*创建部署标记\s*$", line)
+        match = re.match(r"^(#{2,6})\s+Step\s+[A-Za-z0-9]+[：:]\s*(?:创建部署标记|Tạo dấu mốc triển khai)\s*$", line)
         if match:
             section_start = index + 1
             heading_level = len(match.group(1))
@@ -800,7 +800,7 @@ def extract_sentinel_fields(text: str) -> Optional[dict[str, str]]:
 
     marker_index: Optional[int] = None
     for index in range(section_start, section_end):
-        if "写入以下字段" in lines[index]:
+        if "写入以下字段" in lines[index] or "Viết các trường sau" in lines[index]:
             marker_index = index + 1
             break
     if marker_index is None:
@@ -865,7 +865,7 @@ def extract_current_version_fields(text: str) -> dict[str, str]:
     lines = text.splitlines()
     start: Optional[int] = None
     for index, line in enumerate(lines):
-        if re.fullmatch(r"##\s+当前版本\s*", line):
+        if re.fullmatch(r"##\s+(?:当前版本|Phiên bản hiện tại)\s*", line):
             start = index + 1
             break
     if start is None:
@@ -966,12 +966,39 @@ def progress_schema_pin_findings(repo_root: Path, expected: int) -> List[Finding
     return findings
 
 
+# Canonical Han dimension name -> Vietnamese name used in the translated
+# story-review SKILL.md. The references/quality-rubric.md table stays Han
+# until B3, so parity canonicalises both sides to the Han core name
+# (parenthetical suffixes such as the 150-word test scope are stripped).
+RUBRIC_VI_TO_HAN = {
+    "Phủ quyết một phiếu điểm độc thương mại": "商业毒点一票否决",
+    "Kiểm tra trượt đọc 150 chữ đầu": "首屏 150 字滑走测试",
+    "Điểm bán cốt lõi": "核心卖点",
+    "Đẩy xung đột tiến": "冲突推进",
+    "Điểm kẹt nhiệm vụ": "任务卡点",
+    "Sổ sách kìm nén và giải phóng cảm xúc": "情绪压抑与释放账本",
+    "Móc câu và kỳ vọng": "钩子与期待",
+    "Vòng lặp cốt truyện": "剧情循环",
+    "Xây dựng cao trào": "高潮构建",
+    "Động cơ nhân vật": "角色动机",
+    "Chất lượng đối thoại": "对话质量",
+    "Tiến triển quan hệ": "关系进展",
+    "Nhất quán thiết lập": "设定一致性",
+    "Trạng thái mối gieo trước": "伏笔状态",
+}
+
+
+def _rubric_canonical(name: str) -> str:
+    core = re.sub(r"[（(].*$", "", name).strip()
+    return RUBRIC_VI_TO_HAN.get(core, core)
+
+
 def rubric_dimension_names(repo_root: Path) -> Tuple[List[str], List[str]]:
     table: List[str] = []
     rubric_text = read_text(repo_root / "skills/story-review/references/quality-rubric.md") or ""
     in_table = False
     for line in rubric_text.splitlines():
-        if line.startswith("| 维度 |"):
+        if line.startswith("| 维度 |") or line.startswith("| Chiều |"):
             in_table = True
             continue
         if not in_table:
@@ -980,18 +1007,21 @@ def rubric_dimension_names(repo_root: Path) -> Tuple[List[str], List[str]]:
             break
         cell = line.split("|")[1].strip()
         if cell and not set(cell) <= {"-", ":"}:
-            table.append(cell)
+            table.append(_rubric_canonical(cell))
 
     embedded: List[str] = []
     skill_text = read_text(repo_root / "skills/story-review/SKILL.md") or ""
-    if "通用网文内容 rubric：" in skill_text:
-        block = skill_text.split("通用网文内容 rubric：", 1)[1]
-        for line in block.splitlines():
-            if not line.startswith("- "):
-                if embedded:
-                    break
-                continue
-            embedded.append(line[2:].split("：", 1)[0].strip())
+    for intro in ("通用网文内容 rubric：", "rubric nội dung tiểu thuyết mạng thông dụng:"):
+        if intro in skill_text:
+            block = skill_text.split(intro, 1)[1]
+            for line in block.splitlines():
+                if not line.startswith("- "):
+                    if embedded:
+                        break
+                    continue
+                head = re.split(r"[：:]", line[2:], maxsplit=1)[0].strip()
+                embedded.append(_rubric_canonical(head))
+            break
     return table, embedded
 
 

@@ -1,70 +1,70 @@
 ---
 name: story-short-scan
 version: 1.1.0
-description: "短篇网文扫榜。分析番茄短故事、知乎盐言、七猫、黑岩、点众等平台热门短篇数据，捕捉风口题材。触发方式：/story-short-scan、/短篇扫榜、「短篇什么火」「知乎故事排行」「番茄短故事排行」。"
+description: "Quét bảng truyện ngắn trên mạng. Phân tích dữ liệu truyện ngắn nóng trên các nền tảng 番茄短故事, 知乎盐言, 七猫, 黑岩, 点众, nắm bắt đề tài đang ở đầu gió. Cách kích hoạt: /story-short-scan, /quét bảng truyện ngắn, «truyện ngắn đang hot là gì», «xếp hạng truyện 知乎», «xếp hạng truyện ngắn 番茄短故事»."
 metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
 ---
-# story-short-scan：短篇网文扫榜
+# story-short-scan: Quét bảng tiểu thuyết mạng ngắn
 
-基于真实榜单样本分析短篇市场，从题材与简介提炼读者情绪体验、流派方向和验证办法。热度只在同一平台口径内比较（排名与互动量反映关注度而非故事质量）；短篇风口变化快，报告须注明样本日期、覆盖范围、可信度与复扫日期。
-
----
-
-## 扫榜流程
-
-### Phase 1：确认平台和方向
-
-用户已给出平台或方向时直接采用（有具体方向做定向深扫，无方向做全榜概览，多平台做对比），只问缺项：**「想看哪个平台、男频还是女频、哪类短篇？点众可直接采集；黑岩要有黑岩后台账号、先登录；番茄短故事、知乎盐言和七猫短篇请发榜单截图、文字或链接。手里有编辑的征稿要求也可以一起发来。」**
+Dựa vào mẫu bảng xếp hạng thực tế phân tích thị trường truyện ngắn, từ đề tài và phần giới thiệu chắt lọc trải nghiệm cảm xúc người đọc, hướng lưu phái và biện pháp kiểm chứng. Độ nóng chỉ so sánh trong cùng khẩu kính một nền tảng (thứ hạng và lượng tương tác phản ánh mức quan tâm chứ không phải chất lượng truyện); đầu gió truyện ngắn thay đổi rất nhanh, báo cáo bắt buộc ghi rõ ngày mẫu, phạm vi bao phủ, độ tin cậy và ngày quét lại.
 
 ---
 
-### Phase 2：确定数据来源
+## Quy trình quét bảng
 
-| 模式 | 说明 | 何时用 |
+### Phase 1: Xác nhận nền tảng và hướng
+
+Khi người dùng đã cho nền tảng hoặc hướng thì trực tiếp áp dụng (có hướng cụ thể làm quét sâu định hướng, không có hướng làm tổng quan toàn bảng, nhiều nền tảng làm đối chiếu), chỉ hỏi hạng thiếu: **«muốn xem nền tảng nào, kênh nam hay kênh nữ, loại truyện ngắn nào? 点众 có thể trực tiếp thu thập; 黑岩 phải có tài khoản hậu đài 黑岩, trước hết đăng nhập; 番茄短故事, 知乎盐言 và truyện ngắn 七猫 xin gửi ảnh chụp bảng, văn bản hoặc liên kết. Trong tay có yêu cầu mời viết bài của biên tập cũng có thể cùng gửi đến.»**
+
+---
+
+### Phase 2: Xác định nguồn dữ liệu
+
+| Chế độ | Thuyết minh | Khi nào dùng |
 |---|---|---|
-| **脚本采集** | 点众、黑岩：抓取平台页面，产出结构化文件 | 有 Chrome 环境时（优先） |
-| **作者提供** | 没有脚本的平台，或作者已有榜单 | 番茄短故事 / 知乎盐言 / 七猫短篇等 |
-| **内置知识** | 用历史实证资料提出待验证选题 | 无法联网、作者也没有数据时 |
+| **Thu thập bằng kịch bản** | 点众, 黑岩: bắt trang nền tảng, cho ra file có cấu trúc | Khi có môi trường Chrome (ưu tiên) |
+| **Tác giả cung cấp** | Nền tảng không có kịch bản, hoặc tác giả đã có bảng | 番茄短故事 / 知乎盐言 / truyện ngắn 七猫 v.v. |
+| **Kiến thức tích hợp sẵn** | Dùng tư liệu thực chứng lịch sử đề ra chủ đề cần kiểm chứng | Khi không nối mạng được, tác giả cũng không có dữ liệu |
 
-命令中的 `scripts/` 相对本 skill 根目录。
+`scripts/` trong lệnh tương đối so với thư mục gốc của skill này.
 
-1. 只读所选平台那一份：[点众](references/platform-dianzhong.md) / [黑岩](references/platform-heiyan.md) / [没有脚本的平台](references/manual-rank-input.md)。其中有网址、命令、字段、故障排查、平台分析维度和作者榜单的整理格式。
-2. 每次扫榜新建输出目录 `扫榜/{YYYYMMDD}/`（同日再扫加 `-2`）存本次榜单，不往旧目录追加（聚合会混进旧榜）。脚本自动命名文件，作者榜单按平台参考命名；某平台失败就跳过。对比时读上个日期目录的 `扫榜聚合.md`。
-3. 聚合：`node scripts/aggregate-rank.js {输出目录} --out {输出目录}/扫榜聚合.md --sparse 10 --scale short`。**主会话只读这份聚合**，需要原始简介与人设信息时再抽样：`node scripts/aggregate-rank.js {输出目录} --sample {题材/标签/书名词} --n 5`。
-4. 看聚合的「采集情况」：标了问题（书名没解出来、没采到、详情没取到）的榜单按平台参考排查重采；重采不了就在报告里说明结论不含它。
-5. 作者发来征稿要求：原文存进输出目录的 `征稿要求.md`，题材、字数、截止日期当硬条件。
+1. Chỉ đọc một phần của nền tảng đã chọn: [点众](references/platform-dianzhong.md) / [黑岩](references/platform-heiyan.md) / [nền tảng không có kịch bản](references/manual-rank-input.md). Trong đó có địa chỉ trang, lệnh, trường dữ liệu, rà soát sự cố, chiều phân tích nền tảng và định dạng sắp xếp bảng của tác giả.
+2. Mỗi lần quét bảng tạo mới thư mục đầu ra `扫榜/{YYYYMMDD}/` (cùng ngày quét lại thêm `-2`) lưu bảng lần này, không thêm vào thư mục cũ (tổng hợp sẽ lẫn bảng cũ). Kịch bản tự động đặt tên file, bảng của tác giả theo tham khảo nền tảng đặt tên; nền tảng nào thất bại thì bỏ qua. Khi đối chiếu đọc thư mục ngày trước của `扫榜聚合.md`.
+3. Tổng hợp: `node scripts/aggregate-rank.js {输出目录} --out {输出目录}/扫榜聚合.md --sparse 10 --scale short`. **Phiên chính chỉ đọc bản tổng hợp này**, cần phần giới thiệu gốc và thông tin nhân thiết khi đó mới lấy mẫu: `node scripts/aggregate-rank.js {输出目录} --sample {题材/标签/书名词} --n 5`.
+4. Xem mục «采集情况» của bản tổng hợp: bảng xếp hạng đánh dấu vấn đề (tên sách không giải ra được, không thu thập được, chi tiết không lấy được) theo tham khảo nền tảng rà soát thu thập lại; thu thập lại không được thì trong báo cáo nói rõ kết luận không chứa nó.
+5. Tác giả gửi yêu cầu mời viết bài đến: nguyên văn lưu vào `征稿要求.md` trong thư mục đầu ra, đề tài, số chữ, ngày hết hạn làm điều kiện cứng.
 
-**内置知识：** 跳过聚合，加载 [references/real-market-data.md](references/real-market-data.md)，明确标注「以下分析基于历史市场实证数据；未完成实时榜单校验前只能作为候选假设。」并列出需要复扫的平台页面。
+**Kiến thức tích hợp sẵn:** bỏ qua tổng hợp, tải [references/real-market-data.md](references/real-market-data.md), ghi rõ ràng «phân tích dưới đây dựa vào dữ liệu thực chứng thị trường lịch sử; trước khi hoàn thành kiểm chứng bảng thực thời chỉ có thể làm giả thiết ứng viên.» và liệt kê trang nền tảng cần quét lại.
 
 ---
 
-### Phase 3：数据分析
+### Phase 3: Phân tích dữ liệu
 
-有真实样本时，以聚合结果和平台参考的「分析维度」为准。趋势需对比同口径的多期样本；仅用内置知识时只给待验证候选，不填写当前数量、占比或涨跌。
+Khi có mẫu thực tế, lấy «chiều phân tích» của bản tổng hợp và tham khảo nền tảng làm chuẩn. Xu hướng cần đối chiếu mẫu nhiều kỳ cùng khẩu kính; chỉ dùng kiến thức tích hợp sẵn thì chỉ cho ứng viên cần kiểm chứng, không điền số lượng hiện tại, tỷ trọng hoặc tăng giảm.
 
-1. **情绪排行**：由主会话读简介或可用原文，看主要冲突怎样解决、结尾兑现了什么。每篇按下表计一种主要情绪。书名和标签只用来找样本，内容不足计「待定」。例如，同样标悬疑，揭开真相可能偏反转震撼，留下无法解释的威胁可能偏细思极恐。
-2. **题材热点**：据聚合找重复信号，再读样本确认反复出现的主线、设定或场景。需要推荐流派时，按实际内容提出候选并写依据，见 [选题匹配](references/topic-match.md)。
-3. **篇幅分布**：聚合的字数分布与各题材字数中位。
-4. **简介与书名写法**：抽样简介怎么前置冲突、留悬念，书名规格（区分知乎极短意象/概念名 vs 下沉平台两段式第一人称长标题）；可对照 [real-market-data](references/real-market-data.md) 的实证规律。
-5. **结尾类型**：按实际可辨识结局归类（明账清算 / 火葬场追悔 / HE发糖 / 细思极恐留白 / 克制回甘 / 开放式，或简记 HE / BE / 开放式），仅在样本看得出结局时统计。
-6. **人设模型**：抽样简介里反复出现的主角类型。
+1. **Xếp hạng cảm xúc**: do phiên chính đọc phần giới thiệu hoặc nguyên văn khả dụng, xem xung đột chính giải quyết như thế nào, kết thúc đã thực hiện điều gì. Mỗi bài theo bảng dưới tính một loại cảm xúc chính. Tên sách và nhãn chỉ dùng tìm mẫu, nội dung không đủ tính «chưa định». Ví dụ, cùng ghi trinh thám, vén màn chân tướng có thể thiên về chấn động đảo ngược, để lại uy hiếp không giải thích được có thể thiên về sợ hãi khi nghĩ kỹ.
+2. **Điểm nóng đề tài**: căn cứ bản tổng hợp tìm tín hiệu lặp lại, rồi đọc mẫu xác nhận tuyến chính, thiết lập hoặc cảnh lặp lại xuất hiện. Cần đề xuất lưu phái thì theo nội dung thực tế nêu ứng viên và viết căn cứ, xem [ghép chủ đề](references/topic-match.md).
+3. **Phân bố độ dài**: phân bố chữ của bản tổng hợp và trung vị số chữ từng đề tài.
+4. **Cách viết phần giới thiệu và tên sách**: lấy mẫu xem phần giới thiệu đưa xung đột lên trước thế nào, giữ hồi hộp ra sao, quy cách tên sách (phân biệt tên ý tượng/khái niệm cực ngắn kiểu 知乎 vs tiêu đề dài ngôi một dạng hai đoạn kiểu nền tảng đại chúng); có thể đối chiếu [real-market-data](references/real-market-data.md) quy luật thực chứng trong đó.
+5. **Loại kết thúc**: theo kết cục nhận diện được thực tế phân loại (thanh toán minh bạch / cháy rụi truy hối / HE phát đường / sợ hãi để lại khoảng trắng khi nghĩ kỹ / khắc chế hồi ngọt / mở, hoặc ghi tắt HE / BE / mở), chỉ khi mẫu nhìn ra kết cục mới thống kê.
+6. **Mô hình nhân thiết**: lấy mẫu xem loại nhân vật chính lặp lại xuất hiện trong phần giới thiệu.
 
-| 情绪 | 看冲突解决后留给读者的感受 |
+| Cảm xúc | Xem sau khi xung đột giải quyết lưu lại cho người đọc cảm giác gì |
 |---|---|
-| 意难平 | 关键关系或机会错过且无法挽回 |
-| 反转震撼 | 新真相让人重新理解之前的情节 |
-| 爽感释放 | 憋屈终于反击、翻身或清算 |
-| 治愈温暖 | 被接纳、被保护，或关系逐步修复 |
-| 细思极恐 | 表面结束后仍能看见威胁 |
-| 共鸣感动 | 日常处境或艰难选择让人代入 |
+| Khó nguôi ngoai | Quan hệ then chốt hoặc cơ hội bỏ lỡ và không thể vãn hồi |
+| Chấn động đảo ngược | Chân tướng mới khiến hiểu lại các tình tiết trước |
+| Giải tỏa sảng khoái | Ức khuất cuối cùng phản công, lật mình hoặc thanh toán |
+| Chữa lành ấm áp | Được tiếp nhận, được bảo vệ, hoặc quan hệ dần sửa chữa |
+| Sợ hãi khi nghĩ kỹ | Sau khi bề mặt kết thúc vẫn còn nhìn thấy uy hiếp |
+| Đồng cảm cảm động | Hoàn cảnh hằng ngày hoặc lựa chọn gian khó khiến nhập vai |
 
 ---
 
-### Phase 4：输出扫榜报告
+### Phase 4: Xuất báo cáo quét bảng
 
-报告讲市场结论和能写的方向。脚本名、命令和采集状态不进报告；未采到的平台用一句话说明原因。模板中缺数据的项直接省略；单期样本不写「变化」一节，历史资料不填当前数量和热度。点众、黑岩采的是在架书目，并非热度榜：只有它们的数据时，「榜上数量」写「在架数量」，热度中位一列点众写「评分中位」、黑岩省略，不说哪篇火。
+Báo cáo kể kết luận thị trường và hướng có thể viết. Tên kịch bản, lệnh và trạng thái thu thập không vào báo cáo; nền tảng chưa thu thập được dùng một câu nêu rõ nguyên nhân. Hạng thiếu dữ liệu trong mẫu trực tiếp lược bỏ; mẫu đơn kỳ không viết mục «变化»; tư liệu lịch sử không điền số lượng hiện tại và độ nóng. 点众, 黑岩 thu về là danh mục sách đang bày bán, không phải bảng độ nóng: chỉ có dữ liệu của chúng thì 「榜上数量」 viết 「在架数量」, cột trung vị độ nóng 点众 viết 「评分中位」、黑岩 lược bỏ, không nói bài nào đang nóng.
 
-报告展示给作者，同时写进输出目录的 `短篇扫榜结论.md`：文件不存在就先按 [references/topic-match.md](references/topic-match.md) 的模板写文件头，再把报告作为「扫榜结论」一节写入（已存在就整节替换）。
+Hiển thị báo cáo cho tác giả, đồng thời viết vào `短篇扫榜结论.md` trong thư mục đầu ra: file không tồn tại thì trước hết theo mẫu của [references/topic-match.md](references/topic-match.md) viết đầu file, rồi đem báo cáo làm một mục 「扫榜结论」ghi vào (đã tồn tại thì thay toàn bộ mục đó).
 
 <!-- author-report -->
 ```md
@@ -107,16 +107,16 @@ metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudec
 
 ---
 
-### Phase 5：选题匹配
+### Phase 5: Ghép chủ đề
 
-先读 `短篇扫榜结论.md` 的「扫榜结论」及同目录 `扫榜聚合.md` 和 `征稿要求.md`（有的话）；内置知识模式没有聚合表，只读历史候选。
+Trước hết đọc mục 「扫榜结论」 của `短篇扫榜结论.md` và `扫榜聚合.md`, `征稿要求.md` cùng thư mục (nếu có); chế độ kiến thức tích hợp sẵn không có bảng tổng hợp, chỉ đọc ứng viên lịch sử.
 
-作者未提供的信息集中问一句：**「打算投哪个平台（还是自己发）？手里有什么素材、擅长写什么？计划写多少字？」** 作者不想答就按样本给方向，可行性最高写「中」。
+Thông tin tác giả chưa cung cấp tập trung hỏi một câu: **«định đầu tư lên nền tảng nào (hay tự mình phát hành)? trong tay có tài liệu gì, giỏi viết thể loại gì? dự định viết bao nhiêu chữ?»** Tác giả không muốn trả lời thì theo mẫu cho hướng, tính khả thi cao nhất viết «中».
 
-按 [references/topic-match.md](references/topic-match.md) 写进同一文件的「选题匹配」一节。优先选样本信号明确、作者素材和条件撑得住的方向。
+Theo [references/topic-match.md](references/topic-match.md) viết vào mục 「选题匹配」 của cùng file. Ưu tiên chọn hướng tín hiệu mẫu rõ ràng, tài liệu và điều kiện của tác giả chống đỡ được.
 
 ---
 
-## 流程衔接
+## Nối tiếp quy trình
 
-找到方向拆标杆 → `/story-short-analyze`；直接开写 → `/story-short-write`；更适合长篇 → `/story-long-scan`。
+Tìm được hướng phân tích mẫu chuẩn → `/story-short-analyze`; trực tiếp mở viết → `/story-short-write`; phù hợp truyện dài hơn → `/story-long-scan`.

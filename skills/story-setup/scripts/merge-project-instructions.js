@@ -28,9 +28,26 @@ const HOSTS = Object.freeze([
   "generic",
 ]);
 // 旧模板里有、现模板已删的受管节；迁移旧文件时一并清掉。
-const RETIRED_HEADINGS = new Set(["协作规则"]);
+// Headings are bilingual: legacy Han deployments and the current Vietnamese
+// templates must both be recognised when migrating an old file.
+const HEADING_ALIASES = [
+  ["Skill 路由表", "Bảng định tuyến skill"],
+  ["文件结构", "Cấu trúc file"],
+  ["写作约束", "Ràng buộc viết"],
+  ["与作者协作", "Hợp tác với tác giả"],
+  ["Compact 后恢复上下文", "Khôi phục ngữ cảnh sau Compact"],
+  ["协作规则", "Quy tắc hợp tác"],
+];
+const RETIRED_HEADINGS = new Set(["协作规则", "Quy tắc hợp tác"]);
 // 名字太常见的节，旧文件里只有带 oh-story 痕迹才算受管，避免误删作者自己的同名节。
-const GENERIC_HEADINGS = new Set(["Skill 路由表", "文件结构", "写作约束"]);
+const GENERIC_HEADINGS = new Set([
+  "Skill 路由表",
+  "文件结构",
+  "写作约束",
+  "Bảng định tuyến skill",
+  "Cấu trúc file",
+  "Ràng buộc viết",
+]);
 const LEGACY_SIGNALS = Object.freeze([
   "story-",
   "拆文库",
@@ -46,8 +63,14 @@ const SHARED_HEADINGS = new Set([
   "写作约束",
   "与作者协作",
   "Compact 后恢复上下文",
+  "Bảng định tuyến skill",
+  "Cấu trúc file",
+  "Ràng buộc viết",
+  "Hợp tác với tác giả",
+  "Khôi phục ngữ cảnh sau Compact",
 ]);
-const TITLE_SIGNAL = "网文写作工具集";
+const TITLE_SIGNALS = Object.freeze(["网文写作工具集", "Hộp công cụ viết tiểu thuyết mạng"]);
+const TITLE_SIGNAL = TITLE_SIGNALS[0];
 const LEGACY_MARKER = "<!-- managed-by: story-setup -->";
 const HEADING_RE = /^##\s+(.+?)\s*$/;
 
@@ -63,17 +86,20 @@ function escapeRegExp(value) {
 }
 
 function beginMarker(host) {
-  return `<!-- oh-story:${host} 开始：重新部署时整块替换，自己的内容写在块外 -->`;
+  return `<!-- oh-story:${host} Bắt đầu: khi triển khai lại thì thay toàn bộ khối, nội dung của bạn viết ngoài khối -->`;
 }
 
 function endMarker(host) {
-  return `<!-- oh-story:${host} 结束 -->`;
+  return `<!-- oh-story:${host} Kết thúc -->`;
 }
+
+const BEGIN_WORD = "(?:开始|Bắt đầu)";
+const END_WORD = "(?:结束|Kết thúc)";
 
 function blockRe(host) {
   const escaped = escapeRegExp(host);
   return new RegExp(
-    `^<!-- oh-story:${escaped} 开始[^\\n]*-->\\n[\\s\\S]*?^<!-- oh-story:${escaped} 结束 -->[ \\t]*$`,
+    `^<!-- oh-story:${escaped} ${BEGIN_WORD}[^\\n]*-->\\n[\\s\\S]*?^<!-- oh-story:${escaped} ${END_WORD} -->[ \\t]*$`,
     "gm"
   );
 }
@@ -100,18 +126,23 @@ function managedHeadings(template) {
   const headings = new Set(RETIRED_HEADINGS);
   for (const line of splitLines(template)) {
     const match = line.match(HEADING_RE);
-    if (match) headings.add(match[1]);
+    if (match) {
+      headings.add(match[1]);
+      for (const pair of HEADING_ALIASES) {
+        if (pair.includes(match[1])) for (const alias of pair) headings.add(alias);
+      }
+    }
   }
   return headings;
 }
 
 function protectedSpans(text) {
   const spans = [];
-  const anyBeginRe = /^<!-- oh-story:([a-z-]+) 开始[^\n]*-->$/gm;
+  const anyBeginRe = /^<!-- oh-story:([a-z-]+) (?:开始|Bắt đầu)[^\n]*-->$/gm;
   let match;
   while ((match = anyBeginRe.exec(text)) !== null) {
     const host = match[1];
-    const endRe = new RegExp(`^<!-- oh-story:${escapeRegExp(host)} 结束 -->[ \\t]*$`, "gm");
+    const endRe = new RegExp(`^<!-- oh-story:${escapeRegExp(host)} ${END_WORD} -->[ \\t]*$`, "gm");
     endRe.lastIndex = match.index + match[0].length;
     const end = endRe.exec(text);
     if (!end) {
@@ -122,14 +153,22 @@ function protectedSpans(text) {
   return spans;
 }
 
+function hasTitleSignal(line) {
+  return TITLE_SIGNALS.some((signal) => line.includes(signal));
+}
+
 function titleRe(template) {
   const first = splitLines(template).find((line) => line.startsWith("# ")) || "";
-  if (!first.includes(TITLE_SIGNAL)) return null;
-  const parts = first
-    .trim()
-    .split("{项目名}")
-    .map((part) => escapeRegExp(part));
-  return new RegExp("^" + parts.join(".*") + "\\s*$");
+  if (!hasTitleSignal(first)) return null;
+  const patterns = TITLE_SIGNALS.map((signal) => {
+    let variant = first.trim();
+    for (const anySignal of TITLE_SIGNALS) {
+      if (variant.includes(anySignal)) variant = variant.replace(anySignal, signal);
+    }
+    const parts = variant.split("{项目名}").map((part) => escapeRegExp(part));
+    return "^" + parts.join(".*") + "\\s*$";
+  });
+  return new RegExp(patterns.join("|"));
 }
 
 function stripLegacy(text, template) {
@@ -152,7 +191,7 @@ function stripLegacy(text, template) {
   // 旧部署的凭据：块外有 oh-story 标题行（任一宿主）或旧版托管标记。
   const outside = lines.filter((_, i) => !insideBlock(i));
   const legacyDeploy = outside.some(
-    (line) => (line.startsWith("# ") && line.includes(TITLE_SIGNAL)) || line.trim() === LEGACY_MARKER
+    (line) => (line.startsWith("# ") && hasTitleSignal(line)) || line.trim() === LEGACY_MARKER
   );
   if (!legacyDeploy) {
     if (!spans.length) {

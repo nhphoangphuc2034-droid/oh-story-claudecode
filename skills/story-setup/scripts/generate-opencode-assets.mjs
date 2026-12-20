@@ -19,8 +19,8 @@ const DEFAULT_CLAUDE_TMPL = path.resolve(SCRIPT_DIR, "../references/templates/CL
 const DEFAULT_OPENCODE_AGENTS_TMPL = path.resolve(SCRIPT_DIR, "../references/opencode/AGENTS.md.tmpl")
 
 // agent 正文里表达 shell 步骤的写法：「执行 / 运行 / 跑 `<命令>`」。
-const BODY_COMMAND_RE = /(?:执行|运行|跑) `([^`]+)`/g
-const BODY_DELEGATION_RE = /(调用方|父流程|主会话|用户|由.{0,6}提示)/
+const BODY_COMMAND_RE = /(?:执行|运行|跑|chạy|thực thi|thực hiện|run|Run) `([^`]+)`/g
+const BODY_DELEGATION_RE = /(调用方|父流程|主会话|用户|由.{0,6}提示|bên gọi|phiên chính|phiên cha|luồng cha|người dùng|do .{0,24}(nhắc|gợi ý|giao))/
 const WRITE_GUARD_RE = /story_hook_cli\.js\s+([a-z][a-z0-9-]*-guard)\b/
 const WRITE_HOOK_MATCHER_RE = /^\s*-?\s*matcher:\s*["']?([^"'\n]*)/gm
 
@@ -43,20 +43,20 @@ const WRITE_GUARD_EDIT_RESOURCES = {
 }
 
 export const COMMANDS = [
-  ["browser-cdp", "浏览器操控。通过 CDP 协议控制 Chrome，复用已有登录态，执行浏览器自动化操作。", "请使用 browser-cdp skill，帮助我通过浏览器 CDP 协议执行自动化操作，如抓取数据或控制浏览器。"],
-  ["story-cover", "网文封面生成。分析书名题材，生成专业封面图。", "请使用 story-cover skill，帮助我分析和生成网文封面图。"],
-  ["story-deslop", "网文去AI味。检测并清除文本中的AI写作痕迹，让文字回归自然。", "请使用 story-deslop skill，帮助我检测和清除文本中的 AI 写作痕迹。"],
-  ["story-import", "逆向导入已有小说。将已写好的小说反向解析为标准项目目录结构。", "请使用 story-import skill，帮助我将已有小说导入为标准的写作项目结构。"],
-  ["story-long-analyze", "长篇网文拆文。深度拆解爆款长篇小说的黄金三章、人设、爽点、节奏。", "请使用 story-long-analyze skill，帮助我拆解长篇小说。"],
-  ["story-long-scan", "长篇网文扫榜。分析起点、番茄、七猫、晋江等平台排行数据，提炼市场趋势。", "请使用 story-long-scan skill，帮助我扫描和分析长篇网文榜单数据。"],
-  ["story-long-write", "长篇网文写作。从大纲到正文，辅助长篇网络小说的创作。", "请使用 story-long-write skill，帮助我进行长篇网文写作。"],
-  ["story-publish", "整理番茄小说发布资料，核对来源、适用条件与待确认字段。", "请使用 story-publish skill，准备发布平台书籍资料并核对当前适配依据。"],
-  ["story-review", "多视角对抗式审查。使用多个 Agent 对作品进行多维度审稿。", "请使用 story-review skill，帮助我对作品进行多视角审查。"],
-  ["story-setup", "网文写作环境部署与检查。部署 hooks、rules、agents、项目指令等基础设施；传入 check 只检查不改动。", "请使用 story-setup skill 处理网文写作工具集的基础设施：没有参数时部署，参数为 `check` 时只检查并报告。"],
-  ["story-short-analyze", "短篇网文拆文。拆解爆款短篇的故事核、结构、情感线和反转设计。", "请使用 story-short-analyze skill，帮助我拆解短篇小说。"],
-  ["story-short-scan", "短篇网文扫榜。分析知乎盐言、番茄短故事、七猫、黑岩、点众等平台热门数据。", "请使用 story-short-scan skill，帮助我扫描和分析短篇网文榜单数据。"],
-  ["story-short-write", "短篇网文写作。辅助短篇小说创作，从构思到成稿。", "请使用 story-short-write skill，帮助我进行短篇网文写作。"],
-  ["story", "网文工具箱路由入口。根据模糊意图自动分发到对应的写作、拆文或扫榜工具。", "请使用 story skill，根据我的需求自动路由到合适的网文写作工具。"],
+  ["browser-cdp", "Điều khiển trình duyệt. Điều khiển Chrome qua giao thức CDP, tái dùng trạng thái đăng nhập sẵn có, thực hiện thao tác tự động trên trình duyệt.", "Hãy dùng skill browser-cdp, giúp tôi thực hiện thao tác tự động qua giao thức CDP của trình duyệt, như lấy dữ liệu hoặc điều khiển trình duyệt."],
+  ["story-cover", "Sinh ảnh bìa tiểu thuyết mạng. Phân tích tên sách và đề tài, sinh ảnh bìa chuyên nghiệp.", "Hãy dùng skill story-cover, giúp tôi phân tích và sinh ảnh bìa tiểu thuyết mạng."],
+  ["story-deslop", "Khử mùi AI cho tiểu thuyết mạng. Phát hiện và loại bỏ dấu vết viết AI trong văn bản, để chữ nghĩa trở về tự nhiên.", "Hãy dùng skill story-deslop, giúp tôi phát hiện và loại bỏ dấu vết viết AI trong văn bản."],
+  ["story-import", "Nhập ngược tiểu thuyết đã có. Phân tích ngược tiểu thuyết đã viết thành cấu trúc thư mục dự án chuẩn.", "Hãy dùng skill story-import, giúp tôi nhập tiểu thuyết đã có của mình thành cấu trúc dự án viết chuẩn."],
+  ["story-long-analyze", "Phân tích tiểu thuyết mạng dài. Phân tích sâu ba chương vàng, thiết lập nhân vật, điểm sảng khoái và nhịp điệu của tiểu thuyết dài ăn khách.", "Hãy dùng skill story-long-analyze, giúp tôi phân tích tiểu thuyết dài."],
+  ["story-long-scan", "Quét bảng tiểu thuyết mạng dài. Phân tích dữ liệu bảng xếp hạng của Qidian, Fanqie, Jinjiang, Qimao và các nền tảng khác, chưng cất xu hướng thị trường.", "Hãy dùng skill story-long-scan, giúp tôi quét và phân tích dữ liệu bảng xếp hạng tiểu thuyết mạng dài."],
+  ["story-long-write", "Viết tiểu thuyết mạng dài. Từ đại cương đến chính văn, hỗ trợ sáng tác tiểu thuyết mạng dài kỳ.", "Hãy dùng skill story-long-write, giúp tôi tiến hành viết tiểu thuyết mạng dài."],
+  ["story-publish", "Sắp xếp tư liệu xuất bản tiểu thuyết Fanqie, đối chiếu nguồn, điều kiện áp dụng và các trường chờ xác nhận.", "Hãy dùng skill story-publish, chuẩn bị tư liệu sách trên nền tảng xuất bản và đối chiếu căn cứ thích ứng hiện tại."],
+  ["story-review", "Thẩm bản thảo đối kháng đa góc nhìn. Dùng nhiều Agent thẩm tác phẩm theo nhiều chiều.", "Hãy dùng skill story-review, giúp tôi thẩm tác phẩm theo nhiều góc nhìn."],
+  ["story-setup", "Triển khai và kiểm tra môi trường viết tiểu thuyết mạng. Triển khai hạ tầng hooks, rules, agents, chỉ dẫn dự án; truyền check thì chỉ kiểm tra không thay đổi.", "Hãy dùng skill story-setup để xử lý hạ tầng của hộp công cụ viết tiểu thuyết mạng: không có tham số thì triển khai, tham số là `check` thì chỉ kiểm tra và báo cáo."],
+  ["story-short-analyze", "Phân tích tiểu thuyết mạng ngắn. Phân tích hạt nhân câu chuyện, cấu trúc, tuyến cảm xúc và thiết kế đảo ngược của truyện ngắn ăn khách.", "Hãy dùng skill story-short-analyze, giúp tôi phân tích tiểu thuyết ngắn."],
+  ["story-short-scan", "Quét bảng tiểu thuyết mạng ngắn. Phân tích dữ liệu nóng trên Zhihu YanYan, Fanqie truyện ngắn, Qimao, Heiyan, Dianzhong và các nền tảng khác.", "Hãy dùng skill story-short-scan, giúp tôi quét và phân tích dữ liệu bảng xếp hạng tiểu thuyết mạng ngắn."],
+  ["story-short-write", "Viết tiểu thuyết mạng ngắn. Hỗ trợ sáng tác truyện ngắn, từ ý tưởng đến thành bản thảo.", "Hãy dùng skill story-short-write, giúp tôi tiến hành viết tiểu thuyết mạng ngắn."],
+  ["story", "Lối vào định tuyến hộp công cụ tiểu thuyết mạng. Tự động phân phát theo ý định mơ hồ tới công cụ viết, phân tích hoặc quét bảng tương ứng.", "Hãy dùng skill story, theo nhu cầu của tôi tự động định tuyến tới công cụ viết tiểu thuyết mạng phù hợp."],
 ]
 
 const USAGE =
@@ -140,8 +140,8 @@ export function frontmatterWriteGuard(content) {
       matchers.some((matcher) => matcher.split("|").some((tool) => writeTools.has(tool.trim()))))
   if (writeHooked) {
     throw new Error(
-      "frontmatter 挂了 Write/Edit 的 PreToolUse hook，但没认出 story_hook_cli.js 的守卫名；" +
-        "更新 WRITE_GUARD_RE 与 WRITE_GUARD_EDIT_RESOURCES，不能按未挂守卫放开 edit"
+      "frontmatter đã treo PreToolUse hook cho Write/Edit, nhưng không nhận ra tên chốt chặn của story_hook_cli.js; " +
+        "hãy cập nhật WRITE_GUARD_RE và WRITE_GUARD_EDIT_RESOURCES, không được mở edit theo kiểu chưa treo chốt chặn"
     )
   }
   return null
@@ -182,16 +182,16 @@ export function convertClaudeToOpencode(fm, body, writeGuard = null) {
   const mentionedBash = bodyBashCommands(body)
   if (!effectiveTools.has("Bash") && mentionedBash.length > 0) {
     throw new Error(
-      `${name || "<unnamed>"}: agent 未获授权使用 Bash，但正文要求执行 ` +
+      `${name || "<unnamed>"}: agent chưa được phép dùng Bash, nhưng thân bài yêu cầu chạy ` +
         mentionedBash.map((c) => `\`${c}\``).join("、") +
-        "；改写正文以使用宿主已提供的工作区和 Read/Glob/Grep，不得开放 shell 例外。"
+        "；hãy viết lại thân bài để dùng workspace do host cung cấp cùng Read/Glob/Grep, không được mở ngoại lệ shell."
     )
   }
 
   if (writeGuard && perm.get("edit")?.effect === "allow") {
     const resources = WRITE_GUARD_EDIT_RESOURCES[writeGuard]
     if (!resources) {
-      throw new Error(`${name || "<unnamed>"}: 写入守卫 ${writeGuard} 没有登记 OpenCode edit 路径规则`)
+      throw new Error(`${name || "<unnamed>"}: chốt chặn ghi ${writeGuard} chưa đăng ký quy tắc đường dẫn edit của OpenCode`)
     }
     perm.set("edit", { action: "edit", resource: "*", effect: "deny" })
     for (const resource of resources) {
@@ -250,19 +250,41 @@ export function replaceClaudePaths(body) {
   for (const [oldStr, newStr] of replacements) {
     if (out.includes(oldStr)) out = out.replaceAll(oldStr, newStr)
   }
-  return out.replace(/`Agent\(subagent_type:\s*"([A-Za-z0-9_-]+)"\)`/g, "OpenCode 子代理 `$1`")
+  return out.replace(/`Agent\(subagent_type:\s*"([A-Za-z0-9_-]+)"\)`/g, "subagent OpenCode `$1`")
 }
 
 export function fixPathRulesSection(body) {
-  const sectionStart = body.indexOf("## 参考文件路径规则")
-  if (sectionStart < 0) return body
-  const rootAnchor = body.indexOf("**确定项目根目录：**", sectionStart)
-  if (rootAnchor < 0) return body
-  const readStart = body.indexOf("读取参考文件时", rootAnchor)
-  if (readStart < 0) return body
+  // Bilingual anchors: accept the legacy Han section (fixtures / old installs)
+  // and the Vietnamese section (translated templates). If the section heading
+  // is present but a later anchor is missing, fail loud instead of silently
+  // emitting an unrewritten Claude path.
+  const sectionAnchors = ["## 参考文件路径规则", "## Quy tắc đường dẫn file tham khảo"]
+  const rootAnchors = ["**确定项目根目录：**", "**Xác định thư mục gốc dự án:**"]
+  const readAnchors = ["读取参考文件时", "Khi đọc file tham khảo"]
+  const forbidAnchors = ["禁止只读", "Cấm chỉ đọc"]
 
-  // Locate the section end marker (`禁止只读` or next `\n## `) without backtracking regex.
-  const forbidIdx = body.indexOf("禁止只读", readStart)
+  const findFirst = (anchors, from) => {
+    let best = -1
+    for (const anchor of anchors) {
+      const idx = body.indexOf(anchor, from)
+      if (idx >= 0 && (best < 0 || idx < best)) best = idx
+    }
+    return best
+  }
+
+  const sectionStart = findFirst(sectionAnchors, 0)
+  if (sectionStart < 0) return body
+  const rootAnchor = findFirst(rootAnchors, sectionStart)
+  if (rootAnchor < 0) {
+    throw new Error("fixPathRulesSection: found path-rules heading but missing project-root anchor")
+  }
+  const readStart = findFirst(readAnchors, rootAnchor)
+  if (readStart < 0) {
+    throw new Error("fixPathRulesSection: found project-root anchor but missing read-reference anchor")
+  }
+
+  // Locate the section end marker (forbid-read sentence or next `\n## `).
+  const forbidIdx = findFirst(forbidAnchors, readStart)
   let nextHeadingIdx = body.indexOf("\n## ", readStart)
   if (nextHeadingIdx >= 0 && body[nextHeadingIdx - 1] === "\r") nextHeadingIdx -= 1
 
@@ -273,13 +295,20 @@ export function fixPathRulesSection(body) {
   } else if (nextHeadingIdx >= 0) {
     endIdx = nextHeadingIdx
   }
-  if (endIdx < 0) return body
+  if (endIdx < 0) {
+    throw new Error("fixPathRulesSection: found read-reference anchor but missing section end")
+  }
 
-  const replacement =
-    "读取参考文件时，直接 Read 当前 OpenCode 部署的 canonical 路径，禁止先用 Glob/Grep 搜索：\n" +
-    "1. `{项目根}/skills/story-setup/references/agent-references/{文件名}`\n" +
-    "\n" +
-    "文件不存在时返回缺失事实，由主会话提示重新运行 `/story-setup`；不要探测其他 CLI 的目录。"
+  const isVietnamese = readAnchors.some((a) => body.startsWith(a, readStart))
+  const replacement = isVietnamese
+    ? "Khi đọc file tham khảo, trực tiếp Read đường dẫn chuẩn của bản triển khai OpenCode hiện tại, cấm trước đó dùng Glob/Grep để tìm kiếm:\n" +
+      "1. `{项目根}/skills/story-setup/references/agent-references/{文件名}`\n" +
+      "\n" +
+      "File không tồn tại thì trả về sự kiện thiếu sót, do phiên chính nhắc chạy lại `/story-setup`; đừng dò tìm thư mục của CLI khác.\n\n"
+    : "读取参考文件时，直接 Read 当前 OpenCode 部署的 canonical 路径，禁止先用 Glob/Grep 搜索：\n" +
+      "1. `{项目根}/skills/story-setup/references/agent-references/{文件名}`\n" +
+      "\n" +
+      "文件不存在时返回缺失事实，由主会话提示重新运行 `/story-setup`；不要探测其他 CLI 的目录。\n\n"
   return body.slice(0, readStart) + replacement + body.slice(endIdx)
 }
 
@@ -318,7 +347,7 @@ export function renderCommands() {
   const rendered = {}
   for (const [name, description, prompt] of COMMANDS) {
     rendered[`${name}.md`] =
-      `---\ndescription: ${description}\n---\n\n${prompt}\n\n用户参数：$ARGUMENTS\n`
+      `---\ndescription: ${description}\n---\n\n${prompt}\n\nTham số người dùng: $ARGUMENTS\n`
   }
   return rendered
 }
@@ -331,6 +360,8 @@ export function renderAgentsMd(srcPath = DEFAULT_CLAUDE_TMPL) {
   let out = replaceClaudePaths(content)
   out = out.replaceAll("自带的记忆（如 auto memory）", "自带的记忆")
   out = out.replaceAll("hooks/rules/agents 一键部署", "plugins/agents/commands 一键部署")
+  out = out.replaceAll("bộ nhớ tự kèm của công cụ lập trình (như auto memory)", "bộ nhớ tự kèm của công cụ lập trình")
+  out = out.replaceAll("triển khai một chạm hooks/rules/agents", "triển khai một chạm plugins/agents/commands")
   return `${out.replace(/\n+$/, "")}\n`
 }
 

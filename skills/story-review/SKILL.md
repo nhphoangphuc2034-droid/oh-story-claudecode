@@ -1,110 +1,110 @@
 ---
 name: story-review
 version: 1.1.1
-description: "多视角总编审稿（只诊不改）。查故事卖点、商业毒点与留存、人物OOC与对话张力、跨章事实与伏笔一致性；full三视角、lean双视角，缺助手自动降级solo，不对表层文字AI味定级。触发方式：/story-review、/审查、「审查一下」「帮我审一下」。"
+description: "Tổng biên tập thẩm bản thảo đa góc nhìn (chỉ chẩn đoán, không sửa). Kiểm tra điểm bán của câu chuyện, điểm độc thương mại và khả năng giữ chân độc giả, OOC nhân vật và sức căng đối thoại, tính nhất quán về sự thật xuyên chương và mối gieo trước; full ba góc nhìn, lean hai góc nhìn, thiếu trợ lý thì tự động hạ cấp xuống solo, không xếp hạng S1–S4 cho giọng AI ở tầng chữ bề mặt. Cách kích hoạt: /story-review, thẩm bản thảo một chút, giúp tôi thẩm một chút."
 metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
 ---
-# story-review：多视角总编审稿（只诊不改）
+# story-review: Tổng biên tập thẩm bản thảo đa góc nhìn (chỉ chẩn đoán, không sửa)
 
-> 版本：先读项目根 `.story-deployed` 的 `agents_version`。与本版 `agents_version: 48` 不一致时（缺失/非整数/小于或大于 48）**照常按当前宿主角色来源检查并 spawn**，只在「这次怎么审的」用一句白话提示更新（小于 48 提示跑 `/story-setup` 后新开会话，ZCode 先更新插件；大于 48 额外提示先更新 oh-story-claudecode，勿旧版降级覆盖）。版本提示不触发降级。
+> **Phiên bản:** Trước hết đọc file `.story-deployed` ở gốc dự án và lấy trường `agents_version` trong đó. Khi giá trị này không khớp với `agents_version: 48` của bản hiện tại (thiếu, không phải số nguyên, hoặc nhỏ hơn/lớn hơn 48) thì **vẫn kiểm tra vai trò theo nguồn của host hiện tại và spawn như thường**; chỉ dùng một câu bằng lời thường trong mục «lần này thẩm bản thảo thế nào» để nhắc cập nhật (nhỏ hơn 48 thì nhắc chạy `/story-setup` rồi mở phiên mới, riêng ZCode thì cập nhật plugin trước; lớn hơn 48 thì nhắc thêm là trước hết hãy cập nhật oh-story-claudecode, đừng dùng bản cũ hạ cấp đè lên). Lời nhắc về phiên bản không kích hoạt hạ cấp.
 
-**定位**：查「故事好不好看、逻不逻辑、留不留人、设不设崩」——专审商业毒点、首屏滑走、卖点节奏钩子、人物 OOC/CP 张力、跨章事实与伏笔一致性；只给诊断和最小修改方向，不动正文（可修订长篇追踪）。**表层文字、AI 腔、标点与竖屏排版归 `/story-deslop`，本 skill 不做表层文字 S1–S4 定级。** **黄金顺序**：先 `/story-review` 定剧情与逻辑，再 `/story-deslop` 磨文笔去 AI 味。
+**Định vị:** kiểm tra «truyện có hay để xem không, có hợp logic không, có giữ chân người đọc không, thiết lập có sụp đổ không» — chuyên thẩm các điểm độc thương mại, tình trạng người đọc lướt bỏ ngay màn hình đầu, nhịp điểm bán và móc câu, OOC nhân vật/sức căng CP, tính nhất quán về sự thật xuyên chương và mối gieo trước; chỉ đưa ra chẩn đoán và hướng sửa tối thiểu, không động vào chính văn (có thể sửa phần theo dõi của truyện dài). **Chữ ở tầng bề mặt, giọng AI, dấu câu và cách trình bày dọc trên màn hình thuộc về `/story-deslop`; skill này không xếp hạng S1–S4 cho tầng chữ bề mặt.** **Thứ tự vàng:** trước hết dùng `/story-review` để định cốt truyện và logic, sau đó dùng `/story-deslop` để mài văn phong và khử giọng AI.
 
-**执行铁律：审查只管挑毛病，不为原稿背书；脚本体检通过不代替故事与逻辑审查。**
+**Luật sắt khi thực thi: thẩm bản thảo chỉ lo tìm lỗi, không đứng ra bảo chứng cho bản thảo gốc; việc script kiểm tra đạt không thay thế được thẩm tra về cốt truyện và logic.**
 
-**文风裁决**：先读 [references/style-resolution.md](references/style-resolution.md)，加载本书文风，复用调用方 `style_resolution` 与作者偏好；单独调用时按当前请求与本书文风裁决并交给后续执行者。只接收调用方已有偏好，独立调用不查不记作者记忆；偏好不能降级严重度或放过事实冲突。
+**Phán quyết văn phong:** Trước hết đọc [references/style-resolution.md](references/style-resolution.md), nạp văn phong của cuốn này, dùng lại `style_resolution` và sở thích của tác giả do bên gọi đưa sang; khi gọi riêng lẻ thì phán quyết theo yêu cầu hiện tại và văn phong của cuốn này rồi giao cho người thực thi ở bước sau. Chỉ tiếp nhận sở thích đã có từ bên gọi; khi gọi độc lập thì không tra cứu và không ghi vào trí nhớ của tác giả; sở thích không được làm giảm mức độ nghiêm trọng hay bỏ qua xung đột về sự thật.
 
-## Phase 0：预检与降级（必须先执行）
+## Phase 0: Kiểm tra trước và hạ cấp (phải thực thi trước)
 
-1. **定请求模式**：
-   - `full`（**默认推荐**，3 个正交 Agent：`story-architect` 结构与商业留存、`character-designer` 人设与对话、`consistency-checker` 事实与逻辑）
-   - `lean`（`story-architect` 加一位助手）：明确要求核对时间线、伏笔或设定时选 `consistency-checker`，明确要求核对人物、对话或关系时选 `character-designer`。两类皆指定则跑 `full`，若明确只要双视角，当前会话补核未派的重点。未指定时读梗概和关键场面，按本稿主要风险选助手，勿按频道分派。
-   - `solo`（当前会话直审）。已在子代理内执行时禁止递归 spawn，直接降级 `solo`。
-2. **查当前宿主角色与工具**（仅查当前宿主来源，不跨端扫描，不因其他端文件或部署标记降级）：
+1. **Xác định chế độ yêu cầu:**
+   - `full` (**khuyên dùng mặc định**, 3 Agent trực giao: `story-architect` phụ trách cấu trúc và giữ chân độc giả về mặt thương mại, `character-designer` phụ trách dựng nhân vật và đối thoại, `consistency-checker` phụ trách sự thật và logic)
+   - `lean` (`story-architect` cộng thêm một trợ lý): Khi yêu cầu rõ ràng có nhắc đối chiếu dòng thời gian, mối gieo trước hoặc thiết lập thì chọn `consistency-checker`; khi yêu cầu rõ ràng có nhắc đối chiếu nhân vật, đối thoại hoặc quan hệ thì chọn `character-designer`. Nếu chỉ định cả hai loại đó thì chạy `full`; nếu nói rõ chỉ cần hai góc nhìn thì trong phiên hiện tại tự mình kiểm tra thêm các trọng điểm chưa được phái. Nếu chưa chỉ định thì đọc bản tóm tắt và các cảnh then chốt, dựa trên rủi ro chính của bản thảo này để chọn trợ lý, đừng phân phái theo kênh.
+   - `solo` (thẩm trực tiếp ngay trong phiên hiện tại). Khi đang thực thi trong subagent thì cấm spawn đệ quy, cứ hạ cấp thẳng xuống `solo`.
+2. **Kiểm tra vai trò và công cụ của host hiện tại** (chỉ kiểm tra nguồn của host hiện tại, không quét chéo sang host khác, không vì file của host khác hoặc dấu triển khai khác mà hạ cấp):
 
-| 宿主 | 角色来源与合法判定 | 派发工具 |
+| Host | Nguồn vai trò và cách xác định hợp lệ | Công cụ phái phát |
 |---|---|---|
-| Claude Code | `.claude/agents/{agent}.md`，frontmatter `name:` 匹配目标 | `subagent_type` |
-| OpenCode | `.opencode/agents/{agent}.md`，frontmatter 含 `mode: subagent` 与复数 `permissions:` 规则列表（单数 `permission:` 视为待重部署） | `subagent`（`agent`） |
-| Codex | `.codex/agents/{agent}.toml`，可解析 TOML 且含 `name`、`description`、`developer_instructions` | `agent_type` |
-| Antigravity | `.agents/agents/agent-name/agent.md`，frontmatter 含匹配 `name`、`mainAgent: false`、`subagent: true`、非空 `tools` | `invoke_subagent`（`TypeName`） |
-| ZCode | 已启用插件注册的同名角色（不要求 `.zcode/agents/`）；定义不可直读时以运行时注册为准 | `Agent`（按当前 schema） |
+| Claude Code | `.claude/agents/{agent}.md`, frontmatter có `name:` khớp với mục tiêu | `subagent_type` |
+| OpenCode | `.opencode/agents/{agent}.md`, frontmatter chứa `mode: subagent` và danh sách quy tắc `permissions:` (dạng số ít `permission:` coi như chờ triển khai lại) | `subagent` (`agent`) |
+| Codex | `.codex/agents/{agent}.toml`, phân tích được TOML và chứa `name`, `description`, `developer_instructions` | `agent_type` |
+| Antigravity | `.agents/agents/agent-name/agent.md`, frontmatter chứa `name` khớp, `mainAgent: false`, `subagent: true`, và `tools` không rỗng | `invoke_subagent` (`TypeName`) |
+| ZCode | Vai trò cùng tên do plugin đã bật đăng ký (không yêu cầu `.zcode/agents/`); khi định nghĩa không đọc trực tiếp được thì lấy đăng ký lúc chạy làm chuẩn | `Agent` (theo schema hiện tại) |
 
-3. **降级规则**：任一必需角色缺失/损坏、当前宿主派发工具不可用，或运行时任一 spawn 失败，立刻停止继续派发并改用 `solo` 重审（不拿部分结果当 full/lean 结论）。实际方式与降级原因只在报告开头「这次怎么审的」用白话说清，不加技术备注行。
+3. **Quy tắc hạ cấp:** Khi bất kỳ vai trò bắt buộc nào bị thiếu/hư hỏng, công cụ phái phát của host hiện tại không dùng được, hoặc lúc chạy có bất kỳ lần spawn nào thất bại, lập tức ngừng phái phát tiếp và chuyển sang `solo` để thẩm lại (không lấy kết quả một phần làm kết luận full/lean). Cách làm thực tế và lý do hạ cấp chỉ được nói rõ bằng lời thường ở đầu báo cáo trong mục «lần này thẩm bản thảo thế nào», không thêm dòng ghi chú kỹ thuật.
 
-## 审查基准与参考资料规则
+## Tiêu chuẩn thẩm bản thảo và quy tắc về tài liệu tham khảo
 
-### 报告面向作者（必须遵守）
+### Báo cáo hướng tới tác giả (bắt buộc tuân thủ)
 
-写给作者：审了什么、哪里要改、为什么（用读者感受和故事后果，附原文引用）、要作者拍板的事、下一步。reviewer 名、S1–S4、Gate、检测器类别名、脚本名、PASS/FAIL、内部字段名不进正文；位置写「第 N 章/第 N 节「引文」」或「第 N 章/第 N 节第 M 段」。优先级换白话：S1/S2 → **必须改**，S3 → **建议改**，S4 → **可以不改**（单章报告聚焦 **Top 3–5 致命问题**，细节微调折叠或省略）。
+Viết cho tác giả đọc: đã thẩm cái gì, chỗ nào cần sửa, vì sao phải sửa (dùng cảm nhận của độc giả và hậu quả đối với câu chuyện, kèm trích dẫn nguyên văn), những việc cần tác giả quyết định, và bước tiếp theo. Tên reviewer, S1–S4, Gate, tên loại của detector, tên script, PASS/FAIL, tên trường nội bộ không đưa vào chính văn; vị trí thì viết «chương N/tiết N, trích dẫn» hoặc «chương N/tiết N đoạn M». Đổi mức ưu tiên sang lời thường: S1/S2 → **phải sửa**, S3 → **nên sửa**, S4 → **có thể không sửa** (báo cáo một chương tập trung vào **Top 3–5 vấn đề chí mạng**, các điều chỉnh chi tiết nhỏ thì gập lại hoặc bỏ qua).
 
-### 参考资料解析顺序
+### Thứ tự phân giải tài liệu tham khảo
 
-依次取第一个命中层（不手工复制 `references/`）：`{项目根}/{.claude,.opencode,.codex,.zcode}/skills/{规范路径}` → `{项目根}/skills/{规范路径}`（OpenClaw/Reasonix/generic）→ `{项目根}/.agents/skills/{规范路径}`（Antigravity）→ 当前加载本 skill 的目录或全局同名目录。
+Lần lượt lấy tầng khớp đầu tiên (không sao chép thủ công từ `references/`): `{项目根}/{.claude,.opencode,.codex,.zcode}/skills/{规范路径}` → `{项目根}/skills/{规范路径}` (OpenClaw/Reasonix/generic) → `{项目根}/.agents/skills/{规范路径}` (Antigravity) → thư mục hiện đang nạp skill này hoặc thư mục toàn cục cùng tên.
 
-规范路径（禁裸文件名、禁跨 skill 读他处 references）：
+Đường dẫn chuẩn (cấm dùng tên file trần, cấm đọc references ở nơi khác xuyên qua skill khác):
 
-| 用途 | 规范路径 |
+| Mục đích | Đường dẫn chuẩn |
 |---|---|
-| 通用内容 rubric | `story-review/references/quality-rubric.md` |
-| 短篇卖点保护与覆盖 | `story-review/references/short-deslop.md` |
-| 平台 rubric | `story-review/references/rubrics/{fanqie,qidian,female,zhihu,short-shuang}.md` |
-| 轻量体检脚本 | `story-review/scripts/check-degeneration.js` · `story-review/scripts/check-ai-patterns.js` |
+| rubric nội dung thông dụng | `story-review/references/quality-rubric.md` |
+| Bảo vệ điểm bán và mức bao phủ cho truyện ngắn | `story-review/references/short-deslop.md` |
+| rubric theo nền tảng | `story-review/references/rubrics/{fanqie,qidian,female,zhihu,short-shuang}.md` |
+| Script kiểm tra nhẹ | `story-review/scripts/check-degeneration.js` · `story-review/scripts/check-ai-patterns.js` |
 
-### 内置审查基准包（路径不可读时必用）
+### Gói tiêu chuẩn thẩm bản thảo tích hợp sẵn (bắt buộc dùng khi đường dẫn không đọc được)
 
-参考文件不可读时必须用本节并在「这次怎么审的」注明按内置标准审。
+Khi file tham khảo không đọc được thì bắt buộc dùng mục này, đồng thời ghi chú trong «lần này thẩm bản thảo thế nào» là đã thẩm theo tiêu chuẩn tích hợp sẵn.
 
-通用网文内容 rubric：
-- 商业毒点一票否决：主角无端降智吃闷亏、圣母放过死敌、开篇成段灌设定术语、人名地名不挂处境致认知过载、简介/导语预期诈骗、配角抢走核心高光或决策权，命中即 S1/S2。
-- 首屏 150 字滑走测试（仅开篇/前 3 章或导语）：前 150 字立住具体人物、处境与异常/危机/赌注（经典爆款切口有冲突即通过）；空泛灌水、静态简历/设定墙或短篇导语重演判 S2/S3。
-- 核心卖点：围绕明确卖点推进，缺卖点至少 S2。
-- 冲突推进：有真实阻碍、私心反咬、代价或信息推进（日常/蓄力/过渡章按章定位判）；纯闲聊或零阻力走过场/反派降智送人头至少 S2。
-- 任务卡点：受阻卡出意外变数、代价或伏笔；可删水戏或送头走过场至少 S3。
-- 情绪压抑与释放账本：压抑/释放拍数匹配，长篇忌连压 >3 章无小爽点或高潮后机械连塞危机，短篇忌 32%–44% 付费点前摊完底牌或反派下场太轻；平直/突兀 S2/S3。
-- 钩子与期待：章首/章尾留后续问题；无期待至少 S2。
-- 剧情循环：紧章目标→真实阻滞→反咬博弈→代价→新期待；松章交代状态变化，零阻力走过场或缺环至少 S2。
-- 高潮构建：高潮章蓄能、落差、兑现有层次；缺铺垫/兑现 S2/S3。
-- 角色动机：行为合私心与处境压力（女频守女主主体性与男主平视边界）；失真、纸片反派降智送人头或恋爱脑/雌竞/爹味控制 S1/S2。
-- 对话质量：有信息差、声线区分与来回交锋（短篇许直球交锋）；说明书嘴或大段单人演讲 S2/S3。
-- 关系进展：尺度匹配阶段，无触发跳变 S1/S2（短篇有触发可快翻脸；女频禁真出轨/暴力洗白 HE 与下药强绑）。
-- 设定一致性：合规则、时间线、线索前置、知情边界、细节数值与时代/行业常识；冲突 S1/S2。
-- 伏笔状态：状态可追踪；密度仅提示，致混乱才升 S2+。
+Dưới đây là rubric nội dung tiểu thuyết mạng thông dụng:
+- Phủ quyết một phiếu điểm độc thương mại: nhân vật chính đột nhiên ngu đi một cách vô lý rồi chịu thiệt thòi mà không phản kháng, nhân vật thánh mẫu tha cho kẻ thù không đội trời chung, đoạn mở đầu nhồi thuật ngữ thiết lập thành cả đoạn dài, tên người/tên địa danh không gắn với tình cảnh khiến độc giả quá tải nhận thức, phần giới thiệu/phần mở đầu lừa dối kỳ vọng, nhân vật phụ cướp mất điểm nhấn cốt lõi hoặc quyền quyết định; trúng một điểm là S1/S2.
+- Kiểm tra trượt đọc 150 chữ đầu (chỉ áp dụng cho đoạn mở đầu/3 chương đầu hoặc phần mở đầu): Trong 150 chữ đầu phải dựng được nhân vật cụ thể, tình cảnh cùng điểm bất thường/khủng hoảng/mức đặt cược (cách vào truyện kiểu bom tấn kinh điển, chỉ cần có xung đột là đạt); nếu chỉ lan man trống rỗng, hồ sơ tĩnh/bức tường thiết lập, hoặc phần mở đầu truyện ngắn lặp lại cảnh cũ thì xếp S2/S3.
+- Điểm bán cốt lõi: câu chuyện phải tiến triển quanh một điểm bán rõ ràng; thiếu điểm bán thì ít nhất là S2.
+- Đẩy xung đột tiến: phải có trở ngại thật, tư lợi quay lại cắn ngược, cái giá phải trả hoặc thông tin được đẩy tới (chương thường ngày/tích lũy/chuyển tiếp thì xét theo định vị của chương đó); thuần túy chuyện phiếm, đi qua cho xong mà không gặp trở lực, hoặc phản diện ngu đi rồi tự dâng mạng thì ít nhất là S2.
+- Điểm kẹt nhiệm vụ: bị kẹt bởi trở ngại cho tới khi phát sinh biến số bất ngờ, cái giá phải trả hoặc mối gieo trước mới; nếu là cảnh thừa có thể xóa đi được hoặc chỉ đi qua cho xong rồi tự dâng mạng thì ít nhất là S3.
+- Sổ sách kìm nén và giải phóng cảm xúc: số nhịp kìm nén/giải phóng phải khớp nhau; truyện dài tránh dồn nén liên tiếp hơn 3 chương mà không có điểm sảng khoái nhỏ, hoặc sau cao trào thì máy móc nhồi thêm khủng hoảng liên tục; truyện ngắn tránh phơi hết lá bài trước điểm trả phí 32%–44% hoặc cho phản diện chịu kết cục quá nhẹ; nhịp phẳng lì/đột ngột là S2/S3.
+- Móc câu và kỳ vọng: đầu chương/cuối chương phải để lại câu hỏi cho phần sau; không có kỳ vọng thì ít nhất là S2.
+- Vòng lặp cốt truyện: chương căng thì theo chuỗi mục tiêu của chương → trở ngại thật → phản kích và đấu trí → cái giá phải trả → kỳ vọng mới; chương lỏng thì phải nói rõ sự thay đổi trạng thái, đi qua cho xong không gặp trở lực hoặc thiếu một mắt xích thì ít nhất là S2.
+- Xây dựng cao trào: chương cao trào phải có tích lũy, tạo khoảng chênh lệch rồi thu hồi xứng đáng theo từng lớp có thứ tự; thiếu chuẩn bị trước/thiếu thu hồi là S2/S3.
+- Động cơ nhân vật: hành vi phải hợp với tư lợi và áp lực tình cảnh (kênh nữ tần phải giữ chủ thể tính của nữ chính và ranh giới bình đẳng khi đối diện với nam chính); nếu thất thật, phản diện như giấy ngu đi rồi tự dâng mạng, hoặc mù quáng vì tình yêu/ganh đua với phụ nữ khác/kiểm soát kiểu gia trưởng thì là S1/S2.
+- Chất lượng đối thoại: phải có khoảng chênh lệch thông tin, phân biệt được tiếng nói của từng người và có qua lại đối đáp (truyện ngắn được phép đối đầu trực diện); nếu nhân vật chỉ biết nói như tài liệu hướng dẫn hoặc một người diễn thuyết dài đoạn thì là S2/S3.
+- Tiến triển quan hệ: mức độ thân mật phải khớp với giai đoạn, không có yếu tố kích hoạt mà nhảy vọt thì là S1/S2 (truyện ngắn nếu có yếu tố kích hoạt thì có thể nhanh chóng trở mặt; kênh nữ tần cấm ngoại tình thật/bạo lực được tẩy trắng thành kết thúc có hậu và bỏ thuốc ép buộc quan hệ).
+- Nhất quán thiết lập: phải hợp quy tắc, dòng thời gian, manh mối được đặt trước, ranh giới ai được biết chuyện gì, các con số chi tiết và kiến thức thường thức về thời đại/ngành nghề; có xung đột là S1/S2.
+- Trạng thái mối gieo trước: trạng thái phải theo dõi được; mật độ chỉ mang tính nhắc nhở, chỉ khi gây rối loạn mới nâng lên S2+.
 
-平台 fallback：番茄/七猫长篇（前 150 字立住处境与异常/危机、快切对话优先、禁大脑寄存处/境界表、落简介场景）；起点长篇（设定融冲突、升级清晰、长线钩）；女频长篇/晋江（CP 去油苏感、男主去爹味控制且不误杀亲情甜宠词、女主主体反雌竞、禁真出轨洗白与预期诈骗、关键物件情绪悬崖）；知乎盐言（150–300 字导语直接续接、第一人称吐槽、32–44% 折页与底牌保留）；商业短篇（开篇直入冲突、32–44% 付费卡点、按题材推进与明账清算收尾）。表层文字与 AI 味不在本轮定级，剧情定稿后转 `/story-deslop`。
+Phần dự phòng theo nền tảng: truyện dài của 番茄/七猫 (150 chữ đầu phải dựng được tình cảnh cùng điểm bất thường/khủng hoảng, ưu tiên thoại cắt nhanh, cấm đoạn mở đầu nhồi kiểu kho gửi não/bảng cảnh giới, cảnh mở đầu phải khớp với cảnh trong phần giới thiệu); truyện dài của 起点 (thiết lập hòa vào xung đột, quá trình thăng cấp rõ ràng, móc câu dài tuyến); truyện dài kênh nữ tần/晋江 (CP phải khử mùi dầu mỡ và giữ cảm giác rung động, nam chính bỏ kiểm soát kiểu gia trưởng nhưng không vì thế mà gạt bỏ cả những từ ngọt ngào về tình thân, nữ chính giữ chủ thể và chống lại kiểu ganh đua giữa phụ nữ, cấm tẩy trắng ngoại tình thật và lừa dối kỳ vọng, vật then chốt tạo cú rơi cảm xúc); 知乎盐言 (phần mở đầu 150–300 chữ nối thẳng vào truyện, ngôi thứ nhất có giọng tự trào châm biếm, điểm chuyển trang trả phí 32–44% và phải giữ lại lá bài); truyện ngắn thương mại (mở đầu đi thẳng vào xung đột, điểm kẹt trả phí 32%–44%, tiến triển theo thể loại và kết thúc bằng thanh toán rõ ràng từng khoản). Chữ ở tầng bề mặt và giọng AI không xếp hạng trong lượt này; sau khi cốt truyện đã chốt thì chuyển sang `/story-deslop`.
 
-## Phase 1：收集待审查内容与场景分流
+## Phase 1: Thu thập nội dung cần thẩm bản thảo và phân luồng theo cảnh
 
-1. **定范围、场景与分批**：用户指定文件/章节则只审指定项；未指定时 git 仓审 `git diff --name-only` 里的正文/设定/大纲，否则长篇审 `正文/` 最近修改章、短篇审 `正文.md`。传给 reviewer 用路径/章名/行号（单文件或短片段可附 300–1200 字摘录），不整本贴进 prompt。多章/整卷/整本先读 [references/batch-review.md](references/batch-review.md) 分批执行。按对象分流审稿重心：
-   - **大纲 / 卷纲 / 细纲**：跳过正文脚本，专注卖点、毒点、情绪账本、伏笔与设定边界；
-   - **开篇黄金三章 / 短篇导语**：置顶执行「首屏 150 字滑走测试」+「商业毒点一票否决」+ 平台开篇标准；
-   - **长篇日更单章**：按本章松紧定位判（蓄力/养成/信息揭示/轻松过渡章不硬套高潮章标准），聚焦 Top 3–5 致命问题；
-   - **短篇成稿**：直核导语续接、32%–44% 付费卡点与底牌保留、清算收尾与人设不崩（无追踪）。
-2. **读支撑材料**：solo 与分批由你读正文、相关设定、大纲、`追踪/上下文.md` 与伏笔；full/lean 只读定范围、定平台和开放项所需文件，其余由 reviewer 按路径自读。缺材料标证据不足。
-3. **判篇幅与平台，加载 rubric**：有 `正文/` 或 `设定/` 为长篇，有 `正文.md` 或 `设定.md` 为短篇。平台优先本次指定，其次长篇读 `设定/题材定位.md`、短篇读 `设定.md`「目标平台」（`.active-book` 仅定书目录）。每次必加载通用 rubric，按下表叠加平台表（不可读用内置摘要）：
+1. **Xác định phạm vi, loại cảnh và cách chia đợt:** Nếu người dùng chỉ định file/chương thì chỉ thẩm đúng hạng mục được chỉ định; nếu chưa chỉ định thì trong kho git thẩm chính văn/thiết lập/đại cương có trong `git diff --name-only`, nếu không thì truyện dài thẩm chương sửa gần nhất trong `正文/`, truyện ngắn thẩm `正文.md`. Khi truyền cho reviewer thì dùng đường dẫn/tên chương/số dòng (file đơn lẻ hoặc đoạn ngắn có thể kèm trích đoạn 300–1200 chữ), không dán cả cuốn vào prompt. Với nhiều chương/toàn quyển/toàn bộ thì trước hết đọc [references/batch-review.md](references/batch-review.md) rồi chia đợt thực thi. Tùy đối tượng mà phân luồng trọng tâm thẩm bản thảo:
+   - **Đại cương / đại cương quyển / đại cương chi tiết:** Bỏ qua script chính văn, tập trung vào điểm bán, điểm độc, sổ sách cảm xúc, mối gieo trước và ranh giới thiết lập;
+   - **Ba chương vàng mở đầu / phần mở đầu truyện ngắn:** Đặt lên đầu để thực thi «Kiểm tra trượt đọc 150 chữ đầu» + «Phủ quyết một phiếu điểm độc thương mại» + tiêu chuẩn mở đầu theo nền tảng;
+   - **Một chương trong cập nhật hàng ngày của truyện dài:** Xét theo định vị căng/lỏng của chương này (chương tích lũy/dưỡng thành/tiết lộ thông tin/chuyển tiếp nhẹ nhàng thì không cứng nhắc áp tiêu chuẩn chương cao trào), tập trung vào Top 3–5 vấn đề chí mạng;
+   - **Bản thảo truyện ngắn đã hoàn chỉnh:** Kiểm tra trực tiếp phần mở đầu có nối tiếp đúng không, điểm kẹt trả phí 32%–44% và việc giữ lại lá bài, kết thúc thanh toán cùng nhân vật không bị phá vỡ hình tượng (không có phần theo dõi).
+2. **Đọc tài liệu hỗ trợ:** Ở chế độ solo và khi chia đợt thì do bạn đọc chính văn, thiết lập liên quan, đại cương, `追踪/上下文.md` và mối gieo trước; ở chế độ full/lean chỉ đọc những file cần để xác định phạm vi, nền tảng và các hạng mục chưa chốt, phần còn lại do reviewer tự đọc theo đường dẫn. Thiếu tài liệu thì đánh dấu là chứng cứ chưa đủ.
+3. **Phán đoán độ dài và nền tảng, nạp rubric:** Có `正文/` hoặc `设定/` là truyện dài, có `正文.md` hoặc `设定.md` là truyện ngắn. Nền tảng ưu tiên theo lần này chỉ định, tiếp theo truyện dài đọc `设定/题材定位.md`, truyện ngắn đọc mục «nền tảng mục tiêu» trong `设定.md` (`.active-book` chỉ dùng để xác định thư mục sách). Mỗi lần bắt buộc nạp rubric thông dụng, theo bảng dưới đây cộng thêm bảng nền tảng tương ứng (không đọc được thì dùng bản tóm tắt tích hợp sẵn):
 
-| 篇幅 | 目标平台 | 叠加的平台表 |
+| Độ dài | Nền tảng mục tiêu | Bảng nền tảng cộng thêm |
 |---|---|---|
-| 长篇 | 起点 | `story-review/references/rubrics/qidian.md` |
-| 长篇 | 晋江 | `story-review/references/rubrics/female.md` |
-| 长篇 | 番茄、七猫 | `story-review/references/rubrics/fanqie.md`（读正文、作者意图与目标读者，确认适用女频评审维度时，同时叠加 `story-review/references/rubrics/female.md`） |
-| 长篇 | 其他、未定、没写 | 女频叠加 `story-review/references/rubrics/female.md`，其余不叠加 |
-| 短篇 | 知乎盐言（也写作盐选） | `story-review/references/rubrics/zhihu.md`（女频按需并叠 `story-review/references/rubrics/female.md`） |
-| 短篇 | 番茄、七猫、黑岩、小程序、点众、未定、没写 | `story-review/references/rubrics/short-shuang.md`（女频按需并叠 `story-review/references/rubrics/female.md`） |
+| Truyện dài | 起点 | `story-review/references/rubrics/qidian.md` |
+| Truyện dài | 晋江 | `story-review/references/rubrics/female.md` |
+| Truyện dài | 番茄, 七猫 | `story-review/references/rubrics/fanqie.md` (đọc chính văn, ý đồ của tác giả và độc giả mục tiêu; khi xác nhận áp dụng chiều đánh giá của kênh nữ tần thì đồng thời cộng thêm `story-review/references/rubrics/female.md`) |
+| Truyện dài | Khác, chưa định, chưa viết | Kênh nữ tần thì cộng thêm `story-review/references/rubrics/female.md`, còn lại thì không cộng thêm |
+| Truyện ngắn | 知乎盐言 (cũng viết là 盐选) | `story-review/references/rubrics/zhihu.md` (kênh nữ tần khi cần thì cộng thêm `story-review/references/rubrics/female.md`) |
+| Truyện ngắn | 番茄, 七猫, 黑岩, 小程序, 点众, chưa định, chưa viết | `story-review/references/rubrics/short-shuang.md` (kênh nữ tần khi cần thì cộng thêm `story-review/references/rubrics/female.md`) |
 
-   短篇同时必读 `story-review/references/short-deslop.md`（保护短篇常见桥段与爽虐卖点，不拿慢热标准误判），并按 `设定.md`「平台基调」核导语与人称。将已加载标准压成 5–12 条审查基准包摘要供 solo/子 Agent 共用。
-4. **轻量确定性体检（只报告不改稿；大纲/卷纲跳过）**：含本地正文路径时运行本 skill 轻量命令（短篇仅当 `正文.md` 同目录有 `设定.md` 或 `小节大纲.md` 才能自动识别，其他短篇显式传 `--mode=short`，分模式运行）：
+   Truyện ngắn đồng thời bắt buộc đọc `story-review/references/short-deslop.md` (bảo vệ các tình tiết thường gặp và điểm bán kiểu sướng-ngược của truyện ngắn, không dùng tiêu chuẩn nhịp chậm để phán đoán sai), đồng thời theo mục «tông điệu nền tảng» trong `设定.md` để đối chiếu phần mở đầu và ngôi kể. Nén các tiêu chuẩn đã nạp thành bản tóm tắt gói tiêu chuẩn thẩm bản thảo gồm 5–12 điều để solo/subagent dùng chung.
+4. **Kiểm tra xác định nhẹ (chỉ báo cáo, không sửa bản thảo; bỏ qua đại cương/đại cương quyển):** Khi có đường dẫn chính văn cục bộ thì chạy lệnh nhẹ của skill này (truyện ngắn chỉ khi cùng thư mục với `正文.md` có `设定.md` hoặc `小节大纲.md` mới tự động nhận diện được, các truyện ngắn khác thì truyền rõ `--mode=short`, chạy theo từng chế độ):
    ```bash
    node scripts/check-degeneration.js --check --fail-on=blocking <正文文件...>
    node scripts/check-ai-patterns.js --summary --mode=auto <正文文件...>
    ```
-   - `check-degeneration.js` 命中的 blocking 硬退化（逐行/长句复读、截断、乱码/占位/拒绝语、正文粗体残留、tier1 工程词）逐条排在「必须改」最前，不计入条数上限；有硬退化不得判「可以发」。脚本报错或正文不可读须列明未检范围，不得当作零命中；
-   - `check-ai-patterns.js --summary` 仅提取计数并在报告末尾附 1 行白话提示「文字检查有 N 条提示，剧情定稿后可跑 `/story-deslop`」，**不再对表层文字/标点/排版做 S1–S4 定级**；
-   - `story-review` 不改正文、设定或大纲；仅 full/lean 追踪维护可动 `追踪/`，分批可写 **.story-review/state.md**。
+   - Các thoái hóa nghiêm trọng loại blocking mà `check-degeneration.js` phát hiện (lặp lại từng dòng/câu dài, bị cắt cụt, loạn mã/thay thế chỗ trống/câu từ chối, dấu đậm của chính văn còn sót lại, từ kỹ thuật tier1) thì liệt kê thành từng điều ở đầu mục «phải sửa», không tính vào giới hạn số điều; nếu có thoái hóa nghiêm trọng thì không được phán là «có thể phát hành». Script báo lỗi hoặc chính văn không đọc được thì phải nêu rõ phạm vi chưa kiểm, không được coi như không phát hiện gì;
+   - `check-ai-patterns.js --summary` chỉ trích xuất số lượng và ở cuối báo cáo kèm một dòng nhắc bằng lời thường «kiểm tra chữ có N gợi ý, sau khi cốt truyện chốt xong có thể chạy `/story-deslop`», **không còn xếp hạng S1–S4 cho tầng chữ bề mặt/dấu câu/bố cục nữa**;
+   - `story-review` không sửa chính văn, thiết lập hoặc đại cương; chỉ khi duy trì theo dõi ở chế độ full/lean mới được động vào `追踪/`, khi chia đợt có thể viết **.story-review/state.md**.
 
-## 统一 Findings Schema
+## Schema Findings thống nhất
 
-所有 reviewer 先按此结构整理，再转写为面向作者的白话报告；`location` 用工具读取显示的原始行号。`consistency`/`factual`/`causal`/`rule_boundary` 的 `fix` 只写事实统一方向，不写文学创作建议。
+Mọi reviewer trước hết sắp xếp theo cấu trúc này, rồi chuyển thành báo cáo bằng lời thường hướng tới tác giả; `location` dùng số dòng gốc mà công cụ đọc hiển thị. Với `consistency`/`factual`/`causal`/`rule_boundary` thì `fix` chỉ viết hướng thống nhất sự thật, không viết đề xuất sáng tác văn học.
 
 ```yaml
 - severity: S1 | S2 | S3 | S4
@@ -115,15 +115,15 @@ metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudec
   fix: "可执行修改建议"
 ```
 
-严重度：S1（破主线/动机/世界规则/商业毒点红线/读者信任，必改）、S2（明显损留存/节奏/效果/人物可信度，必改）、S3（局部推进偏弱或次要细节不一致，建议改）、S4（可选增强提示，可不改）。
+Mức nghiêm trọng: S1 (phá vỡ tuyến chính/động cơ/quy tắc thế giới/ranh giới đỏ về điểm độc thương mại/niềm tin của độc giả, phải sửa), S2 (gây tổn hại rõ rệt đến khả năng giữ chân độc giả/nhịp truyện/hiệu quả/độ đáng tin của nhân vật, phải sửa), S3 (tiến triển cục bộ hơi yếu hoặc chi tiết phụ không nhất quán, nên sửa), S4 (gợi ý tăng cường tùy chọn, có thể không sửa).
 
-## Phase 2–4：执行、裁决与输出
+## Phase 2–4: Thực thi, phán quyết và đầu ra
 
-- **Phase 2（并行 Spawn）**：实际模式为 full/lean 时读 [references/agent-prompts.md](references/agent-prompts.md) 并行派发；不派缺失 Agent，每个 prompt 自包含路径、范围、场景类型与 Schema。
-- **Phase 3（综合裁决）**：收齐结果按 `agent-prompts.md`「综合裁决」合并去重、聚焦 Top 3–5 致命问题并呈现分歧。
-- **Phase 4（输出报告）**：full/lean 用 `agent-prompts.md` 报告模板；降级或指定 solo 时读 [references/solo.md](references/solo.md) 执行并输出。
-- **追踪文件维护**：有 `追踪/_tracking-state.json` 的长篇且实际模式为 full/lean 时，收尾读 [references/review-tracking.md](references/review-tracking.md) 修订追踪；solo 不改 `追踪/`。
+- **Phase 2 (Spawn song song):** Khi chế độ thực tế là full/lean thì đọc [references/agent-prompts.md](references/agent-prompts.md) và phái phát song song; không phái Agent bị thiếu, mỗi prompt tự chứa đường dẫn, phạm vi, loại cảnh và Schema.
+- **Phase 3 (Phán quyết tổng hợp):** Thu đủ kết quả rồi theo mục «Phán quyết tổng hợp» trong `agent-prompts.md` để gộp và khử trùng, tập trung vào Top 3–5 vấn đề chí mạng và trình bày những điểm bất đồng.
+- **Phase 4 (Xuất báo cáo):** Ở chế độ full/lean dùng mẫu báo cáo trong `agent-prompts.md`; khi hạ cấp hoặc chỉ định solo thì đọc [references/solo.md](references/solo.md) để thực thi và xuất báo cáo.
+- **Duy trì file theo dõi:** Với truyện dài có `追踪/_tracking-state.json` và chế độ thực tế là full/lean thì ở bước kết thúc đọc [references/review-tracking.md](references/review-tracking.md) để sửa theo dõi; solo không sửa `追踪/`.
 
-## 流程衔接
+## Liên kết quy trình
 
-改剧情、大纲或人设转 `/story-long-write` 或 `/story-short-write`；剧情定稿后磨文笔、去 AI 味与整标点排版转 `/story-deslop`。
+Sửa cốt truyện, đại cương hoặc dựng nhân vật thì chuyển sang `/story-long-write` hoặc `/story-short-write`; sau khi cốt truyện đã chốt, muốn mài văn phong, khử giọng AI và chỉnh lại toàn bộ dấu câu/bố cục thì chuyển sang `/story-deslop`.

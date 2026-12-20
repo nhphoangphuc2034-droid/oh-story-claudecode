@@ -205,7 +205,7 @@ for name in expected_agents:
     rules = agent.get("permissions") or []
     if {"action": "*", "resource": "*", "effect": "deny"} not in rules:
         raise SystemExit(f"{name}: native permissions did not load: {rules}")
-if "只读" not in by_id["story-explorer"].get("description", ""):
+if "chỉ đọc" not in by_id["story-explorer"].get("description", ""):
     raise SystemExit("story-explorer description did not load story content")
 
 print(f"    OK story-hooks active, {len(expected_commands)} commands, {len(expected_agents)} agents")
@@ -277,15 +277,15 @@ PY
 
 run_case block-write '[{"name":"write","arguments":{"path":"book/正文/第001章_开局.md","content":"正文。"}}]'
 [ ! -e "$PROJECT/book/正文/第001章_开局.md" ] || fail "write without outline reached disk"
-assert_tool_result block-write '写正文被拦截：第 1 章缺少细纲'
+assert_tool_result block-write 'Viết chính văn bị chặn: chương 1 thiếu đại cương chi tiết'
 
 run_case block-shell '[{"name":"shell","arguments":{"command":"printf x > book/正文/第002章_绕过.md","description":"fixture"}}]'
 [ ! -e "$PROJECT/book/正文/第002章_绕过.md" ] || fail "shell redirect without outline reached disk"
-assert_tool_result block-shell '写正文被拦截[\s\S]*已从 Shell 命令识别到正文写入目标'
+assert_tool_result block-shell 'Viết chính văn bị chặn[\s\S]*Đã nhận diện mục tiêu ghi chính văn từ lệnh Shell.'
 
 run_case block-patch '[{"name":"patch","arguments":{"patchText":"*** Begin Patch\n*** Add File: book/正文/第003章_补丁.md\n+正文。\n*** End Patch\n"}}]'
 [ ! -e "$PROJECT/book/正文/第003章_补丁.md" ] || fail "patch without outline reached disk"
-assert_tool_result block-patch '写正文被拦截：第 3 章缺少细纲'
+assert_tool_result block-patch 'Viết chính văn bị chặn: chương 3 thiếu đại cương chi tiết'
 
 # 细纲须写了内容（不计 # 号和空白 ≥30 字）写正文守卫才放行。
 printf '%s\n' '# 细纲' '江晨在雨夜推开旧书店的门，发现柜台后坐着失踪三年的师父，两人对视良久。' >"$PROJECT/book/大纲/细纲_第1章.md"
@@ -294,13 +294,13 @@ printf '> 状态修订：0\n' >"$PROJECT/book/追踪/上下文.md"
 CALLS="$(python3 -c 'import json; print(json.dumps([{"name": "write", "arguments": {"path": "book/正文/第001章_开局.md", "content": "街灯一盏盏亮起。" * 30 + "\nTODO 此处待补"}}], ensure_ascii=False))')"
 run_case after-write "$CALLS"
 [ -s "$PROJECT/book/正文/第001章_开局.md" ] || fail "outlined write was blocked or not written"
-assert_tool_result after-write '正文兜底检测（book/正文/第001章_开局\.md）[\s\S]*占位符'
-grep -q '\[story context\] 当前书目：book。继续长篇写作前先读取 book/追踪/上下文\.md。' "$MOCK_LOG" ||
+assert_tool_result after-write 'Kiểm tra dự phòng chính văn \(book/正文/第001章_开局\.md\)[\s\S]*chỗ giữ chỗ'
+grep -q '\[story context\] Thư mục sách hiện tại: book\. Trước khi tiếp tục viết truyện dài, hãy đọc book/追踪/上下文\.md\.' "$MOCK_LOG" ||
   fail "context hook did not inject session writing-context pointer into primary model request"
 
 SHELL_CALLS="$(python3 -c 'import json; body = "街灯一盏盏亮起。" * 30 + "\\nTODO 此处待补\\n"; print(json.dumps([{"name": "shell", "arguments": {"command": f"printf \"%b\" \"{body}\" > book/正文/第001章_开局.md", "description": "fixture"}}], ensure_ascii=False))')"
 run_case after-shell "$SHELL_CALLS"
-assert_tool_result after-shell '正文兜底检测（book/正文/第001章_开局\.md）[\s\S]*占位符'
+assert_tool_result after-shell 'Kiểm tra dự phòng chính văn \(book/正文/第001章_开局\.md\)[\s\S]*chỗ giữ chỗ'
 echo "    OK write/shell/patch blocked without outline; outlined write & shell pass with after-write findings and session context"
 
 SESSION_ID="$(cd "$PROJECT" && run_opencode session list --format json | python3 -c '

@@ -1,73 +1,73 @@
-# OpenCode 部署
+# Triển khai OpenCode
 
-`target_cli` 含 `opencode` 时，由 SKILL.md Phase 2 完整读取并依次执行本文件。路径检查、幂等重跑、残留清理、部署标记、模板占位符、项目指令合并和报告遵循 SKILL.md 的公共规则。
+Khi `target_cli` chứa `opencode`, đọc đầy đủ file này ở Phase 2 của SKILL.md và thực thi lần lượt. Kiểm tra đường dẫn, chạy lại idempotent, dọn tàn dư, dấu mốc triển khai, placeholder template, hợp nhất chỉ dẫn dự án và báo cáo tuân theo các quy tắc chung trong SKILL.md.
 
-## 部署前置（先于下表任何 OpenCode 行执行）
+## Điều kiện tiên quyết trước triển khai (thực thi trước mọi dòng OpenCode trong bảng dưới)
 
-只适配 OpenCode 2.x：1.x 的插件 loader 读不了 `story-hooks.ts`，只记一行日志后照常运行，写正文守卫整场缺席；1.x 也不认 agents 的 `permissions:` 规则，只读 agent（`consistency-checker`、`story-explorer`）会拿到写文件与 shell 权限。版本门 fail-closed。
+Chỉ thích ứng OpenCode 2.x: loader plugin của 1.x đọc không được `story-hooks.ts`, chỉ ghi một dòng log rồi chạy như thường, chốt chặn viết chính văn vắng mặt toàn trường; 1.x cũng không nhận quy tắc `permissions:` của agents, các agent chỉ-read (`consistency-checker`, `story-explorer`) sẽ nhận quyền ghi file và shell. Cổng phiên bản fail-closed.
 
-1. 运行 `opencode --version`，取第一个 `主.次.修` 版本号：
-   - 主版本 ≥ 2 → 继续
-   - 主版本 < 2 → 停止 OpenCode 部署（其它 target 照常），告诉用户先升级到 2.x（先 `npm rm -g opencode-ai`，再 `npm i -g @opencode/cli` 或 `curl -fsSL https://opencode.ai/v2/install | bash`），装好后重跑 story-setup
-   - 命令不可用或解析不出版本 → 同样停止 OpenCode 部署，请用户在自己的终端运行 `opencode --version`：用户在对话里确认显示 2.x 后才继续；是 1.x 按上一条处理
-   - 停止 OpenCode 部署时：target 只有 opencode 则不写、不更新 `.story-deployed`（已有的原样保留，不抬 `agents_version`），也不写任何 OpenCode 文件；多 target 时其它端照常部署，写入的 `target_cli` 不含 opencode；安装报告「现在可以做什么」只写装上的端，「你还需要做的事」里用白话说 OpenCode 这次没装上及原因（如版本太旧），升级后重新部署时选把它加回来
-2. 插件由 OpenCode 自动发现 `.opencode/plugins/*.ts` 加载，不写 `opencode.json`。项目根已有 `opencode.json` / `opencode.jsonc` 时，从其 `plugin`、`plugins` 数组删掉指向 `.opencode/plugins/story-hooks.ts` 的项（旧版部署留下；2.x 丢弃单文件路径并告警），数组删空就删掉该键，其余内容原样保留。
+1. Chạy `opencode --version`, lấy số phiên bản `major.minor.patch` đầu tiên:
+   - Phiên bản chính ≥ 2 → tiếp tục
+   - Phiên bản chính < 2 → dừng triển khai OpenCode (các target khác như thường), báo người dùng nâng cấp lên 2.x trước (trước `npm rm -g opencode-ai`, rồi `npm i -g @opencode/cli` hoặc `curl -fsSL https://opencode.ai/v2/install | bash`), cài xong chạy lại story-setup
+   - Lệnh không dùng được hoặc không phân tích được phiên bản → cũng dừng triển khai OpenCode, mời người dùng tự chạy `opencode --version` trong terminal của mình: người dùng xác nhận trong đối thoại hiển thị 2.x rồi mới tiếp tục; nếu là 1.x xử lý theo mục trên
+   - Khi dừng triển khai OpenCode: target chỉ có opencode thì không viết, không cập nhật `.story-deployed` (đã có giữ nguyên như cũ, không nâng `agents_version`), cũng không viết bất kỳ file OpenCode nào; nhiều target thì các đầu còn lại triển khai như thường, `target_cli` đã ghi không chứa opencode; báo cáo cài đặt mục “hiện tại có thể làm gì” chỉ viết các đầu đã cài, mục “bạn còn cần làm gì” dùng lời thường nói OpenCode lần này không cài được và nguyên nhân (như phiên bản quá cũ), khi triển khai lại sau nâng cấp thì chọn thêm nó trở lại
+2. Plugin do OpenCode tự phát hiện `.opencode/plugins/*.ts` rồi nạp, không viết `opencode.json`. Gốc dự án đã có `opencode.json` / `opencode.jsonc` thì từ mảng `plugin`, `plugins` của nó xóa các mục chỉ tới `.opencode/plugins/story-hooks.ts` (bản cũ để lại; 2.x vứt bỏ đường dẫn file đơn lẻ và cảnh báo), mảng xóa trống thì xóa khóa đó, nội dung còn lại giữ nguyên.
 
-## 部署清单（机械可检查）
+## Danh sách triển khai (kiểm tra được bằng máy)
 
 | Source path | Target path | Owner class | Merge mode | Validation check |
 |-------------|-------------|-------------|------------|------------------|
 | `skills/story-setup/references/opencode/AGENTS.md.tmpl` | `AGENTS.md` | user+managed | managed block merge | contains story skill routing sections |
-| `skills/story-setup/scripts/generate-opencode-assets.mjs` + `references/templates/agents/` | `.opencode/agents/` & `.opencode/commands/` | story-setup managed | generate then replace | 7 agent files + 14 command files exist（replace 前按下方「保留已有模型配置」缓存现有 `model:`，避免覆盖用户已配模型） |
+| `skills/story-setup/scripts/generate-opencode-assets.mjs` + `references/templates/agents/` | `.opencode/agents/` & `.opencode/commands/` | story-setup managed | generate then replace | 7 agent files + 14 command files exist (trước replace theo mục “giữ cấu hình mô hình đã có” bên dưới, lưu đệm `model:` hiện có, tránh ghi đè mô hình người dùng đã cấu hình) |
 | `skills/story-setup/references/opencode/plugin.ts` | `.opencode/plugins/story-hooks.ts` | story-setup managed | replace | TypeScript plugin file exists |
-| `skills/story-setup/references/templates/hooks/story_hook_core.js` | `.opencode/plugins/lib/story_hook_core.js` | story-setup managed | replace | Node syntax valid；共享真源；被 story-hooks.ts import |
+| `skills/story-setup/references/templates/hooks/story_hook_core.js` | `.opencode/plugins/lib/story_hook_core.js` | story-setup managed | replace | Node syntax valid; nguồn chân lý chung duy nhất; được story-hooks.ts import |
 | repository `skills/story-setup/references/agent-references/` | `skills/story-setup/references/agent-references/` | story-setup managed | replace | every reference resolves |
-| `skills/story-setup/references/opencode/pre-commit.sh` | `.git/hooks/pre-commit` | user+managed | append or create | file exists and is executable；含 marker 块则替换块内容，不含则检测 exit 0 位置智能插入 |
+| `skills/story-setup/references/opencode/pre-commit.sh` | `.git/hooks/pre-commit` | user+managed | append or create | file exists and is executable; chứa khối marker thì thay nội dung khối, không chứa thì phát hiện vị trí exit 0 mà chèn thông minh |
 
-## 部署步骤
+## Các bước triển khai
 
-1. **先缓存已有模型配置**：执行下方「配置 Agent 模型」的「保留已有模型配置」，再做第 2 步的 replace。先覆盖会丢失用户已配模型。
-2. 执行 `node "{story-setup skill目录}/scripts/generate-opencode-assets.mjs" --opencode-dir "{项目}/.opencode"`，从 `references/templates/agents/` 确定性生成 7 个 `.opencode/agents/*.md` 与 14 个 `.opencode/commands/*.md`。
-3. 复制 `references/opencode/plugin.ts` 到 `.opencode/plugins/story-hooks.ts`，`references/templates/hooks/story_hook_core.js` 到 `.opencode/plugins/lib/story_hook_core.js`，`references/opencode/pre-commit.sh` 按清单行合并进 `.git/hooks/pre-commit`。
-4. 按 SKILL.md 先清理 `skills/story-setup/references/agent-references/` 内源端已退役的旧文件（`status: safe` 时），再复制当前 agent references。OpenCode 只使用当前规范前缀 `skills/`，不在运行时遍历历史备选路径。
-5. 将 `references/opencode/AGENTS.md.tmpl` 按 SKILL.md「项目指令合并」写入根 `AGENTS.md`（`--host opencode`）。
-6. 执行「配置 Agent 模型」其余步骤。
-7. `.story-deployed` 的 `references_dir` 写 `skills/story-setup/references/agent-references`（多端时与其他端逗号拼接）。
+1. **Trước tiên lưu đệm cấu hình mô hình đã có**: thực thi mục “giữ cấu hình mô hình đã có” trong “Cấu hình mô hình Agent” bên dưới, rồi mới làm replace bước 2. Ghi đè trước sẽ mất mô hình người dùng đã cấu hình.
+2. Thực thi `node "{story-setup skill目录}/scripts/generate-opencode-assets.mjs" --opencode-dir "{项目}/.opencode"`, từ `references/templates/agents/` sinh xác định 7 file `.opencode/agents/*.md` với 14 file `.opencode/commands/*.md`.
+3. Sao chép `references/opencode/plugin.ts` tới `.opencode/plugins/story-hooks.ts`, `references/templates/hooks/story_hook_core.js` tới `.opencode/plugins/lib/story_hook_core.js`, `references/opencode/pre-commit.sh` theo dòng danh sách hợp nhất vào `.git/hooks/pre-commit`.
+4. Theo SKILL.md trước dọn các file cũ đầu nguồn đã ngừng dùng trong `skills/story-setup/references/agent-references/` (khi `status: safe`), rồi sao chép agent references hiện tại. OpenCode chỉ dùng tiền tố chuẩn hiện tại `skills/`, không duyệt các đường dẫn dự phòng lịch sử lúc chạy.
+5. Ghi `references/opencode/AGENTS.md.tmpl` theo mục “hợp nhất chỉ dẫn dự án” trong SKILL.md vào `AGENTS.md` ở gốc (`--host opencode`).
+6. Thực thi các bước còn lại trong “Cấu hình mô hình Agent”.
+7. `references_dir` của `.story-deployed` ghi `skills/story-setup/references/agent-references` (nhiều đầu thì nối với các đầu khác bằng dấu phẩy).
 
-## 配置 Agent 模型
+## Cấu hình mô hình Agent
 
-> 子代理不指定 `model:` 时继承主模型，低成本助手也会耗主模型额度；按下面 4 步保留/配置各档模型。
+> Subagent không chỉ định `model:` thì kế thừa mô hình chính, trợ lý giá rẻ cũng hao hạn mức của mô hình chính; theo 4 bước dưới đây giữ/cấu hình mô hình các cấp.
 
-1. **先缓存已有模型配置（必须在 `.opencode/agents/` replace 前）**：扫描现有 `.opencode/agents/*.md`，记录每个 agent 当前顶层 `model:`。后续拉取失败、超时或用户选「保留现有模型」时用此缓存回填；若 replace 已先发生致缓存为空，按全新部署处理并在报告注明「未能保留上次模型配置」。
-2. **获取并分级可用模型（60s 超时，超时重试一次）**：优先在项目根执行 `opencode api model.list -H "x-opencode-directory:<项目根绝对路径>"`（取 `data[]` 的 `providerID/id`、`cost[]`、`limit.context`），不可用时回退 `opencode models`（每行 `provider/model`）。仍失败则用第 1 步缓存回填 `model:`、跳过交互并在报告给手动指引。
-   - **优先按成本分级**：有 `cost[]` 时按单价从低到高分低/中/高三档（`cost=0` 免费模型归低端，不看名字营销词如 `ultra-free`），无成本项照常纳入候选。
-   - **回退按关键词分级**（报告标 `分级依据：关键词（heuristic）`）：取 ID 末 `/` 后按 `-`、`.`、`_` 切段精确匹配（不区分大小写，多命中取最高档，同档优先 anthropic/openai/google/deepseek，未匹配项列为附加建议）：
-     - 低端（`haiku`/`flash`/`mini`/`nano`/`lite`）→ `chapter-extractor`、`story-explorer`
-     - 中端（`sonnet`/`plus`）→ `consistency-checker`、`story-researcher`、`character-designer`
-     - 高端（`opus`/`pro`/`ultra`/`max`）→ `story-architect`、`narrative-writer`
-3. **逐级交互（低端 → 中端 → 高端）**：每级无论候选是否为 0 均用宿主可用的提问方式交互确认（候选最多列 5 个，超限提示自定义输入；问题中只用作者懂的角色名，禁出现内部 agent 名）：
-   - 低端：「拆书助手和资料检索员做的是翻找和摘要，给它们选哪个模型？便宜的就够用。」（0 候选提示将用主模型、花费偏高）
-   - 中端：「校对员、人物设计师和资料研究员负责跨章逻辑核对、人设与资料整理，给它们选哪个模型？」（0 候选提示可用主模型或自定义/从未分级项选）
-   - 高端：「写正文的写手和排大纲、统筹全书的总指挥直接决定正文质量，给它们选哪个模型？」（写手缓存落在低/中档时提醒换高端；0 候选提示将用主模型）
-   - 每级选项：候选 `provider/model-id`、`自定义输入`（单行无控制字符，须匹配 `^[A-Za-z0-9._-]+/[A-Za-z0-9._:+-]+$`；高端提示勿用低端模型）、`保留现有模型`（仅缓存非空时显示，写回原值）、`跳过，用主模型`（显式清除，不写 `model:`）。
-4. **写入 `model:` 字段**：在对应 `.opencode/agents/*.md` frontmatter 闭合 `---` 前以**零缩进顶层字段**插入或替换 `model: provider/model-id`（禁插进 `permissions:` 缩进块内；含 YAML 特殊字符加引号）。未走到交互的失败等级用缓存回填；若回填的写手模型属低/中档，在「你还需要做的事」提醒换高端模型。
+1. **Trước tiên lưu đệm cấu hình mô hình đã có (phải trước replace `.opencode/agents/`)**: quét `.opencode/agents/*.md` hiện có, ghi lại `model:` top-level hiện tại của từng agent. Khi lấy dữ liệu sau thất bại, timeout, hoặc người dùng chọn “giữ mô hình hiện có” thì dùng đệm này điền trở lại; nếu replace đã xảy ra trước khiến đệm trống, xử lý như triển khai mới và ghi chú trong báo cáo “không giữ được cấu hình mô hình lần trước”.
+2. **Lấy và phân cấp mô hình khả dụng (timeout 60 giây, timeout thử lại một lần)**: ưu tiên ở gốc dự án thực thi `opencode api model.list -H "x-opencode-directory:<项目根绝对路径>"` (lấy `data[]` gồm `providerID/id`, `cost[]`, `limit.context`), không dùng được thì lùi về `opencode models` (mỗi dòng `provider/model`). Vẫn thất bại thì dùng đệm bước 1 điền lại `model:`, bỏ qua tương tác và trong báo cáo cho hướng dẫn thao tác tay.
+   - **Ưu tiên phân cấp theo chi phí**: có `cost[]` thì theo đơn giá thấp đến cao chia ba cấp thấp/trung/cao (`cost=0` mô hình miễn phí quy về cấp thấp, không nhìn từ marketing của tên như `ultra-free`), mục không có chi phí vẫn nạp vào ứng viên như thường.
+   - **Lùi về phân cấp theo từ khóa** (báo cáo ghi `Căn cứ phân cấp：từ khóa (heuristic)`): lấy đoạn sau dấu `/` cuối của ID rồi theo `-`, `.`, `_` cắt đoạn khớp chính xác (không phân biệt hoa thường, trúng nhiều mục lấy cấp cao nhất, cùng cấp ưu tiên anthropic/openai/google/deepseek, mục không khớp liệt kê làm đề xuất kèm thêm):
+     - Cấp thấp (`haiku`/`flash`/`mini`/`nano`/`lite`) → `chapter-extractor`, `story-explorer`
+     - Cấp trung (`sonnet`/`plus`) → `consistency-checker`, `story-researcher`, `character-designer`
+     - Cấp cao (`opus`/`pro`/`ultra`/`max`) → `story-architect`, `narrative-writer`
+3. **Tương tác từng cấp (thấp → trung → cao)**: mỗi cấp bất luận ứng viên có phải 0 hay không đều dùng cách hỏi của host mà tương tác xác nhận (ứng viên tối đa liệt kê 5 cái, vượt hạn nhắc nhập tùy chỉnh; trong câu hỏi chỉ dùng tên vai trò tác giả hiểu, cấm xuất hiện tên agent nội bộ):
+   - Cấp thấp: “Trợ lý phân tích sách và nhân viên tra cứu tư liệu làm việc tìm kiếm và tóm tắt, cho chúng chọn mô hình nào? Rẻ là đủ.” (0 ứng viên nhắc sẽ dùng mô hình chính, tốn kém hơn một chút)
+   - Cấp trung: “Hiệu đính viên, nhà thiết kế nhân vật và nhân viên nghiên cứu tư liệu phụ trách đối chiếu logic xuyên chương, thiết lập nhân vật và sắp xếp tư liệu, cho chúng chọn mô hình nào?” (0 ứng viên nhắc có thể dùng mô hình chính hoặc từ mục tùy chỉnh/chưa phân cấp mà chọn)
+   - Cấp cao: “Người viết chính văn và tổng chỉ huy xếp đại cương, thống lĩnh toàn sách trực tiếp quyết định chất lượng chính văn, cho chúng chọn mô hình nào?” (khi đệm của người viết rơi vào cấp thấp/trung thì nhắc đổi sang cấp cao; 0 ứng viên nhắc sẽ dùng mô hình chính)
+   - Lựa chọn mỗi cấp: ứng viên `provider/model-id`, `Nhập tùy chỉnh` (một dòng không ký tự điều khiển, phải khớp `^[A-Za-z0-9._-]+/[A-Za-z0-9._:+-]+$`; cấp cao nhắc đừng dùng mô hình cấp thấp), `Giữ mô hình hiện có` (chỉ hiển thị khi đệm không trống, viết lại giá trị gốc), `Bỏ qua, dùng mô hình chính` (xóa rõ ràng, không viết `model:`).
+4. **Ghi trường `model:`**: trong frontmatter của file `.opencode/agents/*.md` tương ứng, trước dấu đóng `---` mà chèn hoặc thay `model: provider/model-id` bằng **trường top-level thụt đầu dòng bằng không** (cấm chèn vào trong khối thụt `permissions:`; chứa ký tự đặc biệt YAML thì thêm dấu ngoặc kép). Cấp thất bại chưa đi tới tương tác dùng đệm điền lại; nếu mô hình người viết điền lại thuộc cấp thấp/trung, trong mục “bạn còn cần làm gì” nhắc đổi sang mô hình cấp cao.
 
-## 验证
+## Kiểm chứng
 
-- 检查 `.opencode/agents/` 下的 7 个 agent 定义文件是否存在，且 frontmatter 包含 `mode: subagent` 和 `permissions` 规则列表
-- 检查 `.opencode/plugins/story-hooks.ts` 是否存在
-- 检查 `.opencode/plugins/lib/story_hook_core.js` 存在且 `node --check` 通过（story-hooks.ts import 之，来自唯一共享真源 `templates/hooks/story_hook_core.js`；置于 `lib/` 子目录以避开 OpenCode 对 `.opencode/plugins/*.js` 的插件自动发现，`lib/` 里不得放 `index.*` / `server.*`）
-- 检查 `.opencode/commands/` 下的 14 个 command 文件是否存在
-- 按源目录相对路径核对 `skills/story-setup/references/agent-references/`，含子目录
-- 检查 `opencode.json` / `opencode.jsonc`（如有）的 `plugin`、`plugins` 数组不再含指向 story-hooks.ts 的项
-- `opencode` 可用时在项目根执行 `opencode api plugin.list -H "x-opencode-directory:<项目根绝对路径>"`，确认 `id` 为 `oh-story.story-hooks` 的条目 `state.status` 为 `active`（首次请求可能返回空列表，隔几秒重试）
-- 检查 `.git/hooks/pre-commit` 是否存在且有执行权限（Windows 上跳过执行权限检查）
-- 检查 `.opencode/agents/` 下 agent 文件 frontmatter 可被 YAML 解析、`model:`（如有配置）是合法顶层标量，而非仅 grep 到 `model:` 子串
+- Kiểm tra 7 file định nghĩa agent dưới `.opencode/agents/` có tồn tại hay không, và frontmatter chứa `mode: subagent` cùng danh sách quy tắc `permissions:`
+- Kiểm tra `.opencode/plugins/story-hooks.ts` có tồn tại hay không
+- Kiểm tra `.opencode/plugins/lib/story_hook_core.js` tồn tại và `node --check` thông qua (story-hooks.ts import nó, đến từ nguồn chân lý chung duy nhất `templates/hooks/story_hook_core.js`; đặt vào thư mục con `lib/` để né phát hiện tự động plugin của OpenCode đối với `.opencode/plugins/*.js`, trong `lib/` không được đặt `index.*` / `server.*`)
+- Kiểm tra 14 file command dưới `.opencode/commands/` có tồn tại hay không
+- Theo đường dẫn tương đối của thư mục nguồn đối chiếu `skills/story-setup/references/agent-references/`, gồm thư mục con
+- Kiểm tra mảng `plugin`, `plugins` của `opencode.json` / `opencode.jsonc` (nếu có) không còn chứa mục chỉ tới story-hooks.ts
+- Khi `opencode` khả dụng thì ở gốc dự án thực thi `opencode api plugin.list -H "x-opencode-directory:<项目根绝对路径>"`, xác nhận mục `id` là `oh-story.story-hooks` có `state.status` là `active` (yêu cầu đầu tiên có thể trả danh sách trống, thử lại sau vài giây)
+- Kiểm tra `.git/hooks/pre-commit` có tồn tại và có quyền thực thi hay không (Windows bỏ qua kiểm tra quyền thực thi)
+- Kiểm tra frontmatter file agent dưới `.opencode/agents/` phân tích được bằng YAML, `model:` (nếu có cấu hình) là scalar top-level hợp lệ, chứ không chỉ grep thấy chuỗi con `model:`
 
-## 安装报告必须提示
+## Báo cáo cài đặt phải nhắc
 
-- 部署后新开 OpenCode 会话，让 agents、commands 与插件生效。
-- 执行了「配置 Agent 模型」时，在「部署明细」里输出模型配置摘要（角色名在前，内部名放括号里）：
+- Sau triển khai mở phiên OpenCode mới, để agents, commands và plugin có hiệu lực.
+- Khi đã thực thi “Cấu hình mô hình Agent”, trong “chi tiết triển khai” xuất tóm tắt cấu hình mô hình (tên vai trò trước, tên nội bộ đặt trong ngoặc):
   ```
   Agent 模型配置：
     总指挥（story-architect）         → <高端模型>（provider/model-id）
@@ -78,9 +78,9 @@
     拆书助手（chapter-extractor）     → <低端模型>（provider/model-id）
     资料检索员（story-explorer）      → <低端模型>（provider/model-id）
   ```
-- 自动检测失败（读不到模型列表）时，在「你还需要做的事」里用白话写：
+- Khi tự động phát hiện thất bại (đọc không được danh sách mô hình), trong mục “bạn còn cần làm gì” dùng lời thường viết:
   <!-- author-report -->
   ```md
-  这次没能读到可用模型列表。已配过的助手沿用原模型，未配过的先用主模型，花费可能偏高。想省钱就告诉我一个便宜的模型名，我帮它们换上；写手和总指挥建议用你最好的模型。
+  Lần này không đọc được danh sách mô hình khả dụng. Trợ lý đã cấu hình rồi thì tiếp tục dùng mô hình gốc, chưa cấu hình thì tạm dùng mô hình chính, tốn kém có thể cao hơn một chút. Muốn tiết kiệm thì nói cho tôi một tên mô hình rẻ, tôi giúp chúng đổi; người viết và tổng chỉ huy nên dùng mô hình tốt nhất của bạn.
   ```
-  「部署明细」只留一行：模型写在 `.opencode/agents/{agent名}.md` frontmatter 的 `model:`，可用模型见 `opencode models`，定价见 https://models.dev/。
+  “chi tiết triển khai” chỉ giữ một dòng: mô hình ghi ở `model:` trong frontmatter của `.opencode/agents/{tên-agent}.md`, mô hình khả dụng xem `opencode models`, định giá xem https://models.dev/。

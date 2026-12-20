@@ -42,7 +42,7 @@ fs.copyFileSync(
 const pluginPath = path.join(deployDir, "plugin.ts");
 
 async function expectBlocked(action, label) {
-  await assert.rejects(action, /写正文被拦截/, label);
+  await assert.rejects(action, /Viết chính văn bị chặn/, label);
 }
 
 function writeCleanState(book, lastCommitted = 0) {
@@ -107,7 +107,7 @@ try {
   fs.writeFileSync("book/大纲/细纲_第1章.md", "# 细纲\n江晨在雨夜推开旧书店的门，发现柜台后坐着失踪三年的师父，两人对视良久。\n", "utf8");
   await assert.rejects(
     () => before("write", { path: "book/正文/第001章_开局.md" }),
-    /_tracking-state\.json 缺失/,
+    /Thiếu 追踪\/_tracking-state\.json/,
     "long prose with outline but no tracking checkpoint must fail closed"
   );
   writeCleanState("book");
@@ -115,7 +115,7 @@ try {
   fs.writeFileSync("book/大纲/细纲_第1章.md", "# 细纲\n## 目标情绪\n", "utf8");
   await assert.rejects(
     () => before("write", { path: "book/正文/第001章_开局.md" }),
-    /第 1 章的细纲（book\/大纲\/细纲_第1章\.md）是空的/,
+    /đại cương chi tiết chương 1 \(book\/大纲\/细纲_第1章\.md\) đang trống/,
     "long prose with an empty outline must be blocked"
   );
   fs.writeFileSync("book/大纲/细纲_第1章.md", "# 细纲\n江晨在雨夜推开旧书店的门，发现柜台后坐着失踪三年的师父，两人对视良久。\n", "utf8");
@@ -128,7 +128,7 @@ try {
     await before("write", { path: "book/正文/第001章_开局.md" });
     await assert.rejects(
       () => before("write", { path: "book/正文/第005章_外部.md" }),
-      /第 5 章缺少细纲（book\/大纲\/细纲_第005章\.md）/,
+      /chương 5 thiếu đại cương chi tiết \(book\/大纲\/细纲_第005章\.md\)/,
       "project root must come from ctx.location, not process.cwd()"
     );
   } finally {
@@ -138,7 +138,7 @@ try {
   // shell 变量展不开：仍拦，但如实说路径没解析出来，不谎报缺细纲。
   await assert.rejects(
     () => before("shell", { command: 'PROJ=$PWD/book; cat draft.md > "$PROJ/正文/第001章_开局.md"' }),
-    (error) => /未展开的 shell 变量/.test(error.message) && !/缺少细纲/.test(error.message),
+    (error) => /biến shell chưa triển khai/.test(error.message) && !/thiếu đại cương chi tiết/.test(error.message),
     "shell-variable prose target must be blocked as unresolved, not as a missing outline"
   );
 
@@ -177,7 +177,7 @@ try {
   fs.writeFileSync("book/追踪/_tracking-state.json", "{corrupt-json\n", "utf8");
   await assert.rejects(
     () => before("edit", { path: "book/正文/第002章_续写.md" }),
-    /无法解析/,
+    /Không phân tích được/,
     "corrupt _tracking-state.json must still hard-block"
   );
   // 手工修改 上下文.md 导致状态修订不一致：软门禁放行（不 throw），并在 execute.after 附上非阻断提醒
@@ -188,7 +188,7 @@ try {
   );
   await before("edit", { path: "book/正文/第002章_续写.md" });
   const revAfterOutput = await after("edit", { path: "book/正文/第002章_续写.md" }, "edit complete");
-  assert.match(revAfterOutput, /写正文前软门禁提醒/);
+  assert.match(revAfterOutput, /Nhắc cổng mềm trước khi viết chính văn/);
   assert.match(revAfterOutput, /状态修订/);
 
   // 上一章疑似毒句式 + 跳章首建：均软门禁放行（不 throw），并在 execute.after 附上提醒
@@ -201,20 +201,20 @@ try {
   fs.writeFileSync("book/大纲/细纲_第6章.md", "# 细纲\n江晨在雨夜推开旧书店的门，发现柜台后坐着失踪三年的师父，两人对视良久。\n", "utf8");
   await before("write", { path: "book/正文/第006章_跳章.md" });
   const jumpAfterOutput = await after("write", { path: "book/正文/第006章_跳章.md" }, "write complete");
-  assert.match(jumpAfterOutput, /写正文前软门禁提醒/);
-  assert.match(jumpAfterOutput, /有意跳章起草/);
+  assert.match(jumpAfterOutput, /Nhắc cổng mềm trước khi viết chính văn/);
+  assert.match(jumpAfterOutput, /cố ý nhảy chương khởi thảo/);
   fs.writeFileSync("book/大纲/细纲_第2章.md", "# 细纲\n江晨在雨夜推开旧书店的门，发现柜台后坐着失踪三年的师父，两人对视良久。\n", "utf8");
   fs.unlinkSync("book/正文/第002章_续写.md");
   await before("write", { path: "book/正文/第002章_续写.md" });
   const toxicAfterOutput = await after("write", { path: "book/正文/第002章_续写.md" }, "write complete");
-  assert.match(toxicAfterOutput, /写正文前软门禁提醒/);
-  assert.match(toxicAfterOutput, /疑似 AI 毒句式/);
+  assert.match(toxicAfterOutput, /Nhắc cổng mềm trước khi viết chính văn/);
+  assert.match(toxicAfterOutput, /nghi là câu độc kiểu AI/);
   fs.writeFileSync("book/正文/第002章_续写.md", "已有正文。\n", "utf8");
   writeCleanState("book", 3);
 
   await assert.rejects(
     () => before("shell", { command: "cat draft.md > book/正文/第003章_绕过.md" }),
-    /写正文被拦截[\s\S]*已从 Shell 命令识别到正文写入目标/,
+    /Viết chính văn bị chặn[\s\S]*Đã nhận diện mục tiêu ghi chính văn từ lệnh Shell\./,
     "shell redirect must be blocked without claiming the static parser is unbypassable"
   );
   await before("shell", { command: "grep 'book/正文/第003章_绕过.md' notes.md" });
@@ -237,7 +237,7 @@ try {
     `*** Begin Patch\n*** Update File: ${source}\n*** Move to: ${destination}\n+正文第一句。\n*** End Patch\n`;
   await assert.rejects(
     () => before("patch", { patchText: movePatch("draft.md", "book/正文/第009章_搬家.md") }),
-    /写正文被拦截[\s\S]*第 9 章缺少细纲/,
+    /Viết chính văn bị chặn[\s\S]*chương 9 thiếu đại cương chi tiết/,
     "patch *** Move to: 的拦截判据必须算在目的地章号上"
   );
 
@@ -257,15 +257,15 @@ try {
   );
   const afterOutput = await after("write", { path: "book/正文/第001章_开局.md" }, "write complete");
   assert.match(afterOutput, /^write complete\n\n/);
-  assert.match(afterOutput, /正文兜底检测/);
-  assert.match(afterOutput, /占位符/);
+  assert.match(afterOutput, /Kiểm tra dự phòng chính văn/);
+  assert.match(afterOutput, /chỗ giữ chỗ/);
 
   // content 是结构化数组时追加一段 text，不改写原有条目
   const structured = await after("write", { path: "book/正文/第001章_开局.md" }, [
     { type: "text", text: "write complete" },
   ]);
   assert.equal(structured[0].text, "write complete");
-  assert.match(structured.at(-1).text, /正文兜底检测/);
+  assert.match(structured.at(-1).text, /Kiểm tra dự phòng chính văn/);
 
   fs.writeFileSync("notes.md", "TODO\n", "utf8");
   assert.equal(await after("write", { path: "notes.md" }, "unchanged"), "unchanged");
@@ -280,8 +280,8 @@ try {
     { patchText: addPatch("book/正文/第004章_补丁.md") },
     "patch applied"
   );
-  assert.match(patchAfterOutput, /正文兜底检测/);
-  assert.match(patchAfterOutput, /占位符/);
+  assert.match(patchAfterOutput, /Kiểm tra dự phòng chính văn/);
+  assert.match(patchAfterOutput, /chỗ giữ chỗ/);
 
   assert.equal(await after("patch", { patchText: addPatch("notes.md") }, "unchanged"), "unchanged");
 
@@ -297,8 +297,8 @@ try {
     { patchText: movePatch("draft.md", "book/正文/第009章_搬家.md") },
     "patch applied"
   );
-  assert.match(moveAfterOutput, /正文兜底检测（book\/正文\/第009章_搬家\.md）/);
-  assert.match(moveAfterOutput, /占位符/);
+  assert.match(moveAfterOutput, /Kiểm tra dự phòng chính văn \(book\/正文\/第009章_搬家\.md\)/);
+  assert.match(moveAfterOutput, /chỗ giữ chỗ/);
 
   // Shell 重定向写正文的写后兜底：与 write/edit/patch 一样扫落盘后的目标章
   const shellAfterOutput = await after(
@@ -306,8 +306,8 @@ try {
     { command: "cat draft.md > book/正文/第001章_开局.md" },
     "shell write complete"
   );
-  assert.match(shellAfterOutput, /正文兜底检测（book\/正文\/第001章_开局\.md）/);
-  assert.match(shellAfterOutput, /占位符/);
+  assert.match(shellAfterOutput, /Kiểm tra dự phòng chính văn \(book\/正文\/第001章_开局\.md\)/);
+  assert.match(shellAfterOutput, /chỗ giữ chỗ/);
   assert.equal(await after("shell", { command: "ls -la" }, "unchanged"), "unchanged");
 
   // 失败的工具调用不做写后兜底：结果原样保留
@@ -366,9 +366,9 @@ try {
   const primaryCtx = { sessionID: "ses_1", agent: "code", system: [] };
   await hooks.session.context(primaryCtx);
   assert.equal(primaryCtx.system.length, 1);
-  assert.match(primaryCtx.system[0].text, /缺少数字 agents_version/);
-  assert.match(primaryCtx.system[0].text, /当前部署标记未包含 opencode/);
-  assert.match(primaryCtx.system[0].text, /\[story context\] 当前书目：book。继续长篇写作前先读取 book\/追踪\/上下文\.md。/);
+  assert.match(primaryCtx.system[0].text, /thiếu agents_version dạng số/);
+  assert.match(primaryCtx.system[0].text, /Dấu mốc triển khai hiện tại chưa chứa opencode/);
+  assert.match(primaryCtx.system[0].text, /\[story context\] Thư mục sách hiện tại: book\. Trước khi tiếp tục viết truyện dài, hãy đọc book\/追踪\/上下文\.md\./);
 
   const secondTurnCtx = { sessionID: "ses_1", agent: "code", system: [] };
   await hooks.session.context(secondTurnCtx);
@@ -377,21 +377,21 @@ try {
   fs.writeFileSync(".story-deployed", `agents_version: ${currentAgentsVer - 1}\ntarget_cli: opencode\n`, "utf8");
   const staleVerCtx = { sessionID: "ses_stale", agent: "code", system: [] };
   await hooks.session.context(staleVerCtx);
-  assert.match(staleVerCtx.system[0].text, new RegExp(`低于 v${currentAgentsVer}`));
+  assert.match(staleVerCtx.system[0].text, new RegExp(`thấp hơn v${currentAgentsVer}`));
   assert.match(staleVerCtx.system[0].text, /\/story-setup/);
 
   fs.writeFileSync(".story-deployed", `agents_version: ${currentAgentsVer + 1}\ntarget_cli: opencode\n`, "utf8");
   const futureVerCtx = { sessionID: "ses_future", agent: "code", system: [] };
   await hooks.session.context(futureVerCtx);
-  assert.match(futureVerCtx.system[0].text, new RegExp(`高于本 hook 支持的 v${currentAgentsVer}`));
-  assert.match(futureVerCtx.system[0].text, /不要降级覆盖/);
+  assert.match(futureVerCtx.system[0].text, new RegExp(`cao hơn v${currentAgentsVer} mà hook này hỗ trợ`));
+  assert.match(futureVerCtx.system[0].text, /Đừng hạ cấp ghi đè/);
 
   fs.writeFileSync(".story-deployed", `agents_version: ${currentAgentsVer}\ntarget_cli: opencode\n`, "utf8");
   const currentVerCtx = { sessionID: "ses_current", agent: "code", system: [] };
   await hooks.session.context(currentVerCtx);
-  assert.ok(!currentVerCtx.system[0].text.includes(`低于 v${currentAgentsVer}`));
-  assert.ok(!currentVerCtx.system[0].text.includes("高于本 hook"));
-  assert.ok(!currentVerCtx.system[0].text.includes("缺少数字 agents_version"));
+  assert.ok(!currentVerCtx.system[0].text.includes(`thấp hơn v${currentAgentsVer}`));
+  assert.ok(!currentVerCtx.system[0].text.includes("cao hơn v"));
+  assert.ok(!currentVerCtx.system[0].text.includes("thiếu agents_version dạng số"));
   fs.unlinkSync(".story-deployed");
 
   // 共享核 staged commit 检查也会拉 git。直接调用已部署布局中的真实模块，代理只记录并
@@ -446,7 +446,7 @@ try {
   };
   await hooks.tool["execute.after"](commitEvent);
   assert.match(commitEvent.result.content, /Story Commit Warnings/);
-  assert.match(commitEvent.result.content, /正文硬编码角色属性/);
+  assert.match(commitEvent.result.content, /Chính văn hard-code thuộc tính nhân vật/);
 
   await hooks.tool["execute.before"]({
     id: "call_commit_2",

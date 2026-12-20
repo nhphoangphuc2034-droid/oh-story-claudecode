@@ -36,14 +36,14 @@ function agentsVersionNotice(root, options = {}) {
   const setupCmd = options.setupCommand || "/story-setup"
   const versionRaw = sentinel.agents_version || ""
   if (!/^[0-9]+$/.test(versionRaw)) {
-    return `[WARN] .story-deployed 缺少数字 agents_version。重新运行 ${setupCmd}。`
+    return `[WARN] .story-deployed thiếu agents_version dạng số. Hãy chạy lại ${setupCmd}.`
   }
   const version = Number.parseInt(versionRaw, 10)
   if (version < CURRENT_AGENTS_VERSION) {
-    return `[WARN] story-setup agents_version=${version} 低于 v${CURRENT_AGENTS_VERSION}。重新运行 ${setupCmd} 刷新 hooks、agents 和 references（部署后需新开会话）。`
+    return `[WARN] story-setup agents_version=${version} thấp hơn v${CURRENT_AGENTS_VERSION}. Hãy chạy lại ${setupCmd} để làm mới hooks, agents và references (sau triển khai cần mở phiên mới).`
   }
   if (version > CURRENT_AGENTS_VERSION) {
-    return `[WARN] story-setup agents_version=${version} 高于本 hook 支持的 v${CURRENT_AGENTS_VERSION}。不要降级覆盖；请先更新 oh-story-claudecode。`
+    return `[WARN] story-setup agents_version=${version} cao hơn v${CURRENT_AGENTS_VERSION} mà hook này hỗ trợ. Đừng hạ cấp ghi đè; hãy cập nhật oh-story-claudecode trước.`
   }
   return ""
 }
@@ -189,7 +189,7 @@ function inspectTrackingCheckpoint(book, requireState = false, expectedLastCommi
   if (!fs.existsSync(state)) {
     return {
       hard: requireState
-        ? `追踪/_tracking-state.json 缺失；已有正文项目走 /story-import 的「旧追踪项目迁移」重建追踪（不必重跑全书拆解），新书先用 tracking_commit.js init 初始化`
+        ? `Thiếu 追踪/_tracking-state.json; dự án đã có chính văn đi theo mục “di trú dự án theo dõi cũ” của /story-import để dựng lại theo dõi (không cần phân tích lại toàn sách), sách mới trước dùng tracking_commit.js init để khởi tạo`
         : null,
       warnings: [],
     }
@@ -199,25 +199,25 @@ function inspectTrackingCheckpoint(book, requireState = false, expectedLastCommi
     document = JSON.parse(fs.readFileSync(state, "utf8"))
   } catch {
     return {
-      hard: `追踪/_tracking-state.json 无法解析；停止写正文并重新 /story-import，不能猜测或手补状态`,
+      hard: `Không phân tích được 追踪/_tracking-state.json; dừng viết chính văn và chạy lại /story-import, không được đoán mò hay tự tay vá trạng thái`,
       warnings: [],
     }
   }
   if (!document || typeof document !== "object" || Array.isArray(document) || document.schema_version !== 4) {
     return {
-      hard: `追踪/_tracking-state.json 不是当前 schema_version=4；停止写正文并重新 /story-import，不保留旧结构兼容路径`,
+      hard: `追踪/_tracking-state.json không phải schema_version=4 hiện tại; dừng viết chính văn và chạy lại /story-import, không giữ đường tương thích cấu trúc cũ`,
       warnings: [],
     }
   }
   if (!Number.isInteger(document.state_revision)) {
     return {
-      hard: `追踪/_tracking-state.json 缺少整数 state_revision；停止写正文并重新 /story-import`,
+      hard: `追踪/_tracking-state.json thiếu state_revision dạng số nguyên; dừng viết chính văn và chạy lại /story-import`,
       warnings: [],
     }
   }
   if (expectedLastCommitted !== null && !Number.isInteger(document.last_committed_chapter)) {
     return {
-      hard: `追踪/_tracking-state.json 缺少整数 last_committed_chapter；停止写正文并重新 /story-import`,
+      hard: `追踪/_tracking-state.json thiếu last_committed_chapter dạng số nguyên; dừng viết chính văn và chạy lại /story-import`,
       warnings: [],
     }
   }
@@ -232,16 +232,16 @@ function inspectTrackingCheckpoint(book, requireState = false, expectedLastCommi
     if (match) contextRevision = Number(match[1])
   } catch {}
   if (contextRevision !== document.state_revision) {
-    const shown = contextRevision === null ? "缺失" : contextRevision
+    const shown = contextRevision === null ? "thiếu" : contextRevision
     warnings.push(
-      `追踪/上下文.md 状态修订 ${shown} 与 _tracking-state.json 的 ${document.state_revision} 不一致——请核实作者是否手工编辑了追踪文件；如需按 JSON 重建派生视图，再提交 mode=revision 事务（expected_state_revision 取 追踪/_tracking-state.json 的 state_revision 字段）`
+      `Nhãn 状态修订 trong 追踪/上下文.md là ${shown}, không khớp với ${document.state_revision} của _tracking-state.json——hãy xác minh tác giả có sửa tay file theo dõi hay không; nếu cần dựng lại khung nhìn phái sinh theo JSON, hãy nộp giao dịch mode=revision (expected_state_revision lấy trường state_revision của 追踪/_tracking-state.json)`
     )
   }
   if (expectedLastCommitted !== null) {
     // 章号已在追踪范围内 = 回炉/改名/留原稿备份，不是首建新章：跳过顺序提醒。
     if (expectedLastCommitted >= document.last_committed_chapter && document.last_committed_chapter !== expectedLastCommitted) {
       warnings.push(
-        `追踪已提交到第${document.last_committed_chapter}章，现在首建第${expectedLastCommitted + 1}章——请确认这是否为作者有意跳章起草；若漏提交第${expectedLastCommitted}章，建议先补提交第${expectedLastCommitted}章追踪事务再继续`
+        `Theo dõi đã nộp tới chương ${document.last_committed_chapter}, nay lần đầu dựng chương ${expectedLastCommitted + 1}——hãy xác nhận đây có phải tác giả cố ý nhảy chương khởi thảo; nếu sót nộp chương ${expectedLastCommitted}, nên nộp bổ sung giao dịch theo dõi chương ${expectedLastCommitted} rồi tiếp tục`
       )
     }
   }
@@ -277,7 +277,7 @@ function continuityFindings(root) {
         const contextTime = fs.statSync(context).mtimeMs
         if (newest > contextTime + 1000) {
           const latest = chapters.reduce((left, right) => fs.statSync(left).mtimeMs > fs.statSync(right).mtimeMs ? left : right)
-          messages.push(`[continuity] ${safeRelative(root, book)}：正文已更新到「${path.basename(latest)}」但续写状态卡更早——为该章提交 tracking_commit.js 事务、check 通过后再续写，禁止分别手改 上下文.md/伏笔.md。`)
+          messages.push(`[continuity] ${safeRelative(root, book)}: chính văn đã cập nhật tới “${path.basename(latest)}” nhưng thẻ trạng thái nối viết cũ hơn——hãy nộp giao dịch tracking_commit.js cho chương đó, check đạt rồi mới nối viết, cấm sửa tay riêng lẻ 上下文.md/伏笔.md.`)
         }
       } catch {}
     }
@@ -287,7 +287,7 @@ function continuityFindings(root) {
       try {
         const contextSize = fs.statSync(context).size
         if (contextSize > 12288) {
-          messages.push(`[continuity] ${safeRelative(root, book)}：追踪/上下文.md 已 ${contextSize} 字节，超出续写状态卡预算 12288 字节——提交一份 mode=revision 事务让 tracking_commit.js 整份重建，不要手改也不要继续追加。`)
+          messages.push(`[continuity] ${safeRelative(root, book)}: 追踪/上下文.md đã ${contextSize} byte, vượt ngân sách thẻ trạng thái nối viết 12288 byte——hãy nộp một giao dịch mode=revision để tracking_commit.js dựng lại toàn bộ, đừng sửa tay cũng đừng tiếp tục nối thêm.`)
         }
       } catch {}
     }
@@ -301,7 +301,7 @@ function continuityFindings(root) {
     }
     for (const [title, files] of titles.entries()) {
       if (files.length > 1) {
-        messages.push(`[continuity] ${safeRelative(root, book)}：${files.length} 章标题重复「${title}」（${files.join("、").slice(0, 60)}），建议改名。`)
+        messages.push(`[continuity] ${safeRelative(root, book)}: ${files.length} tiêu đề chương trùng “${title}” (${files.join(", ").slice(0, 60)}), nên đổi tên.`)
       }
     }
   }
@@ -793,7 +793,7 @@ function proseBlockReason(root, absolute) {
     if (fs.existsSync(path.join(root, "拆文库", path.basename(book)))) return null
     if (!fs.existsSync(path.join(book, "设定.md"))) return null
     if (!fs.existsSync(path.join(book, "小节大纲.md"))) {
-      return `⛔ 写正文被拦截：${safeRelative(root, absolute)} 缺少同目录 小节大纲.md。先按 story-short-write 完成「小节大纲.md」再写正文。`
+      return `⛔ Viết chính văn bị chặn: ${safeRelative(root, absolute)} thiếu 小节大纲.md cùng thư mục. Hãy theo story-short-write hoàn thành “小节大纲.md” trước rồi viết chính văn.`
     }
     return null
   }
@@ -831,20 +831,20 @@ function proseBlockReason(root, absolute) {
     found = outlines.length > 0
     // 同章有多份细纲（单章/区间、补零差异/带标题）时任一份写了内容就放行。
     if (found && outlines.every((file) => outlineIsEmpty(path.join(outlineDir, file)))) {
-      return `⛔ 写正文被拦截：第 ${chapter} 章的细纲（${safeRelative(root, path.join(outlineDir, outlines[0]))}）是空的（不计 # 号和空白不到 ${OUTLINE_MIN_CHARS} 字）。先按 story-long-write 单章流程把细纲写完整（这章发生什么、主角做什么选择），再写正文。`
+      return `⛔ Viết chính văn bị chặn: đại cương chi tiết chương ${chapter} (${safeRelative(root, path.join(outlineDir, outlines[0]))}) đang trống (không tính dấu # và khoảng trắng chưa tới ${OUTLINE_MIN_CHARS} chữ). Hãy theo quy trình từng chương của story-long-write viết trọn đại cương chi tiết (chương này xảy ra gì, nhân vật chính lựa chọn gì), rồi viết chính văn.`
     }
     if (!found) {
       // `cat > "$PROJ/正文/第001章.md"` 这类目标里的 shell 变量守卫展开不了，书目录按字面拼出来
       // 必然找不到细纲。仍然拦（fail closed），但如实说路径没解析出来，不谎报「缺少细纲」。
       if (UNEXPANDED_SHELL_VAR.test(safeRelative(root, absolute)) && !fs.existsSync(book)) {
-        return `⛔ 写正文被拦截：写入路径含未展开的 shell 变量（${safeRelative(root, absolute)}），守卫无法确认对应细纲。改用字面项目路径（如 书名/正文/第${chapter.padStart(3, "0")}章_标题.md）重新写入。`
+        return `⛔ Viết chính văn bị chặn: đường dẫn ghi chứa biến shell chưa triển khai (${safeRelative(root, absolute)}), chốt chặn không xác nhận được đại cương chi tiết tương ứng. Hãy đổi sang đường dẫn dự án dạng chữ nguyên văn (như 书名/正文/第${chapter.padStart(3, "0")}章_标题.md) rồi ghi lại.`
       }
-      return `⛔ 写正文被拦截：第 ${chapter} 章缺少细纲（${safeRelative(root, outlineDir)}/细纲_第${chapter.padStart(3, "0")}章.md）。先按 story-long-write 单章流程补建细纲再写正文。`
+      return `⛔ Viết chính văn bị chặn: chương ${chapter} thiếu đại cương chi tiết (${safeRelative(root, outlineDir)}/细纲_第${chapter.padStart(3, "0")}章.md). Hãy theo quy trình từng chương của story-long-write bổ sung dựng đại cương chi tiết rồi viết chính văn.`
     }
   }
   const checkpointIssue = trackingCheckpointIssue(book, true, exists ? null : Number(chapter) - 1)
   if (checkpointIssue) {
-    return `⛔ 写正文被拦截：${safeRelative(root, book)} 的${checkpointIssue}。`
+    return `⛔ Viết chính văn bị chặn: ${checkpointIssue} của ${safeRelative(root, book)}.`
   }
   return null
 }
@@ -869,7 +869,7 @@ function prosePreWriteWarnings(root, absolute) {
   const checkpoint = inspectTrackingCheckpoint(book, true, exists ? null : Number(chapter) - 1)
   if (!checkpoint.hard) {
     for (const item of checkpoint.warnings) {
-      warnings.push(`⚠ 写前复核提醒（${safeRelative(root, book)}）：${item}。`)
+      warnings.push(`⚠ Nhắc rà soát trước khi viết (${safeRelative(root, book)}): ${item}.`)
     }
   }
 
@@ -891,12 +891,12 @@ function prosePreWriteWarnings(root, absolute) {
         let prevText = null
         try { prevText = fs.readFileSync(prevFile, "utf8") } catch {}
         if (prevText !== null && !hasDeslopSkipMarker(prevText)) {
-          const hits = toxicPhraseFindings(prevText, loadStyleWhitelist(prevFile)).filter((line) => line.startsWith("第"))
+          const hits = toxicPhraseFindings(prevText, loadStyleWhitelist(prevFile)).filter((line) => line.startsWith("Dòng "))
           if (hits.length) {
             const shown = hits.slice(0, 6)
             const more = hits.length - shown.length
-            let note = `⚠ 写前复核提醒（非阻断）：上一章（${path.basename(prevFile)}）检出 ${hits.length} 处疑似 AI 毒句式，建议开写第 ${chapter} 章前重点复核（确认剧情需要可保留，或按单章检查收口）：\n${shown.join("\n")}`
-            if (more > 0) note += `\n（另有 ${more} 处，${toxicRescanHint(prevFile)}）`
+            let note = `⚠ Nhắc rà soát trước khi viết (không chặn): chương trước (${path.basename(prevFile)}) phát hiện ${hits.length} chỗ nghi là câu độc kiểu AI, nên trọng điểm rà soát trước khi bắt đầu viết chương ${chapter} (xác nhận cốt truyện cần thì có thể giữ, hoặc theo kiểm tra từng chương để thu gọn):\n${shown.join("\n")}`
+            if (more > 0) note += `\n(còn ${more} chỗ nữa, ${toxicRescanHint(prevFile)})`
             warnings.push(note)
           }
         }
@@ -910,7 +910,7 @@ function prosePreWriteWarnings(root, absolute) {
 function formatPreWriteAdvisory(warnings) {
   const unique = [...new Set((warnings || []).filter(Boolean))]
   if (!unique.length) return ""
-  return `=== 写正文前软门禁提醒（非阻断，请重点复核）===\n${unique.join("\n\n")}\n=== 本次写入已放行；如属作者有意安排可继续，否则请顺手处理 ===`
+  return `=== Nhắc cổng mềm trước khi viết chính văn (không chặn, hãy trọng điểm rà soát) ===\n${unique.join("\n\n")}\n=== Lần ghi này đã cho qua; nếu thuộc sắp xếp có chủ ý của tác giả có thể tiếp tục, nếu không hãy tiện tay xử lý ===`
 }
 
 // 收尾标点集与深扫 oracle check-degeneration.js 的 findTruncation 对齐（[。！？!?…~～—”"’'』」）)】}》.]）：
@@ -919,18 +919,18 @@ const TERMINAL = new Set(Array.from("。！？…”』」）)!?.~～—】］]}
 const SOFT_PATTERNS = [
   // 型号后缀（AI语言模型/AI助手/人工智能语言模型/AI模型/AI大模型）必须可选吃掉：否则前视断言
   // 紧跟在「AI」后面看到的是「语」/「助」/「模」，最典型的退化开场整类漏检。
-  [/作为(一个)?(AI|人工智能|大?语言模型|智能助手|聊天助手)(?:语言模型|大?模型|助手|机器人)?(?=，|,|。|、|；|;|：|:|！|!|？|\?|\s|）|\)|」|』|"|】|我|无法|不能|没法|$)/, "AI 自指"],
-  [/^(Sure|Certainly|Here'?s|As an AI|I (?:cannot|can't|am unable|apologize))/, "英文 AI 腔"],
-  [/我(无法|不能)(继续(写|创作|生成|下去|输出)?|生成(内容|文本|正文)?|创作|续写|写作|完成(这个|本)?(章|篇|创作|请求)?)/, "生成拒绝语"],
+  [/作为(一个)?(AI|人工智能|大?语言模型|智能助手|聊天助手)(?:语言模型|大?模型|助手|机器人)?(?=，|,|。|、|；|;|：|:|！|!|？|\?|\s|）|\)|」|』|"|】|我|无法|不能|没法|$)/, "AI tự chỉ"],
+  [/^(Sure|Certainly|Here'?s|As an AI|I (?:cannot|can't|am unable|apologize))/, "giọng AI tiếng Anh"],
+  [/我(无法|不能)(继续(写|创作|生成|下去|输出)?|生成(内容|文本|正文)?|创作|续写|写作|完成(这个|本)?(章|篇|创作|请求)?)/, "câu từ chối sinh văn bản"],
 ]
 // 纯写作流水线 Tier-1 工程词：与 check-degeneration.js META_TIER1_RE 对齐，扫描引号与【】面板外，
 // 避免系统流【任务描述：…】或写手题材台词被硬拦截（任务描述已下沉至 check-degeneration.js tier2 advisory）。
 const ENG_WORD_PATTERN = /(细纲|(?<!剧)情节点|卷纲|功能标签|目标情绪|字数目标|字数口径|章首钩子|章尾钩子|这章不能说破|本章禁止提前释放|排纲笔记|排纲底稿|节尾停在哪|结尾承接)/
 const HARD_PATTERNS = [
-  [/[（(](?:(?:此处|以下|这里|下文|后续)\s*(?:省略|略(?:去|过)?)|(?:省略|略去|略过|下略)|略(?=[）)]|[\s。，,、]))[^）)]{0,12}[）)]/, "占位符（括号省略）"],
-  [/(未完待续|TODO|占位符|placeholder|待补充|此处待填|此处待补)/, "占位符"],
-  [/\*\*[^*\n]{2,80}\*\*/, "Markdown 粗体残留"],
-  [/�/, "乱码（替换字符）"],
+  [/[（(](?:(?:此处|以下|这里|下文|后续)\s*(?:省略|略(?:去|过)?)|(?:省略|略去|略过|下略)|略(?=[）)]|[\s。，,、]))[^）)]{0,12}[）)]/, "chỗ giữ chỗ (ngoặc kể lược)"],
+  [/(未完待续|TODO|占位符|placeholder|待补充|此处待填|此处待补)/, "chỗ giữ chỗ"],
+  [/\*\*[^*\n]{2,80}\*\*/, "dư tồn markdown đậm"],
+  [/�/, "lỗi mã hoá (ký tự thay thế)"],
 ]
 
 const TOXIC_END_SIGNOFF = /^[-—~～＜<【\[（(《\s]*(?:全文完|正文完|全书完|全本完|本卷完|完结|完|END|End|end|THE\s+END|The\s+End|the\s+end)[-—~～＞>】\]）)》.。！!\s]*$/
@@ -975,12 +975,12 @@ const TOXIC_TRAILER_MIN_HITS = 2
 // 且单章计数门槛与 check-ai-patterns.js 的 review_required 线逐项一致。
 const TOXIC_CALM_SIMILE_SCENERY_PRE = /(?:海面|湖面|水面|江面|河面|池水|湖水|海水|江水|河水|大河|大海|溪水|潭水|池塘|夜空|天色|风浪|浪涛|草原|大地|荒原|的水)[^。！？!?\n]{0,8}$/
 const TOXIC_SENTENCE_PATTERNS = [
-  [/(?:声音|嗓音|语调|语气)(?:(?:并)?不[大高响亮]|很淡)[^。！？!?\n]{0,16}[却但偏]/g, "voice-contrast", "删「不X…却Y」反差腔，直接写台词分量、利害后果或在场反应。"],
-  [/(?:平静|冷静|平淡|冷淡|淡漠|淡然|淡定|镇定|平直|轻描淡写)得(?:好像|像是|仿佛|如同|犹如|好似|宛如|就像|像)[^。！？!?\n]{0,20}/g, "calm-simile", "删「平静得好像/像是…」生造比喻腔，直接写台词、神情或当下利害判断。"],
-  [/(?:语气|声音|语调|神色|神情|眼神|脸色|表情|态度|口吻)[^。！？!?\n]{0,8}(?:平静|冷静|平淡|冷淡|淡漠|淡然|淡定|平直)[，,、]?\s*(?:好像|像是|仿佛|如同|犹如|好似|宛如|就像|像在)[^。！？!?\n]{0,20}/g, "calm-simile", "删「平静得好像/像是…」生造比喻腔，直接写台词、神情或当下利害判断。"],
-  [/(?:没有[^。！？!?\n，,]{1,12}[，,]){2}/g, "negation-parade", "「没有…，没有…」排比删到只剩一个或全删，改写正面在场的细节。"],
-  [/是[^。！？!?\n，,]{1,12}[，,]\s*(?:而)?不是[^。！？!?\n]{1,20}/g, "reverse-not-is", "删否定铺垫，直接写后项（直白情绪、判断、对话或具体细节皆可）。"],
-  [/不是[^。！？!?\n]{1,16}[，,。！？!?]\s*(?:(?:也|还)?不是[^。！？!?\n]{1,16}[，,。！？!?]\s*)*(?:而)?是/g, "not-is-comparison", "删否定铺垫，直接写后项（直白情绪、判断、对话或具体细节皆可）。"],
+  [/(?:声音|嗓音|语调|语气)(?:(?:并)?不[大高响亮]|很淡)[^。！？!?\n]{0,16}[却但偏]/g, "voice-contrast", "Xóa giọng đối lập kiểu “không X… lại Y”, viết thẳng trọng lượng lời thoại, hậu quả lợi hại hoặc phản ứng tại trường."],
+  [/(?:平静|冷静|平淡|冷淡|淡漠|淡然|淡定|镇定|平直|轻描淡写)得(?:好像|像是|仿佛|如同|犹如|好似|宛如|就像|像)[^。！？!?\n]{0,20}/g, "calm-simile", "Xóa giọng so sánh sinh tạo kiểu “bình tĩnh đến như…”, viết thẳng lời thoại, thần sắc hoặc phán đoán lợi hại lúc đó."],
+  [/(?:语气|声音|语调|神色|神情|眼神|脸色|表情|态度|口吻)[^。！？!?\n]{0,8}(?:平静|冷静|平淡|冷淡|淡漠|淡然|淡定|平直)[，,、]?\s*(?:好像|像是|仿佛|如同|犹如|好似|宛如|就像|像在)[^。！？!?\n]{0,20}/g, "calm-simile", "Xóa giọng so sánh sinh tạo kiểu “bình tĩnh đến như…”, viết thẳng lời thoại, thần sắc hoặc phán đoán lợi hại lúc đó."],
+  [/(?:没有[^。！？!?\n，,]{1,12}[，,]){2}/g, "negation-parade", "Phép song song “không…, không…” xóa đến chỉ còn một hoặc xóa hết, viết lại thành chi tiết hiện trường khẳng định."],
+  [/是[^。！？!?\n，,]{1,12}[，,]\s*(?:而)?不是[^。！？!?\n]{1,20}/g, "reverse-not-is", "Xóa phần phủ định trải đệm, viết thẳng hạng sau (cảm xúc trực bạch, phán đoán, đối thoại hoặc chi tiết đều được).)"],
+  [/不是[^。！？!?\n]{1,16}[，,。！？!?]\s*(?:(?:也|还)?不是[^。！？!?\n]{1,16}[，,。！？!?]\s*)*(?:而)?是/g, "not-is-comparison", "Xóa phần phủ định trải đệm, viết thẳng hạng sau (cảm xúc trực bạch, phán đoán, đối thoại hoặc chi tiết đều được).)"],
 ]
 // 「正式拉开序幕/帷幕」是场内事件的报幕式陈述，不是叙述者预告，lookbehind 排除（同 check-ai-patterns.js）。
 const TOXIC_TRAILER_CLICHE_PATTERN = /(?:这)?才刚刚开(?:始|头)|正(?:朝着|向着)[^。！？!?\n]{0,24}(?:压|涌|袭|逼)(?:了?过去|了?过来|来)|(?<!正式)拉开(?:序幕|帷幕)|即将(?:开始|来临|降临)/
@@ -1108,9 +1108,9 @@ function maskStyleText(text, whitelist) {
 function toxicRescanHint(absolute) {
   const match = absolute ? path.basename(absolute).match(/^第0*(\d+)章.*\.md$/) : null
   if (match && path.basename(path.dirname(absolute)) === "正文") {
-    return `完整检查：node <story-long-write>/scripts/storyctl.js chapter check --project <书目录> --chapter ${match[1]}`
+    return `Kiểm tra toàn bộ: node <story-long-write>/scripts/storyctl.js chapter check --project <书目录> --chapter ${match[1]}`
   }
-  return "完整扫描：node <skill>/scripts/check-ai-patterns.js --check <正文文件>"
+  return "Quét toàn bộ: node <skill>/scripts/check-ai-patterns.js --check <正文文件>"
 }
 
 // HTML 注释（如 `<!-- 去味:跳过 -->`、作者备注）是元信息不是正文，与 check-ai-patterns.js scanDocument
@@ -1200,7 +1200,7 @@ function toxicPhraseFindings(text, whitelist = [], rescan = toxicRescanHint(""),
           sentenceHits.push([
             lineNo,
             "not-is-comparison",
-            "删否定铺垫，直接写后项（直白情绪、判断、对话或具体细节皆可）。",
+            "Xóa phần phủ định trải đệm, viết thẳng hạng sau (cảm xúc trực bạch, phán đoán, đối thoại hoặc chi tiết đều được).)",
             `${mEnd[0]}${codePointSlice(nextMasked, 0, 10)}`,
           ])
           counts.set("not-is-comparison", (counts.get("not-is-comparison") || 0) + 1)
@@ -1214,7 +1214,7 @@ function toxicPhraseFindings(text, whitelist = [], rescan = toxicRescanHint(""),
     if (label === "voice-contrast" && (counts.get("voice-contrast") || 0) < TOXIC_VOICE_MIN_HITS * scale) continue
     if (label === "calm-simile" && (counts.get("calm-simile") || 0) < TOXIC_CALM_SIMILE_MIN_HITS * scale) continue
     if (label === "negation-parade" && (counts.get("negation-parade") || 0) < TOXIC_PARADE_MIN_HITS * scale) continue
-    findings.push(`第${lineNo}行 毒句式[${label}]：『${codePointSlice(matched, 0, 20)}』——${fix}`)
+    findings.push(`Dòng ${lineNo} câu độc kiểu [${label}]: ‘${codePointSlice(matched, 0, 20)}’ — ${fix}`)
   }
   // trailer-ending 只扫文末窗口（正文 ≥500 字时收紧为 min(末 4 行, 末 250 字)，与 check-ai-patterns.js parity 对齐）。
   // 短篇模式分批写作时文末常是中段小节/付费卡点，字数不足 6000 时跳过 trailer-ending；达到后也只拦 AI 预告腔，不拦信息差剧透钩。
@@ -1249,18 +1249,18 @@ function toxicPhraseFindings(text, whitelist = [], rescan = toxicRescanHint(""),
   for (const [lineNo, trailers, summaries] of windowRows) {
     if (totalTrailers >= TOXIC_TRAILER_MIN_HITS) {
       for (const hit of trailers) {
-        findings.push(`第${lineNo}行 毒句式[trailer-ending]：『${codePointSlice(hit, 0, 20)}』——删章尾预告腔，用正在发生的动作或画面收章。`)
+        findings.push(`Dòng ${lineNo} câu độc kiểu [trailer-ending]: ‘${codePointSlice(hit, 0, 20)}’ — xóa giọng báo trước cuối chương, dùng hành động hoặc hình ảnh đang xảy ra để thu chương.`)
       }
     }
     for (const hit of summaries) {
-      findings.push(`第${lineNo}行 毒句式[trailer-summary]：『${codePointSlice(hit, 0, 20)}』——删章尾状态总结句，细纲的结尾设定要落成最后的具体动作、画面或台词。`)
+      findings.push(`Dòng ${lineNo} câu độc kiểu [trailer-summary]: ‘${codePointSlice(hit, 0, 20)}’ — xóa câu tổng kết trạng thái cuối chương, thiết định kết thúc của đại cương chi tiết phải rơi xuống thành hành động, hình ảnh hoặc lời thoại cụ thể cuối cùng.`)
     }
   }
   if (findings.length) {
     if (mode === "short") {
-      findings.push(`短篇风格复核提醒（非阻断；确属情绪或节奏需要可保留）。${rescan}`)
+      findings.push(`Nhắc rà soát văn phong truyện ngắn (không chặn; nếu thuộc cần thiết cảm xúc hoặc nhịp điệu có thể giữ). ${rescan}`)
     } else {
-      findings.push(`风格软门禁复核提醒（非阻断）：优先自然改写，确属剧情需要可保留并在提交时用 --ack 说明理由。${rescan}`)
+      findings.push(`Nhắc rà soát cổng mềm văn phong (không chặn): ưu tiên viết lại tự nhiên, nếu cốt truyện cần có thể giữ và khi nộp dùng --ack để giải thích lý do. ${rescan}`)
     }
   }
   return findings
@@ -1280,7 +1280,7 @@ function proseDegenerationFindings(text) {
     for (const [regex, label] of SOFT_PATTERNS) {
       const match = outsideQuotes.match(regex)
       if (match) {
-        findings.push(`第${lineNo}行 元信息泄漏（${label}）：「${codePointSlice(match[0], 0, 20)}」`)
+        findings.push(`Dòng ${lineNo} rò rỉ meta-thông tin (${label}): “${codePointSlice(match[0], 0, 20)}”`)
         hit = true
         break
       }
@@ -1288,13 +1288,13 @@ function proseDegenerationFindings(text) {
     if (hit) return
     const engMatch = outsideQuotes.match(ENG_WORD_PATTERN)
     if (engMatch) {
-      findings.push(`第${lineNo}行 工程词泄漏：「${codePointSlice(engMatch[0], 0, 20)}」`)
+      findings.push(`Dòng ${lineNo} rò rỉ từ kỹ thuật nội bộ: “${codePointSlice(engMatch[0], 0, 20)}”`)
       return
     }
     for (const [regex, label] of HARD_PATTERNS) {
       const match = line.match(regex)
       if (match) {
-        findings.push(`第${lineNo}行 ${label}：「${codePointSlice(match[0], 0, 20)}」`)
+        findings.push(`Dòng ${lineNo} ${label}: “${codePointSlice(match[0], 0, 20)}”`)
         break
       }
     }
@@ -1306,12 +1306,12 @@ function proseDegenerationFindings(text) {
     const narChars = Array.from(stripQuotedSpans(current).trim())
     if (previous === current && narChars.length >= 8) {
       const characters = Array.from(current)
-      findings.push(`第${lineNo}行 紧邻复读：整行与上一行完全相同「${characters.slice(0, 20).join("")}」`)
+      findings.push(`Dòng ${lineNo} lặp liền kề: cả dòng giống hệt dòng trên “${characters.slice(0, 20).join("")}”`)
     }
   }
   if (content.length) {
     const [lineNo, last] = content[content.length - 1]
-    if (!TERMINAL.has(Array.from(last).pop())) findings.push(`第${lineNo}行 疑似截断：结尾「…${codePointSlice(last, -12)}」未以标点收束`)
+    if (!TERMINAL.has(Array.from(last).pop())) findings.push(`Dòng ${lineNo} nghi bị cắt: kết thúc “…${codePointSlice(last, -12)}” chưa khép bằng dấu câu`)
   }
   return findings
 }
@@ -1386,11 +1386,11 @@ function proseBlankLineFindings(text) {
   const findings = []
   if (multiRunCount > 0) {
     findings.push(
-      `第${firstMultiLine}行 正文连续空行[blank-lines]：检测到 ${multiRunCount} 处 ≥2 行连续空行——删去多余连续空行，保持网文段落紧凑单换行（仅标题/小节标/切镜标头相邻处可留 1 行）。`
+      `Dòng ${firstMultiLine} chính văn có dòng trống liên tiếp [blank-lines]: phát hiện ${multiRunCount} chỗ ≥2 dòng trống liên tiếp——xóa dòng trống thừa, giữ đoạn tiểu thuyết mạng gọn bằng một lần xuống dòng (chỉ chỗ kề tiêu đề/nhãn tiết/đầu cảnh chuyển mới được giữ 1 dòng).`
     )
   } else if (illegalSingleLines.length >= 3) {
     findings.push(
-      `第${illegalSingleLines[0]}行 正文非法场间空行块[blank-lines]：正文段落间检测到 ${illegalSingleLines.length} 处多余空行（行 ${illegalSingleLines.slice(0, 5).join("、")}${illegalSingleLines.length > 5 ? " 等" : ""}）——按单换行紧排段落，避免大段空行断层。`
+      `Dòng ${illegalSingleLines[0]} khối dòng trống giữa trường bất hợp lệ trong chính văn [blank-lines]: giữa các đoạn chính văn phát hiện ${illegalSingleLines.length} chỗ dòng trống thừa (dòng ${illegalSingleLines.slice(0, 5).join(", ")}${illegalSingleLines.length > 5 ? " v.v." : ""})——xếp đoạn bằng một lần xuống dòng, tránh đứt đoạn lớn bằng dòng trống.`
     )
   }
   return findings
@@ -1405,12 +1405,12 @@ function proseSoftDegenerationFindings(text) {
     const lineNo = index + 1
     const pinyinMatch = line.match(CENSORED_PINYIN_RE)
     if (pinyinMatch) {
-      findings.push(`第${lineNo}行 审查拼音泄漏[censored-pinyin-leak]：「${codePointSlice(pinyinMatch[0], 0, 20)}」——改为正常中文表达或自然动作/意象替代。`)
+      findings.push(`Dòng ${lineNo} rò rỉ pinyin kiểm duyệt [censored-pinyin-leak]: “${codePointSlice(pinyinMatch[0], 0, 20)}” — đổi thành biểu đạt tiếng Trung bình thường hoặc động tác/hình ảnh tự nhiên thay thế.`)
     }
     if (scannedChars < AUTHOR_META_HEADER_MAX_CHARS) {
       const headerMatch = line.match(AUTHOR_META_HEADER_RE)
       if (headerMatch) {
-        findings.push(`第${lineNo}行 开篇作者元声明[author-meta-header]：「${codePointSlice(headerMatch[0], 0, 20)}」——正文首 500 字不应残留作者碎碎念/脑子寄存处/求好评头注。`)
+        findings.push(`Dòng ${lineNo} khai báo meta của tác giả ở phần mở đầu [author-meta-header]: “${codePointSlice(headerMatch[0], 0, 20)}” — 500 chữ đầu chính văn không nên sót lời lải nhải tác giả/đầu chú cầu đánh giá tốt.`)
       }
     }
     const vis = line.match(/[一-鿿Ａ-ｚA-Za-z0-9]/g)
@@ -1469,7 +1469,7 @@ function duplicateTitleFindings(absolute) {
   } catch {}
   const findings = []
   for (const [title, files] of titles.entries()) {
-    if (files.length > 1) findings.push(`${files.length} 章标题重复「${title}」（${files.join("、").slice(0, 60)}），建议改名。`)
+    if (files.length > 1) findings.push(`${files.length} tiêu đề chương trùng “${title}” (${files.join(", ").slice(0, 60)}), nên đổi tên.`)
   }
   return findings
 }
@@ -1485,7 +1485,7 @@ function proseAfterWrite(root, absolute) {
     const bytes = fs.statSync(absolute).size
     if (bytes < 200) {
       hasHard = true
-      findings.push(`【落盘】正文仅 ${bytes} 字节，疑似未写完/落盘失败（quota/超时中断？），请核对并补写。`)
+      findings.push(`【Đã ghi xuống đĩa】Chính văn chỉ ${bytes} byte, nghi chưa viết xong/ghi xuống đĩa thất bại (quota/quá giờ ngắt?), hãy đối chiếu và bổ sung.`)
     }
     const text = fs.readFileSync(absolute, "utf8")
     const hard = proseDegenerationFindings(text)
@@ -1495,9 +1495,9 @@ function proseAfterWrite(root, absolute) {
     })
     if (net.length) {
       if (isShort && !hasHard) {
-        findings.push("【短篇风格复核提醒（非阻断）】（确属情绪、反转或节奏需要可保留，其余精修时一并处理）")
+        findings.push("【Nhắc rà soát văn phong truyện ngắn (không chặn)】(nếu thuộc cần thiết của cảm xúc, đảo ngược hoặc nhịp điệu có thể giữ, còn lại khi tinh tu thì cùng xử lý)")
       } else {
-        findings.push("【退化/工程词/毒句式】（硬信号：截断/拒绝语/工程词→重写该段；毒句式→就地改写；命中即处理，别留给下一章）")
+        findings.push("【Thoái hoá/từ kỹ thuật/câu độc】(tín hiệu cứng: cắt cụt/câu từ chối/từ kỹ thuật→viết lại đoạn đó; câu độc→viết lại tại chỗ; trúng là xử lý, đừng để lại cho chương sau)")
       }
       findings.push(...net)
     }
@@ -1507,9 +1507,9 @@ function proseAfterWrite(root, absolute) {
   findings.push(...duplicateTitleFindings(absolute))
   if (!findings.length) return ""
   const lead = isShort && !hasHard
-    ? "轻量确定性网自动复扫（短篇软提醒，非阻断）："
-    : "轻量确定性网自动复扫（模型无关，防主会话漏跑收尾）。按类型处理后复扫到净："
-  return `=== 正文兜底检测（${safeRelative(safeRoot, absolute)}）===\n${lead}\n${findings.join("\n")}`
+    ? "Lưới xác định nhẹ tự động quét lại (nhắc mềm truyện ngắn, không chặn):"
+    : "Lưới xác định nhẹ tự động quét lại (không phụ thuộc mô hình, tránh phiên chính bỏ sót khâu kết thúc). Xử lý theo loại rồi quét lại cho sạch:"
+  return `=== Kiểm tra dự phòng chính văn (${safeRelative(safeRoot, absolute)}) ===\n${lead}\n${findings.join("\n")}`
 }
 
 // 线性手写分词，不用带歧义交替的正则：旧式 /"(?:\\.|[^"])*"|'[^']*'|[^\s]+/ 里 \\. 与 [^"] 都能吃
@@ -1707,10 +1707,10 @@ function stagedMarkdownWarnings(root) {
       text.split(/\r?\n/).forEach((line, index) => {
         if (/(身高|体重|年龄)[\s　]*(：|:)[\s　]*[0-9]+/.test(line)) hits.push(`${index + 1}:${line}`)
       })
-      if (hits.length) warnings.push(`⚠ ${relative}: 正文硬编码角色属性，应引用设定文件：\n${hits.join("\n")}`)
+      if (hits.length) warnings.push(`⚠ ${relative}: Chính văn hard-code thuộc tính nhân vật, nên dẫn chiếu file thiết lập:\n${hits.join("\n")}`)
     }
     if (isCharacterSheetPath(relative) && !/^[\s　]*(名字|姓名|名称|name)[\s　]*(：|:)/im.test(text)) {
-      warnings.push(`⚠ ${relative}: 设定文件缺少 name/名字 必填字段。`)
+      warnings.push(`⚠ ${relative}: File thiết lập thiếu trường bắt buộc name/名字.`)
     }
   }
   return warnings.length ? `=== Story Commit Warnings（advisory only）===\n${warnings.join("\n")}\n=== End Warnings ===` : ""
@@ -1796,33 +1796,33 @@ function detectStoryGaps(root) {
     else if (fs.existsSync(bodyFile)) chapterCount = 1
     const settingCount = existingDir(settingDir) ? countMarkdownFiles(settingDir) : 0
     if (chapterCount > 10 && settingCount < 3) {
-      warnings.push(`[WARN] ${bookName}：正文 ${chapterCount} 章，但设定文件只有 ${settingCount} 个，建议补充设定。`)
+      warnings.push(`[WARN] ${bookName}: chính văn ${chapterCount} chương, nhưng file thiết lập chỉ có ${settingCount} cái, nên bổ sung thiết lập.`)
     }
 
     const foreshadowFile = path.join(trackingDir, "伏笔.md")
     if (fs.existsSync(foreshadowFile) && hasAbnormalForeshadowing(foreshadowFile)) {
-      warnings.push(`[WARN] ${bookName}：伏笔.md 中检测到过期或异常的伏笔条目，建议跑 /story-review lean 或做一次伏笔审计。`)
+      warnings.push(`[WARN] ${bookName}: Trong 伏笔.md phát hiện mục mối gieo trước quá hạn hoặc bất thường, nên chạy /story-review lean hoặc làm một lần kiểm toán mối gieo trước.`)
     }
 
     if (existingDir(bodyDir) || fs.existsSync(bodyFile)) {
       if (existingDir(trackingDir) && !existingDir(outlineDir)) {
-        warnings.push(`[WARN] ${bookName}：已有 正文/ 但缺少 大纲/，建议先搭大纲。`)
+        warnings.push(`[WARN] ${bookName}: Đã có 正文/ nhưng thiếu 大纲/, nên dựng đại cương trước.`)
       } else if (!existingDir(trackingDir) && !fs.existsSync(path.join(book, "小节大纲.md"))) {
-        warnings.push(`[WARN] ${bookName}：已有正文但缺少 小节大纲.md，建议先搭大纲。`)
+        warnings.push(`[WARN] ${bookName}: Đã có chính văn nhưng thiếu 小节大纲.md, nên dựng đại cương trước.`)
       }
     }
 
     if (warnings.length) {
-      blocks.push(`检查：${bookName}\n${warnings.join("\n")}`)
+      blocks.push(`Kiểm tra: ${bookName}\n${warnings.join("\n")}`)
     }
   }
 
   for (const progressFile of discoverIncompleteAnalyses(root)) {
-    blocks.push(`[WARN] 拆文未完成：${safeRelative(root, progressFile)}，运行 /story-long-analyze 继续。`)
+    blocks.push(`[WARN] Phân tích chưa hoàn thành: ${safeRelative(root, progressFile)}, chạy /story-long-analyze để tiếp tục.`)
   }
   blocks.push(...continuityFindings(root))
   if (!blocks.length) return ""
-  return `=== 写作缺口检测 ===\n${blocks.join("\n")}\n`
+  return `=== Kiểm tra thiếu sót viết ===\n${blocks.join("\n")}\n`
 }
 
 function isPathInside(root, candidate, pathApi = path) {

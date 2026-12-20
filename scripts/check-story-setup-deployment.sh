@@ -124,7 +124,7 @@ assert_commit_warns() {
   local out
   out="$(run_commit_hook_command "$root" "$command_text")"
   echo "$out" | grep -q 'Story Commit Warnings' || fail "validate-story-commit did not warn for $label: $command_text"
-  echo "$out" | grep -q '正文硬编码角色属性' || fail "validate-story-commit did not inspect staged markdown for $label"
+  echo "$out" | grep -q 'Chính văn hard-code thuộc tính nhân vật' || fail "validate-story-commit did not inspect staged markdown for $label"
 }
 
 echo "Story setup deployment check"
@@ -192,8 +192,8 @@ for host in $DEPLOY_HOSTS; do
   assert_file "$host_file"
   assert_grep "references/deploy-$host\.md" "$SKILL_FILE" "story-setup entry must route target_cli $host to its deploy file"
   assert_grep "^# " "$host_file" "deploy file must have a title: $host"
-  assert_grep "\`target_cli\` 含 \`$host\`" "$host_file" "deploy file must state which target_cli reads it: $host"
-  for section in '^## 部署清单' '^## 验证' '^## 安装报告必须提示'; do
+  assert_grep "\`target_cli\` (含|chứa) \`$host\`" "$host_file" "deploy file must state which target_cli reads it: $host"
+  for section in '^## (部署清单|Danh sách triển khai)' '^## (验证|Kiểm chứng)' '^## (安装报告必须提示|Báo cáo cài đặt phải nhắc)'; do
     assert_grep "$section" "$host_file" "deploy file $host missing section: $section"
   done
   # 下方自复制探测器靠这两个表头认出部署清单表；表头改名会让清单行检查静默空转。
@@ -204,8 +204,8 @@ done
 extra_deploy_files="$(find "$SKILL_DIR/references" -maxdepth 1 -name 'deploy-*.md' | wc -l | tr -d ' ')"
 [ "$extra_deploy_files" = "8" ] || fail "story-setup must ship exactly 8 host deploy files, found $extra_deploy_files"
 # 能从运行环境判断宿主就不问作者；问也用白话，不再追问部署位置。
-assert_grep '能判断就不问作者' "$SKILL_FILE" "story-setup must detect the current host before asking the author"
-assert_no_grep '让用户选择目标环境' "$SKILL_FILE" "story-setup must not ask first-time authors to pick among all hosts when the host is detectable"
+assert_grep 'có thể phán đoán được thì không hỏi tác giả' "$SKILL_FILE" "story-setup must detect the current host before asking the author"
+assert_no_grep 'cho người dùng chọn môi trường đích' "$SKILL_FILE" "story-setup must not ask first-time authors to pick among all hosts when the host is detectable"
 assert_no_grep 'AskUserQuestion 确认部署位置' "$SKILL_FILE" "story-setup must not ask for the deploy location by default"
 echo "  OK TS2a host deploy files"
 
@@ -266,8 +266,8 @@ assert_grep 'target_cli' "$SKILL_FILE" "sentinel target_cli must be documented"
 assert_grep 'copy-path-safety\.js' "$SKILL_FILE" "deployment must invoke the recursive-copy path safety helper"
 assert_grep 'Path\.resolve.*realpath' "$SKILL_FILE" "deployment must canonicalize copy paths through symlinks"
 assert_grep 'samefile' "$SKILL_FILE" "deployment must compare existing source/target filesystem identity"
-assert_grep 'target-descendant|目标位于源目录内' "$SKILL_FILE" "deployment must reject recursive-copy targets inside their source"
-assert_grep '清理自嵌套残留' "$SKILL_FILE" "story-setup must clean self-nested copies before deploying"
+assert_grep 'target-descendant|Mục tiêu nằm trong thư mục nguồn' "$SKILL_FILE" "deployment must reject recursive-copy targets inside their source"
+assert_grep 'Dọn dẹp tàn dư tự lồng trước triển khai' "$SKILL_FILE" "story-setup must clean self-nested copies before deploying"
 assert_grep '[-][-]prune-orphans' "$SKILL_FILE" "story-setup must prune retired files inside exclusively-managed directories before overwriting"
 assert_file "$COPY_PATH_SAFETY"
 
@@ -589,7 +589,7 @@ for host in templates:
     target = root / f"new-{host}.md"
     assert run(host, target)["status"] == "created"
     text = target.read_text(encoding="utf-8")
-    assert text.startswith(f"<!-- oh-story:{host} 开始") and f"<!-- oh-story:{host} 结束 -->" in text, host
+    assert text.startswith(f"<!-- oh-story:{host} Bắt đầu") and f"<!-- oh-story:{host} Kết thúc -->" in text, host
     assert "{项目名}" not in text and "我的书" in text and "{书名}" in text, host
 # 旧版无标记的多端文件：Codex + ZCode 各迁移一次，作者节保留，退役的「协作规则」清掉。
 legacy = root / "AGENTS.md"
@@ -621,7 +621,7 @@ first = legacy.read_bytes()
 text = first.decode("utf-8")
 assert text.count("## 我的约定") == 1 and "每天写两章" in text
 assert "## 协作规则" not in text
-assert text.count("<!-- oh-story:codex 开始") == 1 and text.count("<!-- oh-story:zcode 开始") == 1
+assert text.count("<!-- oh-story:codex Bắt đầu") == 1 and text.count("<!-- oh-story:zcode Bắt đầu") == 1
 for host in ("zcode", "codex", "zcode"):
     assert run(host, legacy)["status"] == "replaced"
 assert legacy.read_bytes() == first, "redeploy must be byte-idempotent"
@@ -649,17 +649,17 @@ assert "先讨论再动笔" in shared.read_text(encoding="utf-8")
 PY
 
 # 重部署时 sentinel 的 target_cli 是权威：不认它就会每次重问，且 skills-only 三端根本无从探测。
-assert_grep '已部署项目以 sentinel 里的值为准' "$SKILL_FILE" "story-setup must reuse the deployed target_cli on redeploy"
+assert_grep 'Dự án đã triển khai lấy giá trị trong sentinel làm chuẩn' "$SKILL_FILE" "story-setup must reuse the deployed target_cli on redeploy"
 # 但沿用 sentinel 不能跳过当前宿主判断：作者换了软件再跑部署，新宿主必须有机会装上。
-assert_no_grep '跳过下面第 4-6 步的宿主判断' "$SKILL_FILE" "story-setup must still detect the current host when the sentinel already lists targets"
-assert_grep '第 4 步仍判断当前宿主' "$SKILL_FILE" "story-setup must detect the current host on redeploy"
-assert_grep '你现在用的是.*要一起装上吗' "$SKILL_FILE" "story-setup must offer to add a new current host missing from the sentinel"
+assert_no_grep 'bỏ qua việc phán đoán host ở Bước 4' "$SKILL_FILE" "story-setup must still detect the current host when the sentinel already lists targets"
+assert_grep 'Bước 4 vẫn phán đoán host hiện tại' "$SKILL_FILE" "story-setup must detect the current host on redeploy"
+assert_grep 'bạn hiện tại dùng là.*có muốn dùng thêm không' "$SKILL_FILE" "story-setup must offer to add a new current host missing from the sentinel"
 # 判断不出宿主时，项目里的宿主标记只是上次装给谁，不等于这次在哪个软件里。
-assert_no_grep '恰好只有一个宿主的标记就用它' "$SKILL_FILE" "story-setup must not silently treat a lone project marker as the current host"
-assert_grep '这次还是它吗' "$SKILL_FILE" "story-setup must confirm a lone project marker with the author"
+assert_no_grep 'chỉ có một host thì dùng luôn nó' "$SKILL_FILE" "story-setup must not silently treat a lone project marker as the current host"
+assert_grep 'lần này vẫn là nó chứ' "$SKILL_FILE" "story-setup must confirm a lone project marker with the author"
 # metadata.openclaw 在 14 个 skill 上全都有，拿它判定会把 reasonix / generic 项目误认成 OpenClaw。
-assert_no_grep '中的 `metadata\.openclaw`' "$SKILL_FILE" "story-setup must not detect OpenClaw from the skills bundle it deploys itself"
-assert_grep '不作 OpenClaw 信号' "$SKILL_FILE" "story-setup must explain why metadata.openclaw is not a detection signal"
+assert_no_grep 'dùng `metadata\.openclaw` làm tín hiệu' "$SKILL_FILE" "story-setup must not detect OpenClaw from the skills bundle it deploys itself"
+assert_grep 'không dùng làm tín hiệu OpenClaw' "$SKILL_FILE" "story-setup must explain why metadata.openclaw is not a detection signal"
 # skills-only 三端只能靠各自 AGENTS.md 的标题行区分；SKILL.md 引用的标记必须在模板里真的存在。
 assert_grep '网文写作工具集（Reasonix）' "$SKILL_FILE" "story-setup must detect a deployed Reasonix project from AGENTS.md"
 assert_grep '网文写作工具集（通用 Agent / Web AI）' "$SKILL_FILE" "story-setup must detect a deployed generic project from AGENTS.md"
@@ -700,9 +700,9 @@ printf '# 深度拆解进度：done\n\n- 最终状态：completed\n- schema_vers
 
 out_start="$(run_from_nested "$root" session-start || true)"
 echo "$out_start" | grep -q '当前位置' || fail "session-start did not resolve active book from project root"
-echo "$out_start" | grep -q '未完成拆文' || fail "session-start did not resolve 拆文库 from project root"
-echo "$out_start" | grep -q '有 1 个未完成拆文' || fail "session-start counted completed 拆文 as unfinished"
-if echo "$out_start" | grep -q '参考资料包缺失'; then
+echo "$out_start" | grep -q 'phân tích chưa hoàn thành' || fail "session-start did not resolve 拆文库 from project root"
+echo "$out_start" | grep -q 'có 1 phân tích chưa hoàn thành' || fail "session-start counted completed 拆文 as unfinished"
+if echo "$out_start" | grep -q 'bị thiếu hoặc trống'; then
   fail "session-start reported missing reference bundle after deployed refs were copied"
 fi
 
@@ -717,7 +717,7 @@ if [ -n "$out_gaps" ] && echo "$out_gaps" | grep -q "$root/nested"; then
   fail "detect-story-gaps leaked nested cwd paths"
 fi
 # 与 session-start 同口径：未完成的要报、已完成的不许报（两边各自读取 拆文库/，需各自钉死）。
-echo "$out_gaps" | grep -q '拆文未完成：拆文库/sample/_progress.md' || fail "detect-story-gaps missed unfinished 拆文"
+echo "$out_gaps" | grep -q 'Phân tích chưa hoàn thành: 拆文库/sample/_progress.md' || fail "detect-story-gaps missed unfinished 拆文"
 if echo "$out_gaps" | grep -q '拆文库/done/_progress.md'; then
   fail "detect-story-gaps counted completed 拆文 as unfinished"
 fi
@@ -757,8 +757,8 @@ resolver_strategy: project-local-skill-reference
 references_dir: .claude/skills/story-setup/references/agent-references
 SENTINEL
 bad_sentinel_out="$(run_from_nested "$bad_sentinel_root" session-start 2>&1 || true)"
-echo "$bad_sentinel_out" | grep -q '缺少 target_cli' || fail "session-start did not warn for missing sentinel target_cli"
-echo "$bad_sentinel_out" | grep -q '参考资料包缺失或为空' || fail "session-start did not warn for missing deployed reference bundle"
+echo "$bad_sentinel_out" | grep -q 'thiếu trường target_cli' || fail "session-start did not warn for missing sentinel target_cli"
+echo "$bad_sentinel_out" | grep -q 'bị thiếu hoặc trống' || fail "session-start did not warn for missing deployed reference bundle"
 
 stale_previous_root="$TMP_DIR/stale-previous"
 mkdir -p "$stale_previous_root/.claude/skills/story-setup/references/agent-references"
@@ -773,7 +773,7 @@ resolver_strategy: project-local-skill-reference
 references_dir: .claude/skills/story-setup/references/agent-references
 SENTINEL
 stale_previous_out="$(run_from_nested "$stale_previous_root" session-start 2>&1 || true)"
-echo "$stale_previous_out" | grep -q "低于 v$CURRENT_AGENTS_VERSION" || fail "session-start did not warn for agents_version $PREVIOUS_AGENTS_VERSION stale v$CURRENT_AGENTS_VERSION deployment"
+echo "$stale_previous_out" | grep -q "thấp hơn v$CURRENT_AGENTS_VERSION" || fail "session-start did not warn for agents_version $PREVIOUS_AGENTS_VERSION stale v$CURRENT_AGENTS_VERSION deployment"
 
 newer_project_root="$TMP_DIR/newer-project"
 mkdir -p "$newer_project_root/.claude/skills/story-setup/references/agent-references"
@@ -788,8 +788,8 @@ resolver_strategy: project-local-skill-reference
 references_dir: .claude/skills/story-setup/references/agent-references
 SENTINEL
 newer_project_out="$(run_from_nested "$newer_project_root" session-start 2>&1 || true)"
-echo "$newer_project_out" | grep -q "高于本 hook 支持的 v$CURRENT_AGENTS_VERSION" || fail "session-start did not reject agents_version $NEXT_AGENTS_VERSION downgrade"
-echo "$newer_project_out" | grep -q '不要降级覆盖' || fail "session-start did not explain future-version safety"
+echo "$newer_project_out" | grep -Eq "cao hơn v$CURRENT_AGENTS_VERSION mà hook này hỗ trợ" || fail "session-start did not reject agents_version $NEXT_AGENTS_VERSION downgrade"
+echo "$newer_project_out" | grep -q 'Đừng hạ cấp ghi đè' || fail "session-start did not explain future-version safety"
 
 mixed_version_root="$TMP_DIR/mixed-version"
 mkdir -p "$mixed_version_root/.claude/skills/story-setup/references/agent-references"
@@ -806,10 +806,10 @@ references_dir: .claude/skills/story-setup/references/agent-references
 SENTINEL
 mixed_version_out="$(run_from_nested "$mixed_version_root" session-start 2>&1 || true)"
 # agents_version 是唯一运行时过期权威；setup_skill_version 落后不触发重部署（设计如此）
-if echo "$mixed_version_out" | grep -q "低于 v$CURRENT_AGENTS_VERSION"; then
+if echo "$mixed_version_out" | grep -q "thấp hơn v$CURRENT_AGENTS_VERSION"; then
   fail "session-start incorrectly nagged '低于 v$CURRENT_AGENTS_VERSION' for current agents_version=$CURRENT_AGENTS_VERSION just because setup_skill_version lags"
 fi
-if echo "$mixed_version_out" | grep -q '高于本 hook'; then
+if echo "$mixed_version_out" | grep -q 'cao hơn v'; then
   fail "session-start incorrectly nagged '高于本 hook' for current agents_version=$CURRENT_AGENTS_VERSION just because setup_skill_version lags"
 fi
 
@@ -831,13 +831,13 @@ resolver_strategy: project-local-skill-reference
 references_dir: .claude/skills/story-setup/references/agent-references,.codex/skills/story-setup/references/agent-references
 SENTINEL
 multi_end_out="$(run_from_nested "$multi_end_root" session-start 2>&1 || true)"
-if echo "$multi_end_out" | grep -q '参考资料包缺失或为空'; then
+if echo "$multi_end_out" | grep -q 'bị thiếu hoặc trống'; then
   fail "session-start falsely reported missing references for a complete multi-end deployment"
 fi
 
 rm -rf "$multi_end_root/.codex"
 multi_end_partial_out="$(run_from_nested "$multi_end_root" session-start 2>&1 || true)"
-echo "$multi_end_partial_out" | grep -q '参考资料包缺失或为空' \
+echo "$multi_end_partial_out" | grep -q 'bị thiếu hoặc trống' \
   || fail "session-start did not warn when one end of a multi-end references_dir is missing"
 echo "$multi_end_partial_out" | grep -q '\.codex/skills/story-setup/references/agent-references' \
   || fail "session-start did not name the missing end in a multi-end references_dir"
@@ -910,7 +910,7 @@ cat > "$project_root/book/正文/第1章.md" <<'TXT'
 TXT
 git -C "$mono_root" add "story-project/book/正文/第1章.md"
 mono_out="$(cd "$project_root" && CLAUDE_PROJECT_DIR="$project_root" STORY_COMMIT_COMMAND='git commit -m test' bash .claude/hooks/run-story-hook.sh pre-tool-commit-advisory 2>&1 || true)"
-echo "$mono_out" | grep -q '正文硬编码角色属性' || fail "validate-story-commit missed staged files when CLAUDE_PROJECT_DIR differs from git root"
+echo "$mono_out" | grep -q 'Chính văn hard-code thuộc tính nhân vật' || fail "validate-story-commit missed staged files when CLAUDE_PROJECT_DIR differs from git root"
 echo "  OK TS7 commit hook self-gating"
 
 # TS8 — detect-story-gaps multi-book traversal
@@ -922,9 +922,9 @@ printf 'long\n' > "$multi_root/.active-book"
 printf '长篇正文\n' > "$multi_root/long/正文/第1章.md"
 printf '短篇正文\n' > "$multi_root/short/正文.md"
 multi_out="$(run_from_nested "$multi_root" detect-story-gaps || true)"
-echo "$multi_out" | grep -q '^检查：long$' || fail "detect-story-gaps did not inspect long project when .active-book is set"
-echo "$multi_out" | grep -q '^检查：short$' || fail "detect-story-gaps did not inspect short project alongside long project"
-long_count="$(printf '%s\n' "$multi_out" | grep -c '^检查：long$' || true)"
+echo "$multi_out" | grep -q '^Kiểm tra: long$' || fail "detect-story-gaps did not inspect long project when .active-book is set"
+echo "$multi_out" | grep -q '^Kiểm tra: short$' || fail "detect-story-gaps did not inspect short project alongside long project"
+long_count="$(printf '%s\n' "$multi_out" | grep -c '^Kiểm tra: long$' || true)"
 [ "$long_count" -eq 1 ] || fail "detect-story-gaps reported long project $long_count times; expected exactly once"
 echo "  OK TS8 multi-book gap detection"
 
@@ -935,12 +935,12 @@ echo "  OK TS8 multi-book gap detection"
 # 一并去掉，发版是否补 UPGRADING 由发版清单和人把关，不靠 CI 钉死措辞。
 # session-start 的新旧版本分支由 TS5 真实执行覆盖；story-review 预检与 frontmatter version
 # 由 lint-repo.py --only contracts 守卫，这里不再重复 grep。
-assert_grep "agents_version.*小于 \`$CURRENT_AGENTS_VERSION\`|版本 < $CURRENT_AGENTS_VERSION" "$SKILL_DIR/SKILL.md" "story-setup redeploy branch must treat agents_version $PREVIOUS_AGENTS_VERSION as stale"
-assert_grep "agents_version.*大于 \`$CURRENT_AGENTS_VERSION\`" "$SKILL_DIR/SKILL.md" "story-setup must stop before downgrading a newer deployment"
+assert_grep "agents_version.*nhỏ hơn \`$CURRENT_AGENTS_VERSION\`|agents_version.*小于 \`$CURRENT_AGENTS_VERSION\`" "$SKILL_DIR/SKILL.md" "story-setup redeploy branch must treat agents_version $PREVIOUS_AGENTS_VERSION as stale"
+assert_grep "agents_version.*lớn hơn \`$CURRENT_AGENTS_VERSION\`|agents_version.*大于 \`$CURRENT_AGENTS_VERSION\`" "$SKILL_DIR/SKILL.md" "story-setup must stop before downgrading a newer deployment"
 
 # Phase 1 自检的目录名单是硬编码的，必须与实际 references/ 子目录集合一致。
 # 漏写一个 → 半装的包检不出；名单里多出已删除的目录 → 完好的包被判残缺，fail-closed 卡死所有部署。
-selfcheck_line="$(grep -n '先自检参考目录' "$SKILL_FILE" | head -1 | cut -d: -f1)"
+selfcheck_line="$(grep -n 'Trước tiên tự kiểm tra thư mục tham khảo' "$SKILL_FILE" | head -1 | cut -d: -f1)"
 [ -n "$selfcheck_line" ] || fail "story-setup Phase 1 reference self-check paragraph not found"
 selfcheck_text="$(sed -n "${selfcheck_line}p" "$SKILL_FILE")"
 for ref_dir in "$SKILL_DIR"/references/*/; do
@@ -975,8 +975,8 @@ assert_grep 'missing_primary_contract' "$REPO_ROOT/skills/story-long-write/refer
 assert_grep '这章怎么走|情节安排（多线）|人物关系和出场顺序|结尾设定和钩子' "$SKILL_DIR/references/templates/agents/story-architect.md" "story-architect must output v13 chapter blueprint fields"
 assert_grep '逻辑线|人物关系变化|行动成本（可无）/收益归属|结尾设定' "$SKILL_DIR/references/templates/agents/consistency-checker.md" "consistency-checker must consume current outline blueprint fields"
 assert_grep '语气标点谱系' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must enforce v13 tone punctuation"
-assert_grep '…….*禁刷屏|不用.*……|不使用.*……|不保留.*……|不残留.*……' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must guard ellipsis punctuation"
-assert_grep '畸形破折号|——.*禁刷屏|不用.*——|不使用.*——|不保留.*——|不残留.*——' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must guard em-dash punctuation"
+assert_grep '…….*(禁刷屏|cấm lạm dụng tràn màn hình)|不用.*……|不使用.*……|不保留.*……|不残留.*……' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must guard ellipsis punctuation"
+assert_grep '畸形破折号|gạch ngang dị dạng|——.*(禁刷屏|cấm lạm dụng tràn màn hình)|不用.*——|不使用.*——|不保留.*——|不残留.*——' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must guard em-dash punctuation"
 assert_grep '语气标点谱系' "$AGENT_REFS_DIR/format-and-structure.md" "agent references must include v13 tone punctuation format rules"
 assert_grep '旁白禁连刷省略号|不在旁白连刷|不用.*……|不使用.*……|不保留.*……|不残留.*……' "$AGENT_REFS_DIR/format-and-structure.md" "agent references must guard ellipsis pause punctuation"
 assert_grep '畸形破折号|避免刷屏|禁刷屏|不用.*——|不使用.*——' "$AGENT_REFS_DIR/format-and-structure.md" "agent references must guard em-dash punctuation"
@@ -991,17 +991,17 @@ assert_grep '用笔层' "$AGENT_REFS_DIR/deslop-guide.md" "deslop-guide must cov
 assert_grep '故事层' "$AGENT_REFS_DIR/deslop-guide.md" "deslop-guide must cover story-logic layer"
 assert_no_grep 'anti-ai-writing\.md' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must not load the removed deslop guide"
 assert_grep 'check-ai-patterns\.js --check' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must require detector rescan handoff"
-assert_grep '裸调用.*不得自动进入正文写作|不得自动进入正文写作.*裸调用' "$REPO_ROOT/skills/story-long-write/SKILL.md" "story-long-write bare invocation must not auto-write prose"
-assert_grep '不得把已有项目默认为日更 3 章|默认为日更 3 章' "$REPO_ROOT/skills/story-long-write/SKILL.md" "story-long-write must not default existing projects to daily 3 chapters on bare invocation"
-assert_grep '默认停在细纲交付|最远停在细纲交付|默认停靠.*Phase 1→3' "$REPO_ROOT/skills/story-long-write/SKILL.md" "story-long-write opening flow must stop after outline by default"
+assert_grep 'không được tự động vào viết chính văn' "$REPO_ROOT/skills/story-long-write/SKILL.md" "story-long-write bare invocation must not auto-write prose"
+assert_grep 'không được mặc định dự án đã có là đăng hằng ngày 3 chương' "$REPO_ROOT/skills/story-long-write/SKILL.md" "story-long-write must not default existing projects to daily 3 chapters on bare invocation"
+assert_grep 'dừng xa nhất ở khâu giao đại cương chi tiết' "$REPO_ROOT/skills/story-long-write/SKILL.md" "story-long-write opening flow must stop after outline by default"
 assert_grep '单轮最多 3 章' "$REPO_ROOT/skills/story-long-write/references/flow-drafting.md" "daily workflow must bound batch size to 3 chapters"
 assert_grep '写满即停' "$REPO_ROOT/skills/story-long-write/references/flow-drafting.md" "daily workflow must stop after bounded batch"
-assert_grep '细纲边界|不得自造剧情' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must enforce the outline boundary"
+assert_grep 'vượt ra ngoài biên giới của đại cương chi tiết|细纲边界|不得自造剧情' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must enforce the outline boundary"
 # 锚在源模板；OpenCode/Codex 部署时由 generate-opencode-assets.mjs / generate-codex-agents.mjs 直接从源模板生成。
-assert_grep '`under` 不补.*`over`.*`compress-once`' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must keep asymmetric wordcount handling"
-assert_grep 'over 单次压缩.*净删.*不增语义' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must keep one-pass semantic-preserving compression"
-assert_grep '推荐先 `/story-setup`|导入续写入口顺序|推荐顺序.*story-setup' "$REPO_ROOT/skills/story-import/SKILL.md" "story-import must answer setup-vs-import order before asking for source"
-assert_grep '不重跑全书拆解.*直接重建追踪|只需重建 `追踪/`' "$REPO_ROOT/skills/story-import/SKILL.md" "story-import must rebuild legacy tracking without re-analyzing the book"
+assert_grep '`under` thì không bổ sung.*`over`.*`compress-once`' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must keep asymmetric wordcount handling"
+assert_grep '`over`.*`compress-once`.*nén một lần.*cắt ròng.*không tăng ngữ nghĩa' "$SKILL_DIR/references/templates/agents/narrative-writer.md" "narrative-writer must keep one-pass semantic-preserving compression"
+assert_grep 'đề nghị trước `/story-setup`' "$REPO_ROOT/skills/story-import/SKILL.md" "story-import must answer setup-vs-import order before asking for source"
+assert_grep 'không chạy lại phân tích toàn bộ sách.*trực tiếp tái dựng theo dõi' "$REPO_ROOT/skills/story-import/SKILL.md" "story-import must rebuild legacy tracking without re-analyzing the book"
 assert_grep '\.story/work/导入记录\.md' "$REPO_ROOT/skills/story-import/SKILL.md" "story-import must persist author decisions to the import record"
 assert_grep '超过约 25K 字时脚本自动少排几章' "$REPO_ROOT/skills/story-import/references/outline-reverse.md" "story-import must reverse outlines in bounded batches"
 echo "  OK TS10 version + behavior anchors"
@@ -1061,8 +1061,8 @@ soft_ec=0
 soft_out="$(printf '{"tool_name":"Write","tool_input":{"file_path":"book/正文/第2章_新.md","content":"x"}}' \
   | CLAUDE_PROJECT_DIR="$guard_root" bash "$guard_root/.claude/hooks/run-story-hook.sh" pre-tool-prose-guard 2>/dev/null)" || soft_ec=$?
 [ "$soft_ec" = "0" ] || fail "softened pre-write warnings must allow write (exit 0), got $soft_ec"
-printf '%s' "$soft_out" | grep -q '写正文前软门禁提醒' || fail "softened pre-write warnings did not emit advisory JSON: $soft_out"
-printf '%s' "$soft_out" | grep -q '疑似 AI 毒句式' || fail "prior-chapter toxic prose advisory missing: $soft_out"
+printf '%s' "$soft_out" | grep -q 'Nhắc cổng mềm trước khi viết chính văn' || fail "softened pre-write warnings did not emit advisory JSON: $soft_out"
+printf '%s' "$soft_out" | grep -q 'nghi là câu độc kiểu AI' || fail "prior-chapter toxic prose advisory missing: $soft_out"
 printf '%s' "$soft_out" | grep -q '状态修订' || fail "manual context revision advisory missing: $soft_out"
 printf '{"schema_version":4,"state_revision":0,"last_committed_chapter":200}\n' > "$guard_root/book/追踪/_tracking-state.json"
 printf '> 状态修订：0。\n' > "$guard_root/book/追踪/上下文.md"
@@ -1100,7 +1100,7 @@ PY
   var_err="$(printf '%s' "$var_payload" \
     | CLAUDE_PROJECT_DIR="$guard_root" bash "$guard_root/.claude/hooks/run-story-hook.sh" pre-tool-prose-guard 2>&1 >/dev/null)" || var_ec=$?
   [ "$var_ec" = "2" ] || fail "Claude Bash write behind an unexpanded shell variable must stay blocked"
-  printf '%s' "$var_err" | grep -q '未展开的 shell 变量' || fail "shell-variable target block must say the path was not resolved: $var_err"
+  printf '%s' "$var_err" | grep -q 'biến shell chưa triển khai' || fail "shell-variable target block must say the path was not resolved: $var_err"
 
   write_outline "$guard_root/book/大纲/细纲_第8章.md"
   mkdir -p "$guard_root/nested/book/正文"
@@ -1127,7 +1127,7 @@ PY
     | CLAUDE_PROJECT_DIR="$guard_root" bash "$guard_root/.claude/hooks/run-story-hook.sh" pre-tool-prose-guard 2>&1 >/dev/null)" || broken_ec=$?
   mv "$guard_root/.claude/hooks/story_hook_core.js.bak" "$guard_root/.claude/hooks/story_hook_core.js"
   [ "$broken_ec" = "0" ] || fail "broken Bash guard core must preserve documented fail-open behavior"
-  printf '%s' "$broken_err" | grep -q '守卫解析失败' \
+  printf '%s' "$broken_err" | grep -q 'cho qua theo fail-open' \
     || fail "broken Bash guard core was silently ignored: $broken_err"
 fi
 echo "  OK TS11 outline-before-prose guard"
@@ -1168,14 +1168,14 @@ touch "$restart_root/.claude/.agents-pending-restart"
 for restart_source in compact clear; do
   restart_out="$(printf '{"hook_event_name":"SessionStart","source":"%s"}' "$restart_source" \
     | run_from_nested "$restart_root" session-start || true)"
-  if echo "$restart_out" | grep -q '现已注册可用'; then
+  if echo "$restart_out" | grep -q 'đã đăng ký dùng được'; then
     fail "session-start claimed agents reloaded on source=$restart_source"
   fi
   [ -f "$restart_root/.claude/.agents-pending-restart" ] || fail "session-start cleared the restart flag on source=$restart_source"
 done
 restart_out="$(printf '{"hook_event_name":"SessionStart","source":"startup"}' \
   | run_from_nested "$restart_root" session-start || true)"
-echo "$restart_out" | grep -q '现已注册可用' || fail "session-start did not confirm agents registered after restart flag"
+echo "$restart_out" | grep -q 'đã đăng ký dùng được' || fail "session-start did not confirm agents registered after restart flag"
 [ ! -f "$restart_root/.claude/.agents-pending-restart" ] || fail "session-start did not clear the one-shot .agents-pending-restart flag"
 echo "  OK TS12 restart-flag confirmation"
 

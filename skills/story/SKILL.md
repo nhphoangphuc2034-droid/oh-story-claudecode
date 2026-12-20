@@ -1,70 +1,70 @@
 ---
 name: story
-description: "网络小说工具箱主入口。根据用户需求自动路由到对应 skill，并可启动本地 Dashboard。触发方式：/story、$story、/story dashboard、/网文、「我想写小说」「记住我的写作习惯」「打开工作台」「检查更新」。"
+description: "Hộp công cụ tiểu thuyết mạng — cổng chính. Tự động định tuyến tới skill tương ứng theo nhu cầu của người dùng, đồng thời có thể khởi động Dashboard cục bộ. Cách kích hoạt: /story, $story, /story dashboard, /网文, “tôi muốn viết tiểu thuyết”, “ghi nhớ thói quen viết của tôi”, “mở bàn làm việc”, “kiểm tra cập nhật”."
 metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
 ---
-# story：网文工具箱路由
+# story: Hộp công cụ tiểu thuyết mạng — định tuyến
 
-识别用户的写作需求，并路由到对应 skill。
+Nhận diện nhu cầu viết của người dùng và định tuyến tới skill tương ứng.
 
-## 路由表
+## Bảng định tuyến
 
-各宿主的调用写法：Claude Code、OpenCode 用 `/story-*`（Claude 插件安装时为 `/oh-story:story-*`），也可 `Skill("story-*")`；Codex、ZCode 用 `$story-*`（Codex 也可 `/skills`）；OpenClaw 用 `/skill story-*`；Antigravity、Reasonix 在 skill 入口选择或用自然语言点名。下表按 `/story-*` 写，其他宿主照此替换，本文件其余地方同理。
+Các cách gọi theo từng host: Claude Code, OpenCode dùng `/story-*` (khi cài qua plugin Claude thì là `/oh-story:story-*`), cũng có thể `Skill("story-*")`; Codex, ZCode dùng `$story-*` (Codex cũng có thể dùng `/skills`); OpenClaw dùng `/skill story-*`; Antigravity, Reasonix chọn tại lối vào skill hoặc gọi đích danh bằng ngôn ngữ tự nhiên. Bảng dưới đây viết theo `/story-*`, các host khác cứ thay theo cách này, phần còn lại của file này cũng tương tự.
 
-| 用户意图 | 关键词示例 | 路由到 |
+| Ý định của người dùng | Ví dụ từ khóa | Định tuyến tới |
 |---|---|---|
-| 长篇规划/写作 | 讨论长篇结构、规划剧情、开书、写大纲、补细纲、长篇、连载 | `/story-long-write` |
-| 发布准备 | 发布资料、建书表单、平台书名简介标签、建书资料、上架准备 | `/story-publish` |
-| 写短篇 | 短篇、盐言、七猫短篇、点众、一万字 | `/story-short-write` |
-| 长篇拆文 | 拆文、分析这本书、黄金三章 | `/story-long-analyze` |
-| 短篇拆文 | 拆短篇、分析这个故事 | `/story-short-analyze` |
-| 长篇扫榜 | 长篇排行、什么火、新书在冒什么、起点/番茄/晋江/七猫长篇 | `/story-long-scan` |
-| 短篇扫榜 | 短篇排行、知乎盐言排行 | `/story-short-scan` |
-| 选题决策 | 写什么能爆、帮我选题、选题方向 | 长篇 `/story-long-scan`，短篇 `/story-short-scan`；没说篇幅先问一句 |
-| 文字精修 / 去 AI 味 | 去 AI 味、太 AI、去味、磨文笔（默认改稿：清 AI 腔与水分，保已定剧情） | `/story-deslop` |
-| 总编审稿 / 审查稿件 | 审查、审稿、帮我审一下、一致性检查、看看剧情有没有问题（只诊不改：查卖点/毒点/人设/逻辑） | `/story-review` |
-| 封面 | 封面、封面图、封面提示词 | `/story-cover` |
-| 环境部署 | 准备写书、搭环境、初始化 | `/story-setup` |
-| 浏览器操控 | 浏览器、抓取、登录态 | `/browser-cdp` |
-| 导入小说 | 导入、反向解析、导入小说、把我的书导进来 | `/story-import` |
-| 工作台 | dashboard、工作台、看拆文库、浏览项目文件、打开项目面板 | 见下方「工作台与版本更新」 |
-| 检查/更新版本 | 检查更新、有新版本吗、升级、更新工具箱 | 见下方「工作台与版本更新」 |
-| 切换/列出书目 | 切书、换书、列出我的书、我在写哪几本、切换项目 | 见下方「多书切换」 |
-| 管理作者习惯 | 记住我的写作习惯、作者画像、整理作者记忆、忘掉这个偏好 | 见下方「作者习惯管理」 |
-| 查故事资料 | 查角色、查伏笔、查进度、查设定、什么状态、写到哪了 | 见下方「查询」 |
-| 查资料 | 查资料、帮我查资料、调研、搜索一下、搜一下 | 见下方「查询」 |
+| Quy hoạch/viết truyện dài | Thảo luận cấu trúc truyện dài, quy hoạch cốt truyện, mở sách, viết đại cương, bổ sung đại cương chi tiết, truyện dài, đăng dài kỳ | `/story-long-write` |
+| Chuẩn bị phát hành | Tài liệu phát hành, biểu mẫu lập sách, tên sách/giới thiệu/nhãn của nền tảng, tài liệu lập sách, chuẩn bị lên kệ | `/story-publish` |
+| Viết truyện ngắn | Truyện ngắn, 盐言, truyện ngắn 七猫, 点众, một vạn chữ | `/story-short-write` |
+| Phân tích truyện dài | Phân tích truyện, phân tích cuốn sách này, ba chương vàng | `/story-long-analyze` |
+| Phân tích truyện ngắn | Phân tích truyện ngắn, phân tích câu chuyện này | `/story-short-analyze` |
+| Quét bảng truyện dài | Bảng xếp hạng truyện dài, cái gì đang hot, sách mới đang nổi cái gì, truyện dài 起点/番茄/晋江/七猫 | `/story-long-scan` |
+| Quét bảng truyện ngắn | Bảng xếp hạng truyện ngắn, bảng xếp hạng 知乎盐言 | `/story-short-scan` |
+| Quyết định chọn đề tài | Viết cái gì thì dễ nổ, giúp tôi chọn đề tài, hướng đề tài | Truyện dài `/story-long-scan`, truyện ngắn `/story-short-scan`; không nói độ dài thì hỏi trước một câu |
+| Tinh tu chữ nghĩa / khử mùi AI | Khử mùi AI, quá AI, khử vị, mài văn phong (mặc định sửa bản thảo: dọn giọng AI và phần nước, giữ nguyên cốt truyện đã định) | `/story-deslop` |
+| Tổng biên tập thẩm bản thảo / thẩm tra bản thảo | Thẩm tra, thẩm bản thảo, giúp tôi thẩm một chút, kiểm tra nhất quán, xem cốt truyện có vấn đề không (chỉ chẩn đoán không sửa: kiểm tra điểm bán hàng/điểm độc/thiết lập nhân vật/logic) | `/story-review` |
+| Ảnh bìa | Bìa, hình bìa, prompt bìa | `/story-cover` |
+| Triển khai môi trường | Chuẩn bị viết sách, dựng môi trường, khởi tạo | `/story-setup` |
+| Điều khiển trình duyệt | Trình duyệt, thu thập dữ liệu, trạng thái đăng nhập | `/browser-cdp` |
+| Nhập khẩu tiểu thuyết | Nhập khẩu, phân tích ngược, nhập khẩu tiểu thuyết, đưa sách của tôi vào | `/story-import` |
+| Bàn làm việc | dashboard, bàn làm việc, xem thư viện phân tích, duyệt file dự án, mở bảng điều khiển dự án | Xem «Bàn làm việc và cập nhật phiên bản» ở dưới |
+| Kiểm tra/cập nhật phiên bản | Kiểm tra cập nhật, có bản mới không, nâng cấp, cập nhật hộp công cụ | Xem «Bàn làm việc và cập nhật phiên bản» ở dưới |
+| Chuyển đổi/liệt kê sách | Đổi sách, thay sách, liệt kê sách của tôi, tôi đang viết mấy cuốn, chuyển đổi dự án | Xem «Chuyển đổi nhiều sách» ở dưới |
+| Quản lý thói quen tác giả | Ghi nhớ thói quen viết của tôi, chân dung tác giả, sắp xếp ký ức tác giả, quên sở thích này đi | Xem «Quản lý thói quen tác giả» ở dưới |
+| Tra tư liệu câu chuyện | Tra nhân vật, tra mối gieo trước, tra tiến độ, tra thiết lập, trạng thái thế nào, viết tới đâu rồi | Xem «Tra cứu» ở dưới |
+| Tra tài liệu | Tra tài liệu, giúp tôi tra tài liệu, khảo cứu, tìm kiếm một chút, tìm một chút | Xem «Tra cứu» ở dưới |
 
-能明确匹配就直接调用对应 skill；匹配不上时只问缺的那一项。用户说"我想写小说"但没说长篇还是短篇，先问篇幅再路由。**审稿与去味黄金顺序**：先 `/story-review`（只诊不改，定剧情、人设与逻辑）再 `/story-deslop`（默认改稿，磨文笔、清 AI 腔与整标点）；剧情要大改时不先去味。
+Nếu khớp rõ ràng thì gọi thẳng skill tương ứng; không khớp được thì chỉ hỏi đúng mục còn thiếu. Người dùng nói “tôi muốn viết tiểu thuyết” nhưng không nói dài hay ngắn, hãy hỏi độ dài trước rồi mới định tuyến. **Thứ tự vàng của thẩm bản thảo và khử mùi**: trước `/story-review` (chỉ chẩn đoán không sửa, định cốt truyện, thiết lập nhân vật và logic), sau đó `/story-deslop` (mặc định sửa bản thảo, mài văn phong, dọn giọng AI và sửa toàn bộ dấu câu); khi cốt truyện cần đại tu thì không khử mùi trước.
 
-### 裸调用与新手
+### Gọi trần và người mới
 
-只说 `/story`、看不出意图时，不贴路由表，给四个白话选项：「开一本长篇或接着写」→ `/story-long-write`；「写一篇短篇」→ `/story-short-write`；「把一章改得不那么 AI」→ `/story-deslop`；「更多（拆书、扫榜、导入旧稿、审稿、封面）」→ 再列进阶项。还没部署过（项目根没有 `.story-deployed`）时先建议 `/story-setup`，并说明部署完要新开一个会话再开始，写作助手才会生效。
+Chỉ nói `/story`, không nhìn ra ý định thì đừng dán bảng định tuyến, hãy đưa bốn lựa chọn bằng lời thường: «mở một cuốn truyện dài hoặc tiếp tục viết» → `/story-long-write`; «viết một truyện ngắn» → `/story-short-write`; «sửa một chương để bớt mùi AI» → `/story-deslop`; «thêm nữa (phân tích sách, quét bảng, nhập bản cũ, thẩm bản thảo, làm bìa)» → rồi mới liệt kê các mục nâng cao. Khi chưa từng triển khai (thư mục gốc dự án chưa có `.story-deployed`) thì trước hết đề nghị `/story-setup`, và nói rõ sau khi triển khai xong phải mở một phiên mới rồi mới bắt đầu, trợ lý viết mới phát huy tác dụng.
 
-作者明确要填平台建书资料（书名、简介、标签）时走 `/story-publish`，只说“开书”照常进长篇写作。ClawHub 单独安装的 `story` 不带 story-publish，找不到它时直接告诉作者，请其安装完整技能包，不凭记忆给平台标签。
+Khi tác giả nêu rõ muốn điền tài liệu lập sách trên nền tảng (tên sách, nội dung giới thiệu, nhãn) thì đi `/story-publish`, chỉ nói “mở sách” thì vẫn vào viết truyện dài như thường. Bản `story` cài riêng qua ClawHub không kèm theo story-publish; khi tìm không thấy nó thì nói thẳng cho tác giả, mời họ cài toàn bộ gói kỹ năng, đừng dựa vào trí nhớ mà bịa nhãn nền tảng.
 
-### 导入续写顺序
+### Thứ tự nhập khẩu để viết tiếp
 
-用户问"导入续写先 setup 还是 import"时，直接回答：**推荐先 `/story-setup`，新开会话后 `/story-import`；导完长篇说 `/story-long-write 写第N章`（N 是导入后的下一章），短篇用 `/story-short-write` 先补完构思**。如果用户已经直接触发 `/story-import`，按 story-import 自带环境检测继续：未 setup 时让用户选择先去 setup 或继续串行导入。
+Khi người dùng hỏi “nhập khẩu viết tiếp thì setup trước hay import trước” thì trả lời thẳng: **khuyến nghị trước `/story-setup`, mở phiên mới rồi `/story-import`; nhập xong truyện dài hãy nói `/story-long-write 写第N章` (N là chương tiếp theo sau khi nhập khẩu), truyện ngắn dùng `/story-short-write` để bổ sung hoàn thiện ý tưởng trước**. Nếu người dùng đã trực tiếp kích hoạt `/story-import`, hãy tiếp tục theo kiểm tra môi trường sẵn có của story-import: khi chưa setup, để người dùng chọn trước đi setup hoặc tiếp tục nhập khẩu nối tiếp.
 
-## 书目录判定
+## Xác định thư mục sách
 
-本文件的"书目录""当前书"按此查找：
+“Thư mục sách” và “cuốn sách hiện tại” trong file này được tìm theo cách sau:
 
-1. 项目根 `.active-book` 指向项目内现有目录即当前书。
-2. 否则从项目根往下最多 4 层找（跳过 `.` 开头目录、`node_modules`、`拆文库/`、`对标/`），含 `追踪/`、`正文/` 子目录、`正文.md` 文件、`设定/题材定位.md`，或同时含 `设定.md` 与 `小节大纲.md` 的是书目录；找到多本又无 `.active-book` 时问作者选（同「多书切换」）。
-3. 篇幅：有 `正文/` 或 `设定/` 子目录为长篇，有 `正文.md` 或 `设定.md` 为短篇。
+1. `.active-book` ở thư mục gốc dự án trỏ tới một thư mục hiện có trong dự án thì đó là cuốn sách hiện tại.
+2. Nếu không, hãy từ thư mục gốc dự án đi xuống tối đa 4 tầng để tìm (bỏ qua các thư mục bắt đầu bằng `.`, `node_modules`, `拆文库/`, `对标/`); thư mục chứa thư mục con `追踪/`, `正文/`, file `正文.md`, `设定/题材定位.md`, hoặc đồng thời chứa `设定.md` và `小节大纲.md` là thư mục sách; khi tìm thấy nhiều cuốn nhưng không có `.active-book` thì hỏi tác giả chọn (như mục «Chuyển đổi nhiều sách»).
+3. Độ dài: có thư mục con `正文/` hoặc `设定/` là truyện dài, có `正文.md` hoặc `设定.md` là truyện ngắn.
 
-没找到书目录时：创建写作项目先跑 `/story-setup`；只讨论结构、选题、扫榜或拆文时直接路由。找到书目录后按目标 skill 的环境检查继续，需初始化或补部署时跑 `/story-setup`。
+Khi không tìm thấy thư mục sách: tạo dự án viết thì trước hết chạy `/story-setup`; chỉ thảo luận về cấu trúc, chọn đề tài, quét bảng hoặc phân tích sách thì định tuyến thẳng. Sau khi tìm thấy thư mục sách, hãy tiếp tục theo kiểm tra môi trường của skill đích; khi cần khởi tạo hoặc bổ sung triển khai thì chạy `/story-setup`.
 
-## 作者习惯管理
+## Quản lý thói quen tác giả
 
-按用户明确指定的长篇/短篇选写作 skill；没指定时按当前书的篇幅。没有当前书的通用习惯交 `/story-long-write` 管理；只针对某本书却定位不到时问是哪本，不要求先建书。路由层只转交，不读写作者记忆文件。
+Chọn skill viết theo truyện dài/truyện ngắn mà người dùng nêu rõ; khi không nêu thì theo độ dài của cuốn sách hiện tại. Thói quen chung không gắn với cuốn sách hiện tại giao cho `/story-long-write` quản lý; chỉ nhắm vào một cuốn cụ thể nhưng không định vị được thì hỏi là cuốn nào, không yêu cầu lập sách trước. Tầng định tuyến chỉ chuyển giao, không đọc ghi file ký ức tác giả.
 
-## 查询
+## Tra cứu
 
-### 交给哪个助手、传什么
+### Giao cho trợ lý nào, truyền những gì
 
-「查故事资料」交 `story-explorer`，prompt 三行：
+«Tra tư liệu câu chuyện» giao cho `story-explorer`, prompt gồm ba dòng:
 
 ```text
 项目目录：{书目录的绝对路径}
@@ -72,21 +72,21 @@ metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudec
 查询参数：{用户问到的角色名、伏笔、设定关键词或章节范围}
 ```
 
-| 用户在问 | 查询类型 |
+| Người dùng đang hỏi | Loại truy vấn |
 |---|---|
-| 某角色现在什么状态 | `character_status` |
-| 某角色在哪几章出场 | `character_appearances` |
-| 某条伏笔的情况 | `foreshadow_status` |
-| 还有哪些伏笔、哪些没收 | `foreshadow_list` |
-| 某个设定怎么定的 | `setting_detail` |
-| 某个设定在哪些章出现过 | `setting_appearances` |
-| 第 X 到 Y 章发生了什么 | `timeline`（查询参数默认带 `perspective: reader`；作者明确问幕后真相时用 `author`） |
-| 写到哪了 | `progress` |
-| 两个角色现在什么关系 | `relationship` |
+| Một nhân vật nào đó hiện ở trạng thái gì | `character_status` |
+| Một nhân vật nào đó xuất hiện ở những chương nào | `character_appearances` |
+| Tình hình của một mối gieo trước nào đó | `foreshadow_status` |
+| Còn những mối gieo trước nào, mối nào chưa thu hồi | `foreshadow_list` |
+| Một thiết lập nào đó được định thế nào | `setting_detail` |
+| Một thiết lập nào đó xuất hiện ở những chương nào | `setting_appearances` |
+| Chương X đến Y đã xảy ra chuyện gì | `timeline` (tham số truy vấn mặc định kèm `perspective: reader`; khi tác giả nêu rõ hỏi chân tướng phía sau màn thì dùng `author`) |
+| Đã viết tới đâu | `progress` |
+| Hai nhân vật nào đó hiện có quan hệ gì | `relationship` |
 
-一句话含多类查询时，分次调用或只选最主要的一类；问的是创作建议而不是查已有内容时，不交给它，主会话直接答。
+Một câu chứa nhiều loại truy vấn thì gọi nhiều lần hoặc chỉ chọn loại chính nhất; khi hỏi là đề xuất sáng tác chứ không phải tra nội dung đã có thì không giao việc đó cho nó, phiên chính trả lời thẳng.
 
-「查资料」交 `story-researcher`，prompt 按下面写，没有的可选项整行省略：
+«Tra tài liệu» giao cho `story-researcher`, prompt viết theo dưới đây, tùy chọn nào không có thì bỏ cả dòng:
 
 ```text
 query：{要查的主题}
@@ -96,28 +96,28 @@ project_dir：{书目录的绝对路径；没有书目录时用项目根}
 cdp_port：{可选：Chrome 调试端口不是 9222 时写}
 ```
 
-### 能不能用助手
+### Trợ lý có dùng được không
 
-> 版本：先读取项目根 `.story-deployed` 的 `agents_version`。与本版 `agents_version: 48` 不一致时（标记缺失、字段缺失/非整数、小于或大于 48）**照常按当前宿主角色来源检查并 spawn**，只用一句白话提示作者「查资料助手是旧版，运行 /story-setup（ZCode 先更新插件）后新开会话」；大于 48 时额外提示先更新 oh-story-claudecode，不要用本地旧版 setup 降级覆盖。只有当前宿主角色缺失或不暴露调用能力时才降级 solo/direct，按下方一句白话告知作者，不另加技术备注行。
+> Phiên bản: trước hết đọc `.story-deployed` ở thư mục gốc dự án, lấy `agents_version` trong đó. Khi không nhất quán với `agents_version: 48` của bản này (thiếu dấu hiệu, thiếu trường/không phải số nguyên, nhỏ hơn hoặc lớn hơn 48) thì **vẫn kiểm tra và spawn như thường theo nguồn vai trò của host hiện tại**, chỉ dùng một câu bằng lời thường nhắc tác giả «trợ lý tra tài liệu là bản cũ, hãy chạy /story-setup (ZCode cập nhật plugin trước) rồi mở phiên mới»; khi lớn hơn 48, còn phải nhắc trước hết cập nhật oh-story-claudecode, không dùng setup cũ ở bản địa để hạ cấp ghi đè. Chỉ khi vai trò của host hiện tại bị thiếu hoặc không phơi bày năng lực gọi thì mới hạ cấp solo/direct, theo một câu bằng lời thường ở dưới đây báo cho tác giả, không thêm dòng ghi chú kỹ thuật nào khác.
 
-走助手前只做本端可用性检查：当前不在子代理内、有本端调用工具，且对应角色可用（Claude `.claude/agents/*.md`、OpenCode `.opencode/agents/*.md`、Codex `.codex/agents/*.toml`、Antigravity `.agents/agents/agent-name/agent.md`；ZCode 查插件注册的同名角色，不要求 `.zcode/agents`）→ 可尝试 spawn。Antigravity 用 `invoke_subagent` + 同名 `TypeName`，ZCode 用 `Agent` 按实际 schema 派发，不跨端误判。任一不满足或返回 unknown agent，则降级处理：
+Trước khi dùng trợ lý, chỉ làm kiểm tra khả dụng của đầu này: hiện không nằm trong subagent, có công cụ gọi của đầu này, và vai trò tương ứng dùng được (Claude `.claude/agents/*.md`, OpenCode `.opencode/agents/*.md`, Codex `.codex/agents/*.toml`, Antigravity `.agents/agents/agent-name/agent.md`; ZCode tra vai trò cùng tên do plugin đăng ký, không yêu cầu `.zcode/agents`) → có thể thử spawn. Antigravity dùng `invoke_subagent` + `TypeName` cùng tên, ZCode dùng `Agent` để phái phát theo schema thực tế, không phán đoán sai vì khác đầu. Bất kỳ mục nào không thỏa mãn hoặc trả về unknown agent thì xử lý hạ cấp:
 
-- `story-explorer` 不可用 → 主会话直接用文件读取与检索工具从书目录检索（角色状态、伏笔、进度、设定），回答前说一句「查资料助手没启用，这次我直接翻项目文件」；项目尚未部署时提示先 `/story-setup`。
-- `story-researcher` 不可用 → 主会话用当前可用的搜索能力回答，回答前说一句「查资料助手没启用，这次我直接搜」；搜不到就如实说明。
+- Khi `story-explorer` không dùng được → phiên chính trực tiếp dùng công cụ đọc file và tìm kiếm để tra từ thư mục sách (trạng thái nhân vật, mối gieo trước, tiến độ, thiết lập), trước khi trả lời hãy nói một câu «trợ lý tra tài liệu chưa được bật, lần này tôi trực tiếp lật file dự án»; khi dự án chưa triển khai thì nhắc trước `/story-setup`.
+- Khi `story-researcher` không dùng được → phiên chính dùng năng lực tìm kiếm hiện khả dụng để trả lời, trước khi trả lời hãy nói một câu «trợ lý tra tài liệu chưa được bật, lần này tôi trực tiếp tìm»; nếu tìm không được thì nói đúng sự thật.
 
-### 怎么回答作者
+### Cách trả lời tác giả
 
-讲故事里的事（谁、在哪章、发生了什么）；文件字段名、伏笔/事件编号不单独出现，编号必须跟着故事描述。助手返回的英文字段和缺口说明由主会话翻成白话再说。
+Hãy nói chuyện trong câu chuyện (ai, ở chương nào, đã xảy ra chuyện gì); tên trường file, số hiệu mối gieo trước/sự kiện không xuất hiện đơn độc, số hiệu phải đi kèm mô tả câu chuyện. Các trường tiếng Anh và phần giải thích chỗ thiếu mà trợ lý trả về do phiên chính phiên dịch thành lời thường rồi mới nói.
 
-## 多书切换
+## Chuyển đổi nhiều sách
 
-用户想切换或查看在写的书时（一个项目可同时有多本）：
+Khi người dùng muốn chuyển đổi hoặc xem cuốn sách đang viết (một dự án có thể đồng thời có nhiều cuốn):
 
-1. 按「书目录判定」第 2 条列出所有书目录，标出当前 `.active-book` 指向的那本。
-2. 让用户选择，把所选书的相对路径写入项目根 `.active-book`（覆盖原内容）。
-3. 只发现一本时直接确认为活跃书，无需询问。
+1. Theo điều 2 trong «Xác định thư mục sách», liệt kê mọi thư mục sách, đánh dấu cuốn mà `.active-book` hiện tại trỏ tới.
+2. Để người dùng chọn, ghi đường dẫn tương đối của cuốn đã chọn vào `.active-book` ở thư mục gốc dự án (ghi đè nội dung gốc).
+3. Khi chỉ phát hiện một cuốn thì trực tiếp xác nhận đó là cuốn sách đang hoạt động, không cần hỏi.
 
-## 工作台与版本更新
+## Bàn làm việc và cập nhật phiên bản
 
-- 启动或停止本地 Dashboard 工作台，以及检查/升级工具箱版本时，按需读取 [references/dashboard-and-update.md](references/dashboard-and-update.md) 执行。
-- Dashboard 默认只监听 `127.0.0.1`（不开启局域网监听）；版本更新须先报告版本，经用户同意后再安装。
+- Khi khởi động hoặc dừng bàn làm việc Dashboard cục bộ, cũng như khi kiểm tra/nâng cấp phiên bản hộp công cụ, hãy đọc [references/dashboard-and-update.md](references/dashboard-and-update.md) theo nhu cầu để thực thi.
+- Dashboard mặc định chỉ lắng nghe `127.0.0.1` (không mở lắng nghe mạng cục bộ); cập nhật phiên bản phải báo cáo phiên bản trước, được người dùng đồng ý rồi mới cài đặt.

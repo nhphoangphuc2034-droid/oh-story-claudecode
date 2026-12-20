@@ -1,42 +1,42 @@
 ---
 name: story-deslop
 version: 1.0.0
-description: "网文去AI味与文字精修（默认改稿）。专管表达、场景用笔与AI式局部因果断层，清AI腔与水分，保留作者文风与已定剧情。触发方式：/story-deslop、/去AI味、「去AI味」「这篇太AI了」「网文去AI味」。"
+description: "Khử mùi AI trong tiểu thuyết mạng và tinh tu chữ nghĩa (mặc định sửa bản thảo). Chuyên quản biểu đạt, cách dùng bút trong cảnh và chỗ đứt gãy nhân quả cục bộ kiểu AI, dọn giọng AI và phần nước, giữ văn phong của tác giả và cốt truyện đã định. Cách kích hoạt: /story-deslop, /khử mùi AI, “khử mùi AI”, “bài này quá AI rồi”, “khử mùi AI cho tiểu thuyết mạng”."
 metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
 ---
-# story-deslop：网文去AI味（文字精修·默认改稿）
+# story-deslop: Khử mùi AI trong tiểu thuyết mạng (tinh tu chữ nghĩa · mặc định sửa bản thảo)
 
-**定位**：改「读起来像不像真人写的、顺不顺口、有没有 AI 腔与水分」——清 AI 句式/公文辩证腔/三层同义复述、压水戏、拆概述回现场交锋、整标点排版，**保护已定剧情和结局**。**黄金顺序**：先 `/story-review` 定剧情与逻辑，再 `/story-deslop` 磨文字。
+**Định vị**: sửa cảm giác “đọc lên có giống người thật viết không, có trôi miệng không, có giọng AI và phần nước không” — dọn câu thức AI / giọng biện chứng kiểu công văn / cách lặp lại đồng nghĩa ba lớp, nén đoạn nước, phá phần khái quát trở lại cảnh hiện trường đối thoại trực diện, chỉnh dấu câu và bố cục, **bảo vệ cốt truyện và kết cục đã định**. **Thứ tự vàng**: trước `/story-review` để định cốt truyện và logic, rồi `/story-deslop` để mài chữ nghĩa.
 
-**文风裁决**：先读 [references/style-resolution.md](references/style-resolution.md)，加载本书文风，复用调用方 `style_resolution` 与作者偏好；单独调用时按当前请求与本书文风裁决并传给后续执行者。
+**Phán quyết văn phong**: trước tiên đọc [references/style-resolution.md](references/style-resolution.md), nạp văn phong của sách này, tái sử dụng `style_resolution` của bên gọi và sở thích của tác giả; khi gọi riêng lẻ thì dựa trên yêu cầu hiện tại và văn phong của sách này để phán quyết rồi truyền cho người thực thi tiếp theo.
 
-## 执行边界
+## Ranh giới thực thi
 
-- 未限范围时查表达、用笔、AI 局部因果三层；指定词句、段落或类别时只查指定范围。
-- **不越界审大故事**：核心卖点、付费卡点、平台留存、跨章设定一致性、长线伏笔与大纲归 `/story-review`。第三层只修**单场内因 AI 懒惰导致的局部断层/机械解释**（前句拿走下句还在、一句内态度无过渡 180 度翻转、旁白硬盖章代中间动作、机械解释显而易见因果）；遇需改核心事件、决定、胜负、关系走向或补大设定的真剧情硬伤，**不扩写重构方案**，只标一句「此处疑似缺剧情依据，建议先走 `/story-review` 或写作 skill」。
-- 可直接修表达、删三层同义复述与冗余、拆概述回现场、补单场承接，同时保护伏笔、人物选择与揭露顺序；**严禁擅自改已有角色名**（套名在立项建卡拦）。不靠加微动作、空镜摆设或硬造冲突制造「真人感」；准确直写情绪、角色盘算与功能停顿均可保留，不套固定句长或删减率。
-- 只要求检测时只出诊断不改稿；说「去AI味」「这篇太AI了」按改稿处理。作者报告用白话、原文位置与读感后果，不写检测类别名或脚本字段。
-- 长篇（有 `正文/` 与 `追踪/`）涉及剧情/结局修改转 `/story-long-write`「修改第X章」同步追踪；只修表达、用笔与单场承接可直接改，有追踪字段变动再补提交。接收 `/story-review` 结论只取可定位的纯文字/用笔点；独立调用不查不记作者记忆。
+- Khi không giới hạn phạm vi thì kiểm tra biểu đạt, cách dùng bút và nhân quả cục bộ kiểu AI ba lớp; khi chỉ định từ câu, đoạn văn hoặc loại vấn đề thì chỉ kiểm tra phạm vi được chỉ định.
+- **Không vượt ranh giới thẩm truyện lớn**: điểm bán cốt lõi, nút thắt trả phí, khả năng giữ chân trên nền tảng, tính nhất quán của thiết lập xuyên chương, mối gieo trước dài tuyến và đại cương thuộc về `/story-review`. Lớp thứ ba chỉ sửa **điểm đứt gãy cục bộ / giải thích máy móc trong một cảnh do AI lười biếng gây ra** (câu trước đã lấy đi mà câu sau vẫn còn đó, trong một câu thái độ không có quá độ đã lật 180 độ, lời kể cứng ép đóng dấu thay hành động ở giữa, giải thích máy móc nhân quả hiển nhiên); gặp lỗi cứng thật về cốt truyện cần sửa sự kiện cốt lõi, quyết định, thắng thua, chiều hướng quan hệ hoặc bổ sung thiết lập lớn, **không mở rộng viết phương án tái cấu trúc**, chỉ đánh dấu một câu “chỗ này nghi thiếu căn cứ cốt truyện, đề nghị trước đi `/story-review` hoặc skill viết”.
+- Có thể trực tiếp sửa biểu đạt, xóa lặp lại đồng nghĩa ba lớp và phần thừa, phá đoạn khái quát trở lại hiện trường, bổ sung sự tiếp nối trong một cảnh, đồng thời bảo vệ mối gieo trước, lựa chọn của nhân vật và thứ tự tiết lộ; **nghiêm cấm tự ý sửa tên nhân vật đã có** (tên rập khuôn bị chặn ngay từ lúc lập hạng mục tạo thẻ nhân vật). Không dựa vào thêm động tác nhỏ, bày cảnh trống hoặc cứng tạo xung đột để chế tạo “cảm giác người thật”; viết thẳng chính xác cảm xúc, tính toán của nhân vật và khoảng dừng mang chức năng đều có thể giữ lại, không áp độ dài câu cố định hoặc tỉ lệ cắt giảm.
+- Chỉ yêu cầu kiểm tra thì chỉ đưa chẩn đoán, không sửa bản thảo; nói “khử mùi AI”, “bài này quá AI rồi” thì xử lý theo sửa bản thảo. Báo cáo cho tác giả dùng lời thường, vị trí nguyên văn và hậu quả cho cảm giác đọc, không viết tên loại kiểm tra hoặc trường của script.
+- Truyện dài (có `正文/` và `追踪/`) liên quan đến sửa cốt truyện / kết cục thì chuyển sang `/story-long-write` “sửa chương X” và đồng bộ theo dõi; chỉ sửa biểu đạt, cách dùng bút và sự tiếp nối trong một cảnh thì có thể sửa trực tiếp, có thay đổi trường theo dõi thì bổ sung cập nhật sau. Tiếp nhận kết luận của `/story-review` chỉ lấy những điểm thuần chữ nghĩa / cách dùng bút có thể định vị; gọi riêng lẻ thì không tra, không ghi nhớ thói quen của tác giả.
 
-## 去味流程
+## Quy trình khử mùi
 
-### Phase 1：读原文与三层扫描
+### Phase 1: Đọc nguyên văn và quét ba lớp
 
-主会话按作者与项目约定确定篇幅，未指定时读梗概、正文和章节结构判断。路径用于定位书目录，文件名不决定篇幅。短篇必读 [references/short-deslop.md](references/short-deslop.md)，其规则覆盖表优先于通用默认值。
+Phiên chính xác định độ dài theo thỏa thuận với tác giả và của dự án, không chỉ định thì đọc bản tóm tắt, chính văn và cấu trúc chương để phán đoán. Đường dẫn dùng để định vị thư mục sách, tên file không quyết định độ dài. Truyện ngắn bắt buộc đọc [references/short-deslop.md](references/short-deslop.md), bảng bao phủ quy tắc của nó ưu tiên hơn giá trị mặc định chung.
 
-读取 [references/deslop-guide.md](references/deslop-guide.md)（含表达/用笔/局部因果三层方法、deslop-guide.md「按检测类别或问题限定范围」与 31 类脚本信号索引）；需核对具体词条时再查 [references/banned-words.md](references/banned-words.md)。通读本次正文并按需查相关前文/已定设计，不整读无关全书；资料缺失标明未知。多章时逐章跑完 Phase 1–4 再进下一章。
+Đọc [references/deslop-guide.md](references/deslop-guide.md) (gồm phương pháp ba lớp biểu đạt / cách dùng bút / nhân quả cục bộ, mục `按检测类别或问题限定范围` trong deslop-guide.md và chỉ mục tín hiệu của script 31 loại); cần đối chiếu từ điều cụ thể thì tra thêm [references/banned-words.md](references/banned-words.md). Đọc thông chính văn lần này và khi cần thì tra phần trước liên quan / thiết kế đã định, không đọc toàn bộ sách không liên quan; tài liệu thiếu thì đánh dấu chưa rõ. Nhiều chương thì chạy xong Phase 1–4 từng chương rồi mới vào chương tiếp theo.
 
-本地正文先预检（在本 skill 根执行，正文用绝对路径）。下列 `MODE` 换成已判定的 `short`（含独立正文和任意文件名）或 `long`，长短篇分批运行：
+Chính văn cục bộ trước tiên tiền kiểm tra (thực thi ở thư mục gốc của skill này, chính văn dùng đường dẫn tuyệt đối). Đổi `MODE` dưới đây thành `short` (gồm chính văn độc lập và tên file bất kỳ) hoặc `long` đã phán đoán, truyện ngắn và truyện dài chạy riêng theo từng đợt:
 
 ```bash
 node scripts/check-ai-patterns.js --check --fail-on=review_required --mode=MODE <正文文件...>
 ```
 
-脚本命中只是线索，零命中不替三层扫描。`review_required` 重点复核（优先改写，确属剧情需要可说明理由保留或登记白名单），`advisory` 回语境判断。文件前 6 行内有 `<!-- 去味:跳过 -->` 时仍照常去味：`review_required` 清零后删该行，未清零则保留并告知作者。
+Script trúng chỉ là đầu mối, không trúng không thay thế việc quét ba lớp. Trọng điểm phúc tra `review_required` (ưu tiên viết lại, thật sự thuộc nhu cầu cốt truyện thì có thể giải thích lý do giữ lại hoặc đăng ký danh sách trắng), trở lại ngữ cảnh phán đoán `advisory`. Trong 6 dòng đầu của file có `<!-- 去味:跳过 -->` thì vẫn khử mùi như thường: xóa sạch `review_required` rồi xóa dòng này, chưa xóa sạch thì giữ lại và báo cho tác giả.
 
-### Phase 2：定位问题与确定改法
+### Phase 2: Định vị vấn đề và xác định cách sửa
 
-逐条记下原文位置、读感损失、所缺依据与最小改法，区分「直接修 / 需设计待授权 / 资料不足」。先定故事成立条件，再调场景用笔，最后修词句；剧情缺口未授权时先修独立可修项，不拿总结句或微动作遮盖因果缺口。仅检测时到此按下方模板交付，改稿时作为 Phase 3 依据。
+Từng điều ghi lại vị trí nguyên văn, tổn thất cho cảm giác đọc, căn cứ còn thiếu và cách sửa tối thiểu, phân biệt “sửa trực tiếp / cần thiết kế chờ ủy quyền / tài liệu không đủ”. Trước định điều kiện để câu chuyện đứng vững, rồi điều chỉnh cách dùng bút trong cảnh, cuối cùng sửa từ câu; chỗ trống cốt truyện chưa được ủy quyền thì trước sửa các hạng có thể sửa độc lập, không dùng câu tổng kết hay động tác nhỏ che đậy chỗ thiếu nhân quả. Chỉ kiểm tra thì đến đây giao theo mẫu phía dưới, khi sửa bản thảo thì làm căn cứ cho Phase 3.
 
 <!-- author-report -->
 ```md
@@ -52,11 +52,11 @@ node scripts/check-ai-patterns.js --check --fail-on=review_required --mode=MODE 
 {资料不足写清无法核实什么；无则省略。}
 ```
 
-### Phase 3：按授权改稿
+### Phase 3: Sửa bản thảo theo ủy quyền
 
-> 宿主与版本：只查当前宿主的 `narrative-writer`：Claude `.claude/agents/{agent}.md`（`subagent_type`）、OpenCode `.opencode/agents/{agent}.md`（`subagent` 的 `agent`）、Codex `.codex/agents/{agent}.toml`（`agent_type`）、Antigravity `.agents/agents/agent-name/agent.md`（`invoke_subagent` + `TypeName`）、ZCode 插件注册角色（`Agent` 按当前 schema）。先读项目根 `.story-deployed` 的 `agents_version`：与 `agents_version: 48` 不一致时照常检查并 spawn，用一句白话提示更新（小于 48 提示跑 `/story-setup` 后新开会话，大于 48 提示先更新插件/仓库、勿旧版降级覆盖）。仅当前宿主角色缺失或不可调用时降级直接改，白话告诉作者「这次由我直接改」，不加技术备注行。
+> Host và phiên bản: chỉ kiểm tra `narrative-writer` của host hiện tại: Claude `.claude/agents/{agent}.md` (`subagent_type`), OpenCode `.opencode/agents/{agent}.md` (`subagent` với trường `agent` tương ứng), Codex `.codex/agents/{agent}.toml` (`agent_type`), Antigravity `.agents/agents/agent-name/agent.md` (`invoke_subagent` + `TypeName`), vai trò do plugin ZCode đăng ký (`Agent` theo schema hiện tại). Trước đọc file `.story-deployed` ở gốc dự án, lấy trường `agents_version`: không khớp với `agents_version: 48` thì vẫn kiểm tra và spawn như thường, dùng một câu lời thường nhắc cập nhật (nhỏ hơn 48 thì nhắc chạy `/story-setup` rồi mở phiên mới, lớn hơn 48 thì nhắc trước tiên cập nhật plugin / kho mã, không dùng bản cũ hạ cấp ghi đè). Chỉ khi vai trò của host hiện tại thiếu hoặc không gọi được mới hạ cấp sửa trực tiếp, dùng lời thường nói với tác giả “lần này do tôi trực tiếp sửa”, không thêm dòng ghi chú kỹ thuật.
 
-改文件前先备份原文到书内 `.story/work/去味原稿/{YYYYMMDD}_{原文件名}`，供 Phase 4 对照与作者撤回。已在 `narrative-writer` 内或宿主无可用角色时直接改；否则派当前宿主 `narrative-writer` 执行（方法由写手按自身读取表加载，不抄规则正文）：
+Trước khi sửa file, trước tiên sao lưu nguyên văn vào `.story/work/去味原稿/{YYYYMMDD}_{原文件名}` trong sách, để Phase 4 đối chiếu và tác giả rút lại. Đã ở trong `narrative-writer` hoặc host không có vai trò khả dụng thì sửa trực tiếp; nếu không thì phái `narrative-writer` của host hiện tại thực thi (phương pháp do người viết nạp theo bảng đọc của chính mình, không chép nguyên văn quy tắc):
 
 ```text
 项目目录：{绝对路径}
@@ -75,28 +75,28 @@ style_resolution：{生效要求及来源、覆盖的默认条款、事实与信
 返回：按授权直接落改；只回路径、实际修改、未解决项与必要设计方案，不回全文。
 ```
 
-### Phase 4：回读与文件收尾
+### Phase 4: Đọc lại và thu dọn file
 
-对照原稿备份、已定设计与授权通读完整场景，复核事实、选择、因果、情绪承接与详略是否守住、有无引入新套式。落盘后用预检的 `MODE` 复扫：
+Đối chiếu bản sao lưu nguyên văn, thiết kế đã định và ủy quyền, đọc thông toàn bộ cảnh, phúc tra sự thật, lựa chọn, nhân quả, sự tiếp nối cảm xúc và mức độ chi tiết / lược có giữ được hay không, có đưa vào cách thức rập khuôn mới hay không. Sau khi ghi xuống đĩa, dùng `MODE` đã tiền kiểm tra quét lại:
 
 ```bash
 node scripts/check-ai-patterns.js --check --fail-on=review_required --mode=MODE <正文文件...>
 node scripts/check-degeneration.js --check --fail-on=review_required <正文文件...>
 ```
 
-- 退出 1 为有 `review_required` 或 `blocking`，退出 2 为命令/文件错。
-- 句式与退化 `review_required`（含屏蔽拼音/作者元信息行）优先自然改写，确需保留可说明理由（长篇提交传 `--ack <rule-id>:<理由>`）或登记白名单；退化 `blocking`（复读/打转/截断/占位符/粗体残留/工程词）必须重写受损段再核对事实。
-- 语义改完且无硬阻断后整理标点（完整去味跑脚本；局部修改只在范围内人工修）：
+- Thoát 1 là có `review_required` hoặc `blocking`, thoát 2 là lỗi lệnh / file.
+- `review_required` về câu thức và thoái hóa (gồm dòng pinyin dùng để che chắn / dòng metadata của tác giả) ưu tiên viết lại tự nhiên, thật sự cần giữ lại có thể giải thích lý do (truyện dài khi nộp truyền `--ack <rule-id>:<理由>`) hoặc đăng ký danh sách trắng; thoái hóa `blocking` (lặp lại / vòng vo / cắt cụt / ký tự giữ chỗ / đậm còn sót / từ kỹ thuật dự án) phải viết lại đoạn bị tổn hại rồi đối chiếu lại sự thật.
+- Sau khi sửa ngữ nghĩa xong và không còn chặn cứng thì chỉnh dấu câu (khử mùi đầy đủ chạy script; sửa cục bộ chỉ sửa thủ công trong phạm vi):
 
 ```bash
 node scripts/normalize-punctuation.js --mode=MODE <正文文件...>
 ```
 
-标点脚本保留引号、系统面板 `【…】`、标准省略号 `……` 与标准破折号 `——`（长短篇均保留标准 `——`，只修畸形破折号/双连字符并删独立分隔线；旁白 `——` 过密交 `check-ai-patterns.js` 复核），默认不改引号（作者明确要求才加 `--quote-mode`）。仅针对新发现问题最多复扫三轮，无新问题即停；脚本不可用时如实说明，不宣称通过。
+Script dấu câu giữ lại dấu trích dẫn, bảng hệ thống `【…】`, dấu ba chấm chuẩn `……` và dấu gạch ngang chuẩn `——` (truyện ngắn và truyện dài đều giữ `——` chuẩn, chỉ sửa gạch ngang dị dạng / dấu gạch nối đôi và xóa đường phân cách độc lập; lời kể `——` quá dày giao `check-ai-patterns.js` phúc tra), mặc định không sửa dấu trích dẫn (tác giả yêu cầu rõ ràng mới thêm `--quote-mode`). Chỉ nhằm vào vấn đề mới phát hiện, tối đa quét lại ba vòng, không có vấn đề mới thì dừng; script không dùng được thì nói thật, không tuyên bố đã qua.
 
-### Phase 5：交付实际结果
+### Phase 5: Giao kết quả thực tế
 
-按三层说明实际处理（多章逐章列），有未授权设计缺口时不得称问题已清；只报实核字数与改动，用户要求才另存报告文件。
+Theo ba lớp giải thích xử lý thực tế (nhiều chương liệt kê từng chương), khi có chỗ trống thiết kế chưa được ủy quyền thì không được xưng vấn đề đã sạch; chỉ báo số chữ đã thực kiểm và thay đổi, người dùng yêu cầu mới lưu riêng file báo cáo.
 
 <!-- author-report -->
 ```md
@@ -115,6 +115,6 @@ node scripts/normalize-punctuation.js --mode=MODE <正文文件...>
 {有备份时：改前原文留在 {备份路径}，想撤回告诉我。}
 ```
 
-## 流程衔接
+## Liên kết quy trình
 
-长篇剧情级改动转 `/story-long-write`；需继续设计剧情带缺口进 `/story-long-write` 或 `/story-short-write`；完整多视角审稿转 `/story-review`。
+Thay đổi cốt truyện cấp truyện dài chuyển sang `/story-long-write`; cần tiếp tục thiết kế cốt truyện mang theo chỗ trống thì vào `/story-long-write` hoặc `/story-short-write`; thẩm bản thảo đa góc nhìn đầy đủ chuyển sang `/story-review`.

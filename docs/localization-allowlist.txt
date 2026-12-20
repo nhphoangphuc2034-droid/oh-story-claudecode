@@ -29,3 +29,353 @@ demo/封面-剑道独尊.png	Đường dẫn ảnh bìa demo bất biến theo n
 设定/角色/韩树生.md	Tên tệp demo bất biến dùng làm văn bản hiển thị liên kết trong README (đường dẫn demo neo cứng, quyết định 2).
 追踪/逐章记录/第022章.md	Tên tệp demo bất biến dùng làm văn bản hiển thị liên kết trong README (đường dẫn demo neo cứng, quyết định 2).
 demo/去AI味对照/	Thư mục demo bất biến dùng làm văn bản hiển thị liên kết trong README (đường dẫn demo neo cứng, quyết định 2).
+
+# --- B2 additions (2026-12-20): platform proper names, genre-pack filenames (B3 rename),
+# path/schema literals, referenced headings and template contract tokens in B2 files.
+番茄	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+番茄短故事	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+番茄小说	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+起点	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+晋江	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+七猫	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+知乎盐言	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+知乎	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+盐言	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+盐选	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+黑岩	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+点众	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+刺猬猫	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+小程序	Tên riêng nền tảng (tên proper noun, giữ nguyên Hán).
+传统玄幻仙侠	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+刑侦探案悬疑	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+动漫男频衍生	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+历史架空权谋	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+历史脑洞天幕	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+双男主	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+古代种田经商	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+古言宅斗重生	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+古言脑洞穿书	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+女频年代军婚	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+女频末世天灾囤货	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+女频马甲星光	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+官场商战职场	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+家族宗门修仙	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+幻想言情仙侠	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+御兽全民转职	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+快穿无限流	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+悬疑灵异	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+抗战谍战军事	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+末世规则科幻	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+游戏电竞体育	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+爱国科研黑科技	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+玄幻脑洞反套路	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+现言脑洞吃瓜	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+男频年代乡村	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+男频文娱华娱	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+男频重生青春	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+美食日常经营	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+职场婚恋现实	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+西方奇幻领主	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+诸天万界穿梭	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+豪门虐恋追妻	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+通用长篇	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+都市日常神豪	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+都市脑洞系统	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+都市高手修真	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+都市高武异能	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+青春校园甜宠	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+世情打脸	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+亲情温情救赎	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+仙侠奇幻	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+古言情缘	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+复仇打脸	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+娱乐圈明星	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+宅斗宫斗	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+年代重生打脸	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+总裁豪门	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+悬疑	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+末世重生求生	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+校园青春暗恋	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+甜宠	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+男频历史架空	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+男频玄幻高武	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+男频都市反杀	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+男频重生校园	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+职场行业反杀	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+脑洞设定流	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+规则民俗怪谈	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+追妻火葬场	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+通用短篇	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+都市玄学奇幻	Tên gói thể loại là tên file thật trong references/genre-styles/ (đổi tên ở B3).
+*/.story/work/导入记录.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+./covers/{书名}/封面/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+.story/work/去味原稿/{YYYYMMDD}_{原文件名}	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+.story/work/排纲/*.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+.story/作者记忆/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+.story/排纲笔记/{剧情段编号}.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/写短篇	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/写长篇	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/准备写书	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/去AI味	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/发布资料	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/审查	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/导入	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/封面	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/短篇扫榜	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/短篇拆文	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/网文	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/长篇扫榜	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+/长篇拆文	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+BOOK_DIR/封面/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+_analysis_cache/批次-*.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+story-setup/references/agent-references/genre-styles/{流派}.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+story-setup/references/agent-references/genre-styles/通用长篇.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{outdir}/选题决策.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{project_dir}/参考资料/{topic}.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{书名}/大纲/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{书名}/对标/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{书名}/小节大纲.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{书名}/正文.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{书名}/正文/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{书名}/设定.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{书名}/设定/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{书名}/追踪/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{书名}/追踪/上下文.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{书目录}/.story/work/导入原文.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{书目录}/.story/work/导入记录.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{书目录}/封面/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{导入书名}/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{拆文目录}/_analysis_cache/输入-{批次ID}.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{拆文目录}/原文/原文.txt	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{项目根}/.agents/skills/{规范路径}	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{项目根}/skills/{规范路径}	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+{项目根}/{.claude,.opencode,.codex,.zcode}/skills/{规范路径}	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+上下文.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+主角目标/关键选择	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+书名/题材类型/引用强度/用途/文风借用	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+人物关系图/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+作者真相.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+写作手法.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+前提/规则	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+剧情/README.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+剧情/情绪模块.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+剧情/故事线.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+剧情/散落情节.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+剧情/节奏.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+原文/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+原文/原文.txt:L起-L止	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+发布资料-<平台>.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+发布资料-<目标平台>.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+发布资料-待确认平台.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+发布资料-番茄小说.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+大纲/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+大纲/大纲.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+大纲/细纲_第A-B章*.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+大纲/细纲_第NNN章.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+大纲/细纲_第XXX章.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+对标/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+封面/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+小节大纲.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+征稿要求.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+快速预览.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+情绪模块.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+情节节点.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+扫榜/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+扫榜/{YYYYMMDD}/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+扫榜聚合.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+拆文库/{书名}/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+拆文库/{书名}/_meta.json	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+拆文库/{书名}/原文/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+拆文库/{对标书名}/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+拆文库/{导入书名}/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+拆文报告.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+文风.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+概要.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+正文.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+正文/第XXX章_章名.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+短篇扫榜结论.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+科普/详解/考证	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+章节/第1–3章_深度拆解.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+章节/第N章_摘要.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+第X章/上一章/本章/前文/后文/伏笔/细纲/读者	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+第X章/回/节	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+细纲_第A-B章*.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+细纲_第N章*.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+脸色一变/心口一沉	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+节奏.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+行动成本（可无）/收益归属	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+角色/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+设定.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+设定/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+设定/世界观/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+设定/文风.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+设定/角色/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+设定/题材定位.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+详解/科普/入门	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+读者已知.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+追踪/_tracking-state.json	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+追踪/_旧追踪存档/	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+追踪/伏笔.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+追踪/时间线/作者真相.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+追踪/时间线/读者已知.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+追踪/角色状态/{角色名}.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+选题决策.md	Literal đường dẫn/hợp đồng dữ liệu bất biến (quyết định 5).
+项目根	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+项目名	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+书名	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+书目录	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+拆文目录	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+导入书名	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+导入记录	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+导入原文	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+目标平台	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+作品简介	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+作品类型	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+发布资料	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+格式版本	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+核验日期与范围	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+来源说明	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+资料未说明	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+待确认平台	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+待作者确认	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+待平台核实	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+待确认	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+已确认	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+作者已定	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+未定	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+待拆文验证	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+推荐选题	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+能爆的原因	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+选题决策	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+选题决策缺栏目	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+这篇用的套路	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+题材招式	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+核心事件	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+这章怎么走	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+内容概括	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+人物关系变化	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+关系与信息差	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+出场顺序	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+情节细化	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+结尾设定	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+章首钩子	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+章尾钩子	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+逻辑线	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+行动成本	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+收益归属	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+收益兑现	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+代价兑现	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+行动代价与好处归谁	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+语气标点谱系	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+按流派控标点	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+待主会话裁决	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+正文笔法与竖屏网感	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+时刻表与交接	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+原文变化与章号对不上	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+收尾检查	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+一句话梗概	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+原样出现的原话	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+已写部分的写法	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+文风约定	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+付费点	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+付费卡点	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+目标情绪	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+字数目标	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+目标字数	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+属于哪段剧情	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+主角目标	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+关键选择	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+爽点	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+查询类型	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+查询参数	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+项目目录	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+规范路径	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+采集情况	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+榜上数量	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+在架数量	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+评分中位	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+选题匹配	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+扫榜结论	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+短篇扫榜结论	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+扫榜聚合	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+拆文报告	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+情节节点	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+写作手法	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+全部拆完	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+先补完再导入	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+接着残章写	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+未绑定	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+待装	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+待补	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+待补充	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+不填	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+不适用	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+无反转	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+反转类型	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+反转在	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+构思要点	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+反派五字段	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+平台基调	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+这篇靠什么撑住	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+章首钩	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+节尾停在哪	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+这节发生的事	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+在全篇哪一段	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+目标目录	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+输出目录	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+输出文件	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+参考资料	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+剧情段编号	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+排纲笔记	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+快速预览	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+深度拆解	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+最终状态	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+状态修订	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+角色状态	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+读者已知	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+作者真相	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+跨批状态	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+时间线	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+世界观	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+文风	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+题材定位	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+对标书名	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+对标登记	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+主对标书	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+三维节奏	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+谷值	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+信息变化	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+状态变化	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+触发事件	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+关键行动	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+局面结果	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+开局入局	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+引用强度	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+连环反击	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+免费升级	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+强推断	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+旧追踪存档	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+逐章记录	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+散落情节	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+故事线	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+概要	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+细节	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+已埋	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+已回收	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+已过期	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+未埋	Token schema/nhãn trường/giá trị hợp đồng dữ liệu trong file người dùng hoặc template (giữ nguyên, đồng bộ ở B3).
+网文写作工具集（OpenClaw）	Marker tiêu đề AGENTS của host loại trừ (OpenClaw), được story-setup trích dẫn để nhận diện dự án cũ.
+网文写作工具集（Reasonix）	Marker tiêu đề AGENTS của host loại trừ (Reasonix), được story-setup trích dẫn để nhận diện dự án cũ.
+网文写作工具集（通用 Agent / Web AI）	Marker tiêu đề AGENTS của host loại trừ (generic), được story-setup trích dẫn để nhận diện dự án cũ.
+网文写作工具集	Marker tiêu đề công cụ oh-story trong file chỉ dẫn cũ (nhận diện di trú song ngữ).
+审查+去AI味	Nhãn nhiệm vụ hợp đồng giữa deslop/review và narrative-writer (giữ token).
+去AI味	Token nhiệm vụ khử mùi trong marker/nhãn hợp đồng.
+去味:跳过	Marker bỏ qua khử mùi trong chính văn người dùng <!-- 去味:跳过 --> (schema).
+输入-{RAW|REUSE}-{起章}-{止章}.md	Mẫu tên file đầu vào phân tích là hợp đồng đặt tên bất biến.
+输入-RAW-	Thành phần tên file _analysis_cache/输入-RAW-*.md là hợp đồng đường dẫn.
+输入-REUSE-	Thành phần tên file _analysis_cache/输入-REUSE-*.md là hợp đồng đường dẫn.
+苏感	Thuật ngữ phong cách CP trong heading kiểm tra nữ tần (tên hạng mục).
+现言	Tên hạng mục thể loại trong heading kiểm tra (van ngôn hiện đại).
+古言	Tên hạng mục thể loại trong heading kiểm tra (cổ ngôn).
+宠溺	Từ mẫu hợp lệ trong kiểm tra nhân vật nữ tần (ví dụ từ vựng).
+陆砚深/周砚深/周砚礼/沈砚/林砚/林知微/温知微/林晚/林婉清/苏婉清/苏晚晴/顾沉舟/陆沉舟/周明远/陈默/苏晚	Danh sách tên nhân vật mẫu tần suất cao AI dùng làm ví dụ cấm mặc định trong character-designer.

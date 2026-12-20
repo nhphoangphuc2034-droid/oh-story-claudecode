@@ -5,7 +5,7 @@ Phạm vi bảng: toàn bộ file `.md` upstream tại mốc trên, lọc bằng
 
 Quy tắc tier: `runtime` là mặc định cho file .md thuộc tập quét của `scripts/check-vi-cjk.py` (gồm cả 8 file `skills/story-setup/references/deploy-*.md` — deploy-opencode.md và 7 file deploy cho các host khác đều nằm trong tier runtime/tập quét vì không thuộc 6 thư mục host bị loại trừ); `historical-CHANGELOG` cho CHANGELOG.md; `historical-demo` cho demo/**; `historical-notes` cho .agents/notes/**; `kept-EN` cho *_EN.md ngoài demo; `excluded-host` chỉ cho 6 thư mục skills/story-setup/references/{codex,generic,openclaw,reasonix,zcode,antigravity}/ và ngoại lệ .clawhub/README.md (không có tier trong spec, 0 Hán, giữ nguyên kept-original).
 
-Trạng thái: `translated` chỉ áp dụng cho README.md và AGENTS.md đã dịch ở B1; file runtime còn lại là `pending`; historical/EN/excluded-host là `kept-original`.
+Trạng thái: `translated` áp dụng cho README.md và AGENTS.md đã dịch ở B1, cùng 14 SKILL.md + 7 agent templates + deploy-opencode.md đã dịch ở B2 (literal Hán còn lại trong các file này thuộc allowlist path/schema/platform/genre-filename và mẫu trong fence, phân loại ở handover B2); file runtime còn lại là `pending`; historical/EN/excluded-host là `kept-original`.
 
 | upstream_path | fork_path | tier | trạng thái |
 |---|---|---|---|
@@ -307,16 +307,16 @@ Trạng thái: `translated` chỉ áp dụng cho README.md và AGENTS.md đã d�
 | docs/web-novel-outline-template.md | docs/web-novel-outline-template.md | runtime | pending |
 | scripts/README.md | scripts/README.md | runtime | pending |
 | scripts/bench/README.md | scripts/bench/README.md | runtime | pending |
-| skills/browser-cdp/SKILL.md | skills/browser-cdp/SKILL.md | runtime | pending |
-| skills/story-cover/SKILL.md | skills/story-cover/SKILL.md | runtime | pending |
+| skills/browser-cdp/SKILL.md | skills/browser-cdp/SKILL.md | runtime | translated |
+| skills/story-cover/SKILL.md | skills/story-cover/SKILL.md | runtime | translated |
 | skills/story-cover/references/api-fallback.md | skills/story-cover/references/api-fallback.md | runtime | pending |
 | skills/story-cover/references/cover-styles.md | skills/story-cover/references/cover-styles.md | runtime | pending |
-| skills/story-deslop/SKILL.md | skills/story-deslop/SKILL.md | runtime | pending |
+| skills/story-deslop/SKILL.md | skills/story-deslop/SKILL.md | runtime | translated |
 | skills/story-deslop/references/banned-words.md | skills/story-deslop/references/banned-words.md | runtime | pending |
 | skills/story-deslop/references/deslop-guide.md | skills/story-deslop/references/deslop-guide.md | runtime | pending |
 | skills/story-deslop/references/short-deslop.md | skills/story-deslop/references/short-deslop.md | runtime | pending |
 | skills/story-deslop/references/style-resolution.md | skills/story-deslop/references/style-resolution.md | runtime | pending |
-| skills/story-import/SKILL.md | skills/story-import/SKILL.md | runtime | pending |
+| skills/story-import/SKILL.md | skills/story-import/SKILL.md | runtime | translated |
 | skills/story-import/references/deep-analysis.md | skills/story-import/references/deep-analysis.md | runtime | pending |
 | skills/story-import/references/import-report.md | skills/story-import/references/import-report.md | runtime | pending |
 | skills/story-import/references/import-tracking.md | skills/story-import/references/import-tracking.md | runtime | pending |
@@ -324,7 +324,7 @@ Trạng thái: `translated` chỉ áp dụng cho README.md và AGENTS.md đã d�
 | skills/story-import/references/outline-reverse.md | skills/story-import/references/outline-reverse.md | runtime | pending |
 | skills/story-import/references/structure-mapping-long.md | skills/story-import/references/structure-mapping-long.md | runtime | pending |
 | skills/story-import/references/structure-mapping-short.md | skills/story-import/references/structure-mapping-short.md | runtime | pending |
-| skills/story-long-analyze/SKILL.md | skills/story-long-analyze/SKILL.md | runtime | pending |
+| skills/story-long-analyze/SKILL.md | skills/story-long-analyze/SKILL.md | runtime | translated |
 | skills/story-long-analyze/references/author-facing.md | skills/story-long-analyze/references/author-facing.md | runtime | pending |
 | skills/story-long-analyze/references/pipeline-ops.md | skills/story-long-analyze/references/pipeline-ops.md | runtime | pending |
 | skills/story-long-analyze/references/stage1-golden-chapters.md | skills/story-long-analyze/references/stage1-golden-chapters.md | runtime | pending |
@@ -334,7 +334,7 @@ Trạng thái: `translated` chỉ áp dụng cho README.md và AGENTS.md đã d�
 | skills/story-long-analyze/references/stage5-report.md | skills/story-long-analyze/references/stage5-report.md | runtime | pending |
 | skills/story-long-analyze/references/style-profile-generator.md | skills/story-long-analyze/references/style-profile-generator.md | runtime | pending |
 | skills/story-long-analyze/references/synthesis-inputs.md | skills/story-long-analyze/references/synthesis-inputs.md | runtime | pending |
-| skills/story-long-scan/SKILL.md | skills/story-long-scan/SKILL.md | runtime | pending |
+| skills/story-long-scan/SKILL.md | skills/story-long-scan/SKILL.md | runtime | translated |
 | skills/story-long-scan/references/genre-trends.md | skills/story-long-scan/references/genre-trends.md | runtime | pending |
 | skills/story-long-scan/references/platform-ciweimao.md | skills/story-long-scan/references/platform-ciweimao.md | runtime | pending |
 | skills/story-long-scan/references/platform-fanqie.md | skills/story-long-scan/references/platform-fanqie.md | runtime | pending |
@@ -342,7 +342,7 @@ Trạng thái: `translated` chỉ áp dụng cho README.md và AGENTS.md đã d�
 | skills/story-long-scan/references/platform-qidian.md | skills/story-long-scan/references/platform-qidian.md | runtime | pending |
 | skills/story-long-scan/references/platform-qimao.md | skills/story-long-scan/references/platform-qimao.md | runtime | pending |
 | skills/story-long-scan/references/topic-decision.md | skills/story-long-scan/references/topic-decision.md | runtime | pending |
-| skills/story-long-write/SKILL.md | skills/story-long-write/SKILL.md | runtime | pending |
+| skills/story-long-write/SKILL.md | skills/story-long-write/SKILL.md | runtime | translated |
 | skills/story-long-write/references/agent-calls.md | skills/story-long-write/references/agent-calls.md | runtime | pending |
 | skills/story-long-write/references/author-memory.md | skills/story-long-write/references/author-memory.md | runtime | pending |
 | skills/story-long-write/references/benchmark-recall.md | skills/story-long-write/references/benchmark-recall.md | runtime | pending |
@@ -389,13 +389,13 @@ Trạng thái: `translated` chỉ áp dụng cho README.md và AGENTS.md đã d�
 | skills/story-long-write/references/genre-styles/都市高武异能.md | skills/story-long-write/references/genre-styles/都市高武异能.md | runtime | pending |
 | skills/story-long-write/references/genre-styles/青春校园甜宠.md | skills/story-long-write/references/genre-styles/青春校园甜宠.md | runtime | pending |
 | skills/story-long-write/references/tracking-protocol.md | skills/story-long-write/references/tracking-protocol.md | runtime | pending |
-| skills/story-publish/SKILL.md | skills/story-publish/SKILL.md | runtime | pending |
+| skills/story-publish/SKILL.md | skills/story-publish/SKILL.md | runtime | translated |
 | skills/story-publish/references/fanqie-content-tags.md | skills/story-publish/references/fanqie-content-tags.md | runtime | pending |
 | skills/story-publish/references/fanqie-reading-female.md | skills/story-publish/references/fanqie-reading-female.md | runtime | pending |
 | skills/story-publish/references/fanqie-reading-male.md | skills/story-publish/references/fanqie-reading-male.md | runtime | pending |
 | skills/story-publish/references/fanqie-short.md | skills/story-publish/references/fanqie-short.md | runtime | pending |
 | skills/story-publish/references/fanqie.md | skills/story-publish/references/fanqie.md | runtime | pending |
-| skills/story-review/SKILL.md | skills/story-review/SKILL.md | runtime | pending |
+| skills/story-review/SKILL.md | skills/story-review/SKILL.md | runtime | translated |
 | skills/story-review/references/agent-prompts.md | skills/story-review/references/agent-prompts.md | runtime | pending |
 | skills/story-review/references/batch-review.md | skills/story-review/references/batch-review.md | runtime | pending |
 | skills/story-review/references/quality-rubric.md | skills/story-review/references/quality-rubric.md | runtime | pending |
@@ -408,7 +408,7 @@ Trạng thái: `translated` chỉ áp dụng cho README.md và AGENTS.md đã d�
 | skills/story-review/references/short-deslop.md | skills/story-review/references/short-deslop.md | runtime | pending |
 | skills/story-review/references/solo.md | skills/story-review/references/solo.md | runtime | pending |
 | skills/story-review/references/style-resolution.md | skills/story-review/references/style-resolution.md | runtime | pending |
-| skills/story-setup/SKILL.md | skills/story-setup/SKILL.md | runtime | pending |
+| skills/story-setup/SKILL.md | skills/story-setup/SKILL.md | runtime | translated |
 | skills/story-setup/UPGRADING.md | skills/story-setup/UPGRADING.md | runtime | pending |
 | skills/story-setup/references/agent-references/agent-quality.md | skills/story-setup/references/agent-references/agent-quality.md | runtime | pending |
 | skills/story-setup/references/agent-references/agent-reference-profiles.md | skills/story-setup/references/agent-references/agent-reference-profiles.md | runtime | pending |
@@ -469,17 +469,17 @@ Trạng thái: `translated` chỉ áp dụng cho README.md và AGENTS.md đã d�
 | skills/story-setup/references/deploy-codex.md | skills/story-setup/references/deploy-codex.md | runtime | pending |
 | skills/story-setup/references/deploy-generic.md | skills/story-setup/references/deploy-generic.md | runtime | pending |
 | skills/story-setup/references/deploy-openclaw.md | skills/story-setup/references/deploy-openclaw.md | runtime | pending |
-| skills/story-setup/references/deploy-opencode.md | skills/story-setup/references/deploy-opencode.md | runtime | pending |
+| skills/story-setup/references/deploy-opencode.md | skills/story-setup/references/deploy-opencode.md | runtime | translated |
 | skills/story-setup/references/deploy-reasonix.md | skills/story-setup/references/deploy-reasonix.md | runtime | pending |
 | skills/story-setup/references/deploy-zcode.md | skills/story-setup/references/deploy-zcode.md | runtime | pending |
 | skills/story-setup/references/diagnostics.md | skills/story-setup/references/diagnostics.md | runtime | pending |
-| skills/story-setup/references/templates/agents/chapter-extractor.md | skills/story-setup/references/templates/agents/chapter-extractor.md | runtime | pending |
-| skills/story-setup/references/templates/agents/character-designer.md | skills/story-setup/references/templates/agents/character-designer.md | runtime | pending |
-| skills/story-setup/references/templates/agents/consistency-checker.md | skills/story-setup/references/templates/agents/consistency-checker.md | runtime | pending |
-| skills/story-setup/references/templates/agents/narrative-writer.md | skills/story-setup/references/templates/agents/narrative-writer.md | runtime | pending |
-| skills/story-setup/references/templates/agents/story-architect.md | skills/story-setup/references/templates/agents/story-architect.md | runtime | pending |
-| skills/story-setup/references/templates/agents/story-explorer.md | skills/story-setup/references/templates/agents/story-explorer.md | runtime | pending |
-| skills/story-setup/references/templates/agents/story-researcher.md | skills/story-setup/references/templates/agents/story-researcher.md | runtime | pending |
+| skills/story-setup/references/templates/agents/chapter-extractor.md | skills/story-setup/references/templates/agents/chapter-extractor.md | runtime | translated |
+| skills/story-setup/references/templates/agents/character-designer.md | skills/story-setup/references/templates/agents/character-designer.md | runtime | translated |
+| skills/story-setup/references/templates/agents/consistency-checker.md | skills/story-setup/references/templates/agents/consistency-checker.md | runtime | translated |
+| skills/story-setup/references/templates/agents/narrative-writer.md | skills/story-setup/references/templates/agents/narrative-writer.md | runtime | translated |
+| skills/story-setup/references/templates/agents/story-architect.md | skills/story-setup/references/templates/agents/story-architect.md | runtime | translated |
+| skills/story-setup/references/templates/agents/story-explorer.md | skills/story-setup/references/templates/agents/story-explorer.md | runtime | translated |
+| skills/story-setup/references/templates/agents/story-researcher.md | skills/story-setup/references/templates/agents/story-researcher.md | runtime | translated |
 | skills/story-setup/references/templates/rules/story-consistency.md | skills/story-setup/references/templates/rules/story-consistency.md | runtime | pending |
 | skills/story-setup/references/templates/rules/story-format.md | skills/story-setup/references/templates/rules/story-format.md | runtime | pending |
 | skills/story-setup/references/templates/rules/story-narrative.md | skills/story-setup/references/templates/rules/story-narrative.md | runtime | pending |
@@ -505,7 +505,7 @@ Trạng thái: `translated` chỉ áp dụng cho README.md và AGENTS.md đã d�
 | skills/story-setup/references/zcode/commands/story-short-scan.md | skills/story-setup/references/zcode/commands/story-short-scan.md | excluded-host | kept-original |
 | skills/story-setup/references/zcode/commands/story-short-write.md | skills/story-setup/references/zcode/commands/story-short-write.md | excluded-host | kept-original |
 | skills/story-setup/references/zcode/commands/story.md | skills/story-setup/references/zcode/commands/story.md | excluded-host | kept-original |
-| skills/story-short-analyze/SKILL.md | skills/story-short-analyze/SKILL.md | runtime | pending |
+| skills/story-short-analyze/SKILL.md | skills/story-short-analyze/SKILL.md | runtime | translated |
 | skills/story-short-analyze/references/analysis-characters.md | skills/story-short-analyze/references/analysis-characters.md | runtime | pending |
 | skills/story-short-analyze/references/analysis-short-genres.md | skills/story-short-analyze/references/analysis-short-genres.md | runtime | pending |
 | skills/story-short-analyze/references/analysis-short-mechanics.md | skills/story-short-analyze/references/analysis-short-mechanics.md | runtime | pending |
@@ -514,13 +514,13 @@ Trạng thái: `translated` chỉ áp dụng cho README.md và AGENTS.md đã d�
 | skills/story-short-analyze/references/output-contract.md | skills/story-short-analyze/references/output-contract.md | runtime | pending |
 | skills/story-short-analyze/references/stage2-3-structure-emotion.md | skills/story-short-analyze/references/stage2-3-structure-emotion.md | runtime | pending |
 | skills/story-short-analyze/references/stage4-6-reversal-summary.md | skills/story-short-analyze/references/stage4-6-reversal-summary.md | runtime | pending |
-| skills/story-short-scan/SKILL.md | skills/story-short-scan/SKILL.md | runtime | pending |
+| skills/story-short-scan/SKILL.md | skills/story-short-scan/SKILL.md | runtime | translated |
 | skills/story-short-scan/references/manual-rank-input.md | skills/story-short-scan/references/manual-rank-input.md | runtime | pending |
 | skills/story-short-scan/references/platform-dianzhong.md | skills/story-short-scan/references/platform-dianzhong.md | runtime | pending |
 | skills/story-short-scan/references/platform-heiyan.md | skills/story-short-scan/references/platform-heiyan.md | runtime | pending |
 | skills/story-short-scan/references/real-market-data.md | skills/story-short-scan/references/real-market-data.md | runtime | pending |
 | skills/story-short-scan/references/topic-match.md | skills/story-short-scan/references/topic-match.md | runtime | pending |
-| skills/story-short-write/SKILL.md | skills/story-short-write/SKILL.md | runtime | pending |
+| skills/story-short-write/SKILL.md | skills/story-short-write/SKILL.md | runtime | translated |
 | skills/story-short-write/references/agent-calls.md | skills/story-short-write/references/agent-calls.md | runtime | pending |
 | skills/story-short-write/references/author-memory.md | skills/story-short-write/references/author-memory.md | runtime | pending |
 | skills/story-short-write/references/benchmark-recall.md | skills/story-short-write/references/benchmark-recall.md | runtime | pending |
@@ -548,7 +548,7 @@ Trạng thái: `translated` chỉ áp dụng cho README.md và AGENTS.md đã d�
 | skills/story-short-write/references/genre-styles/追妻火葬场.md | skills/story-short-write/references/genre-styles/追妻火葬场.md | runtime | pending |
 | skills/story-short-write/references/genre-styles/通用短篇.md | skills/story-short-write/references/genre-styles/通用短篇.md | runtime | pending |
 | skills/story-short-write/references/genre-styles/都市玄学奇幻.md | skills/story-short-write/references/genre-styles/都市玄学奇幻.md | runtime | pending |
-| skills/story/SKILL.md | skills/story/SKILL.md | runtime | pending |
+| skills/story/SKILL.md | skills/story/SKILL.md | runtime | translated |
 | skills/story/references/dashboard-and-update.md | skills/story/references/dashboard-and-update.md | runtime | pending |
 
 

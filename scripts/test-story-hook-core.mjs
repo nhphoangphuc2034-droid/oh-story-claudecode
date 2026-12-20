@@ -150,48 +150,48 @@ test("proseNetFindings covers hard signals, quotes, apostrophes, toxic rules, co
     assert.deepEqual(results[key], [], `expected ${key} to be silent`)
   }
 
-  assert.match(results.refuse[0], /^第2行 元信息泄漏（AI 自指）/)
-  assert.match(results.refuse_after_quote[0], /^第1行 元信息泄漏（AI 自指）/)
-  assert.match(results.refuse_before_quote[0], /^第1行 元信息泄漏（AI 自指）/)
-  assert.match(results.refuse_after_multiple_quotes[0], /^第1行 元信息泄漏（生成拒绝语）/)
-  assert.match(results.refuse_unclosed_quote[0], /^第1行 元信息泄漏（AI 自指）/)
-  assert.match(results.refuse_apostrophe_contractions[0], /^第1行 元信息泄漏（AI 自指）/)
-  assert.match(results.refuse_curly_apostrophe_contractions[0], /^第1行 元信息泄漏（AI 自指）/)
-  assert.match(results.refuse_mixed_curly_apostrophe_contractions[0], /^第1行 元信息泄漏（AI 自指）/)
-  assert.match(results.refuse_unclosed_apostrophe[0], /^第1行 元信息泄漏（AI 自指）/)
-  assert.match(results.ai_selfref_model[0], /^第2行 元信息泄漏（AI 自指）/)
-  assert.match(results.ai_selfref_assistant[0], /^第2行 元信息泄漏（AI 自指）/)
-  assert.match(results.english_ai[0], /^第2行 元信息泄漏（英文 AI 腔）/)
-  assert.match(results.engword[0], /^第2行 工程词泄漏/)
-  assert.match(results.placeholder[0], /^第2行 占位符/)
-  assert.match(results.repeat[0], /^第2行 紧邻复读/)
-  assert.match(results.repeat_eight[0], /^第2行 紧邻复读/)
-  assert.match(results.repeat_astral_eight[0], /^第2行 紧邻复读/)
-  assert.match(results.truncate[0], /^第2行 疑似截断/)
-  assert.match(results.truncate_astral[0], /^第2行 疑似截断/)
+  assert.match(results.refuse[0], /^Dòng 2 rò rỉ meta-thông tin \(AI tự chỉ\)/)
+  assert.match(results.refuse_after_quote[0], /^Dòng 1 rò rỉ meta-thông tin \(AI tự chỉ\)/)
+  assert.match(results.refuse_before_quote[0], /^Dòng 1 rò rỉ meta-thông tin \(AI tự chỉ\)/)
+  assert.match(results.refuse_after_multiple_quotes[0], /^Dòng 1 rò rỉ meta-thông tin \(câu từ chối sinh văn bản\)/)
+  assert.match(results.refuse_unclosed_quote[0], /^Dòng 1 rò rỉ meta-thông tin \(AI tự chỉ\)/)
+  assert.match(results.refuse_apostrophe_contractions[0], /^Dòng 1 rò rỉ meta-thông tin \(AI tự chỉ\)/)
+  assert.match(results.refuse_curly_apostrophe_contractions[0], /^Dòng 1 rò rỉ meta-thông tin \(AI tự chỉ\)/)
+  assert.match(results.refuse_mixed_curly_apostrophe_contractions[0], /^Dòng 1 rò rỉ meta-thông tin \(AI tự chỉ\)/)
+  assert.match(results.refuse_unclosed_apostrophe[0], /^Dòng 1 rò rỉ meta-thông tin \(AI tự chỉ\)/)
+  assert.match(results.ai_selfref_model[0], /^Dòng 2 rò rỉ meta-thông tin \(AI tự chỉ\)/)
+  assert.match(results.ai_selfref_assistant[0], /^Dòng 2 rò rỉ meta-thông tin \(AI tự chỉ\)/)
+  assert.match(results.english_ai[0], /^Dòng 2 rò rỉ meta-thông tin \(giọng AI tiếng Anh\)/)
+  assert.match(results.engword[0], /^Dòng 2 rò rỉ từ kỹ thuật nội bộ/)
+  assert.match(results.placeholder[0], /^Dòng 2 chỗ giữ chỗ/)
+  assert.match(results.repeat[0], /^Dòng 2 lặp liền kề/)
+  assert.match(results.repeat_eight[0], /^Dòng 2 lặp liền kề/)
+  assert.match(results.repeat_astral_eight[0], /^Dòng 2 lặp liền kề/)
+  assert.match(results.truncate[0], /^Dòng 2 nghi bị cắt/)
+  assert.match(results.truncate_astral[0], /^Dòng 2 nghi bị cắt/)
   assert.ok(!results.truncate_astral[0].includes("\uFFFD"), "astral slice must not split surrogate pairs")
 
-  assert.match(results.toxic_voice[0], /^第2行 毒句式\[voice-contrast\]/)
-  assert.match(results.toxic_negation[0], /^第1行 毒句式\[negation-parade\]/)
-  assert.match(results.toxic_reverse_notis[0], /^第1行 毒句式\[reverse-not-is\]/)
-  assert.match(results.toxic_forward_notis[0], /^第1行 毒句式\[not-is-comparison\]/)
-  assert.match(results.toxic_trailer[0], /^第2行 毒句式\[trailer-ending\]/)
-  assert.match(results.toxic_trailer_summary[0], /^第2行 毒句式\[trailer-summary\]/)
-  assert.match(results.toxic_trailer_summary_fate[0], /^第2行 毒句式\[trailer-summary\]/)
-  assert.match(results.toxic_trailer_summary_sozhe[0], /^第2行 毒句式\[trailer-summary\]/)
-  assert.match(results.toxic_trailer_summary_new_chapter[0], /^第2行 毒句式\[trailer-summary\]/)
-  assert.match(results.toxic_trailer_summary_fate_gear[0], /^第2行 毒句式\[trailer-summary\]/)
-  assert.match(results.toxic_trailer_shubuzhi[0], /^第2行 毒句式\[trailer-ending\]/)
-  assert.match(results.toxic_trailer_imminent[0], /^第2行 毒句式\[trailer-ending\]/)
-  assert.match(results.toxic_trailer_pressing[0], /^第2行 毒句式\[trailer-ending\]/)
-  assert.equal(results.toxic_trailer_alternatives.filter((l) => l.includes("毒句式[trailer-ending]")).length, 10)
-  assert.equal(results.toxic_trailer_alternatives.filter((l) => l.includes("毒句式[trailer-summary]")).length, 8)
-  assert.ok(results.toxic_exempt_bare_blocked.some((l) => l.includes("毒句式")))
-  assert.match(results.toxic_exempt_other_nets[0], /^第4行 工程词泄漏/)
-  assert.ok(!results.toxic_exempt_other_nets.some((l) => l.includes("毒句式")))
-  assert.match(results.toxic_comment_inline[0], /^第1行 毒句式\[voice-contrast\]/)
-  assert.match(results.toxic_comment_unclosed[0], /^第3行 毒句式\[voice-contrast\]/)
-  assert.match(results.toxic_comment_unclosed_after_closed[0], /^第4行 毒句式\[voice-contrast\]/)
+  assert.match(results.toxic_voice[0], /^Dòng 2 câu độc kiểu \[voice-contrast\]/)
+  assert.match(results.toxic_negation[0], /^Dòng 1 câu độc kiểu \[negation-parade\]/)
+  assert.match(results.toxic_reverse_notis[0], /^Dòng 1 câu độc kiểu \[reverse-not-is\]/)
+  assert.match(results.toxic_forward_notis[0], /^Dòng 1 câu độc kiểu \[not-is-comparison\]/)
+  assert.match(results.toxic_trailer[0], /^Dòng 2 câu độc kiểu \[trailer-ending\]/)
+  assert.match(results.toxic_trailer_summary[0], /^Dòng 2 câu độc kiểu \[trailer-summary\]/)
+  assert.match(results.toxic_trailer_summary_fate[0], /^Dòng 2 câu độc kiểu \[trailer-summary\]/)
+  assert.match(results.toxic_trailer_summary_sozhe[0], /^Dòng 2 câu độc kiểu \[trailer-summary\]/)
+  assert.match(results.toxic_trailer_summary_new_chapter[0], /^Dòng 2 câu độc kiểu \[trailer-summary\]/)
+  assert.match(results.toxic_trailer_summary_fate_gear[0], /^Dòng 2 câu độc kiểu \[trailer-summary\]/)
+  assert.match(results.toxic_trailer_shubuzhi[0], /^Dòng 2 câu độc kiểu \[trailer-ending\]/)
+  assert.match(results.toxic_trailer_imminent[0], /^Dòng 2 câu độc kiểu \[trailer-ending\]/)
+  assert.match(results.toxic_trailer_pressing[0], /^Dòng 2 câu độc kiểu \[trailer-ending\]/)
+  assert.equal(results.toxic_trailer_alternatives.filter((l) => l.includes("câu độc kiểu [trailer-ending]")).length, 10)
+  assert.equal(results.toxic_trailer_alternatives.filter((l) => l.includes("câu độc kiểu [trailer-summary]")).length, 8)
+  assert.ok(results.toxic_exempt_bare_blocked.some((l) => l.includes("câu độc kiểu")))
+  assert.match(results.toxic_exempt_other_nets[0], /^Dòng 4 rò rỉ từ kỹ thuật nội bộ/)
+  assert.ok(!results.toxic_exempt_other_nets.some((l) => l.includes("câu độc kiểu")))
+  assert.match(results.toxic_comment_inline[0], /^Dòng 1 câu độc kiểu \[voice-contrast\]/)
+  assert.match(results.toxic_comment_unclosed[0], /^Dòng 3 câu độc kiểu \[voice-contrast\]/)
+  assert.match(results.toxic_comment_unclosed_after_closed[0], /^Dòng 4 câu độc kiểu \[voice-contrast\]/)
 
   // HTML comment masking matches check-ai-patterns.js on every comment fixture
   const tmp = mkTmp("hook-core-comments-")
@@ -475,7 +475,7 @@ test("cross-file parity with check-ai-patterns.js across all 7 toxic prose rules
       const hookFindings = core.proseNetFindings(spec.text)
       const hookRules = new Set()
       for (const line of hookFindings) {
-        const m = line.match(/毒句式\[([a-z-]+)\]/)
+        const m = line.match(/câu độc kiểu \[([a-z-]+)\]/)
         if (m) hookRules.add(m[1])
       }
       const detRules = detByKey[key]
@@ -518,19 +518,19 @@ test("CURRENT_AGENTS_VERSION, readSentinel, and agentsVersionNotice match curren
     // Stale version -> warns with custom setupCommand
     write(path.join(root, ".story-deployed"), `agents_version: ${contract.agents_version - 1}\ntarget_cli: codex\n`)
     const staleNotice = core.agentsVersionNotice(root, { setupCommand: "$story-setup" })
-    assert.match(staleNotice, new RegExp(`agents_version=${contract.agents_version - 1} 低于 v${contract.agents_version}`))
-    assert.match(staleNotice, /重新运行 \$story-setup/)
+    assert.match(staleNotice, new RegExp(`agents_version=${contract.agents_version - 1} thấp hơn v${contract.agents_version}`))
+    assert.match(staleNotice, /Hãy chạy lại \$story-setup/)
 
     // Future version -> downgrade warning
     write(path.join(root, ".story-deployed"), `agents_version: ${contract.agents_version + 1}\ntarget_cli: codex\n`)
     const futureNotice = core.agentsVersionNotice(root, { setupCommand: "$story-setup" })
-    assert.match(futureNotice, new RegExp(`高于本 hook 支持的 v${contract.agents_version}`))
-    assert.match(futureNotice, /不要降级覆盖/)
+    assert.match(futureNotice, new RegExp(`cao hơn v${contract.agents_version} mà hook này hỗ trợ`))
+    assert.match(futureNotice, /Đừng hạ cấp ghi đè/)
 
     // Missing or non-numeric agents_version -> warns
     write(path.join(root, ".story-deployed"), "agents_version: abc\ntarget_cli: zcode\n")
     const badNotice = core.agentsVersionNotice(root, { setupCommand: "$story-setup" })
-    assert.match(badNotice, /缺少数字 agents_version/)
+    assert.match(badNotice, /thiếu agents_version dạng số/)
     assert.match(badNotice, /\$story-setup/)
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
@@ -655,9 +655,9 @@ test("stagedMarkdownWarnings narrows character sheets and passes windowsHide: tr
     const freshCore = require(CORE_PATH)
     const out = freshCore.stagedMarkdownWarnings(repo)
 
-    assert.match(out, /正文硬编码角色属性，应引用设定文件/)
-    assert.match(out, /反派\.md: 设定文件缺少 name\/名字 必填字段。/)
-    assert.match(out, /设定\/角色\/新人\.md: 设定文件缺少 name\/名字 必填字段。/)
+    assert.match(out, /Chính văn hard-code thuộc tính nhân vật, nên dẫn chiếu file thiết lập/)
+    assert.match(out, /反派\.md: File thiết lập thiếu trường bắt buộc name\/名字\./)
+    assert.match(out, /设定\/角色\/新人\.md: File thiết lập thiếu trường bắt buộc name\/名字\./)
     assert.ok(!out.includes("主角.md"))
     assert.ok(!out.includes("配角.md"))
     assert.ok(!out.includes("关系.md"))
@@ -694,8 +694,8 @@ test("proseBlockReason, outlineIsEmpty, debt gate, trackingCheckpointIssue, and 
     assert.equal(core.proseBlockReason(root, path.join(rangeBook, "正文/第003章_转.md")), null)
     assert.equal(core.proseBlockReason(root, path.join(rangeBook, "正文/第005章_合.md")), null)
     assert.equal(core.proseBlockReason(root, path.join(rangeBook, "正文/第007章_承.md")), null)
-    assert.match(core.proseBlockReason(root, path.join(rangeBook, "正文/第009章_空.md")), /细纲_第009~010章\.md）是空的/)
-    assert.match(core.proseBlockReason(root, path.join(rangeBook, "正文/第011章_越界.md")), /缺少细纲/)
+    assert.match(core.proseBlockReason(root, path.join(rangeBook, "正文/第009章_空.md")), /细纲_第009~010章\.md\) đang trống/)
+    assert.match(core.proseBlockReason(root, path.join(rangeBook, "正文/第011章_越界.md")), /thiếu đại cương chi tiết/g)
 
     write(path.join(root, "short/设定.md"), "")
     write(path.join(root, "short2/其他.md"), "")
@@ -704,13 +704,13 @@ test("proseBlockReason, outlineIsEmpty, debt gate, trackingCheckpointIssue, and 
 
     // Bare project without scaffolding fails closed
     fs.mkdirSync(path.join(root, "bare/正文"), { recursive: true })
-    assert.match(core.proseBlockReason(root, path.join(root, "bare/正文/第1章_起.md")), /缺少细纲/)
+    assert.match(core.proseBlockReason(root, path.join(root, "bare/正文/第1章_起.md")), /thiếu đại cương chi tiết/g)
 
     // Unexpanded shell variables fail closed with explicit message
     const varReason = core.proseBlockReason(root, path.join(root, "$PROJ/正文/第001章_x.md"))
-    assert.match(varReason, /未展开的 shell 变量/)
-    assert.ok(!varReason.includes("缺少细纲"))
-    assert.match(core.proseBlockReason(root, path.join(root, "$(pwd)/book/正文/第001章_y.md")), /未展开的 shell 变量/)
+    assert.match(varReason, /biến shell chưa triển khai/)
+    assert.ok(!varReason.includes("thiếu đại cương chi tiết"))
+    assert.match(core.proseBlockReason(root, path.join(root, "$(pwd)/book/正文/第001章_y.md")), /biến shell chưa triển khai/)
 
     // Prior-chapter toxic prose: softened from hard block to non-blocking pre-write advisory warning
     const debtCases = [
@@ -731,8 +731,8 @@ test("proseBlockReason, outlineIsEmpty, debt gate, trackingCheckpointIssue, and 
       const warnings = core.prosePreWriteWarnings(root, target)
       assert.equal(warnings.length > 0, shouldWarn, name)
       if (shouldWarn) {
-        assert.match(warnings.join("\n"), /写前复核提醒.*疑似 AI 毒句式/)
-        assert.match(core.formatPreWriteAdvisory(warnings), /写正文前软门禁提醒/)
+        assert.match(warnings.join("\n"), /Nhắc rà soát trước khi viết.*nghi là câu độc kiểu AI/)
+        assert.match(core.formatPreWriteAdvisory(warnings), /Nhắc cổng mềm trước khi viết chính văn/)
       }
     }
 
@@ -744,7 +744,7 @@ test("proseBlockReason, outlineIsEmpty, debt gate, trackingCheckpointIssue, and 
     assert.equal(core.proseBlockReason(root, path.join(many, "正文/第2章_新.md")), null)
     assert.match(
       core.prosePreWriteWarnings(root, path.join(many, "正文/第2章_新.md")).join("\n"),
-      /另有 2 处，完整检查：node <story-long-write>\/scripts\/storyctl\.js chapter check --project <书目录> --chapter 1/
+      /còn 2 chỗ nữa, Kiểm tra toàn bộ: node <story-long-write>\/scripts\/storyctl\.js chapter check --project <书目录> --chapter 1/
     )
 
     // Empty outline boundary: 29 vs 30 chars, BOM+CRLF, dup, heading content, non-UTF8 GBK
@@ -766,37 +766,37 @@ test("proseBlockReason, outlineIsEmpty, debt gate, trackingCheckpointIssue, and 
       writeCleanState(b, 0)
       const reason = core.proseBlockReason(root, path.join(b, "正文/第001章_a.md"))
       assert.equal(Boolean(reason), shouldBlock, name)
-      if (shouldBlock) assert.match(reason, /细纲_第001章\.md）是空的/)
+      if (shouldBlock) assert.match(reason, /细纲_第001章\.md\) đang trống/)
     }
 
     // Tracking checkpoint matrix: 100% deterministic integrity issues stay HARD; manual 上下文.md mismatch & chapter jump are SOFT
     const cp = path.join(root, "cp")
     fs.mkdirSync(path.join(cp, "missing/追踪"), { recursive: true })
-    assert.match(core.trackingCheckpointIssue(path.join(cp, "missing"), true, null), /_tracking-state\.json 缺失/)
+    assert.match(core.trackingCheckpointIssue(path.join(cp, "missing"), true, null), /Thiếu 追踪\/_tracking-state\.json/)
     write(path.join(cp, "malformed/追踪/_tracking-state.json"), "{not-json\n")
     write(path.join(cp, "malformed/追踪/上下文.md"), "> 状态修订：0\n")
-    assert.match(core.trackingCheckpointIssue(path.join(cp, "malformed"), true, null), /无法解析/)
+    assert.match(core.trackingCheckpointIssue(path.join(cp, "malformed"), true, null), /Không phân tích được/)
     write(path.join(cp, "old/追踪/_tracking-state.json"), JSON.stringify({ schema_version: 3, state_revision: 0, last_committed_chapter: 7 }))
     write(path.join(cp, "old/追踪/上下文.md"), "> 状态修订：0\n")
     assert.match(core.trackingCheckpointIssue(path.join(cp, "old"), true, null), /schema_version=4/)
     write(path.join(cp, "badrev/追踪/_tracking-state.json"), JSON.stringify({ schema_version: 4, last_committed_chapter: 7 }))
-    assert.match(core.trackingCheckpointIssue(path.join(cp, "badrev"), true, null), /缺少整数 state_revision/)
+    assert.match(core.trackingCheckpointIssue(path.join(cp, "badrev"), true, null), /thiếu state_revision dạng số nguyên/)
     write(path.join(cp, "badlast/追踪/_tracking-state.json"), JSON.stringify({ schema_version: 4, state_revision: 0 }))
-    assert.match(core.trackingCheckpointIssue(path.join(cp, "badlast"), true, 7), /缺少整数 last_committed_chapter/)
+    assert.match(core.trackingCheckpointIssue(path.join(cp, "badlast"), true, 7), /thiếu last_committed_chapter dạng số nguyên/)
 
     writeCleanState(path.join(cp, "mismatch"), 7, 1, 0)
     write(path.join(cp, "mismatch/大纲/细纲_第8章.md"), filled)
     assert.equal(core.trackingCheckpointIssue(path.join(cp, "mismatch"), true, null), null)
     assert.equal(core.proseBlockReason(root, path.join(cp, "mismatch/正文/第8章_新.md")), null)
-    assert.match(core.inspectTrackingCheckpoint(path.join(cp, "mismatch"), true, null).warnings.join("\n"), /状态修订.*mode=revision 事务/)
+    assert.match(core.inspectTrackingCheckpoint(path.join(cp, "mismatch"), true, null).warnings.join("\n"), /Nhãn 状态修订.*mode=revision/)
     assert.match(core.prosePreWriteWarnings(root, path.join(cp, "mismatch/正文/第8章_新.md")).join("\n"), /状态修订/)
 
     writeCleanState(path.join(cp, "behind"), 6, 0, 0)
     write(path.join(cp, "behind/大纲/细纲_第8章.md"), filled)
     assert.equal(core.trackingCheckpointIssue(path.join(cp, "behind"), true, 7), null)
     assert.equal(core.proseBlockReason(root, path.join(cp, "behind/正文/第8章_跳章.md")), null)
-    assert.match(core.inspectTrackingCheckpoint(path.join(cp, "behind"), true, 7).warnings.join("\n"), /有意跳章起草/)
-    assert.match(core.prosePreWriteWarnings(root, path.join(cp, "behind/正文/第8章_跳章.md")).join("\n"), /有意跳章起草/)
+    assert.match(core.inspectTrackingCheckpoint(path.join(cp, "behind"), true, 7).warnings.join("\n"), /cố ý nhảy chương khởi thảo/)
+    assert.match(core.prosePreWriteWarnings(root, path.join(cp, "behind/正文/第8章_跳章.md")).join("\n"), /cố ý nhảy chương khởi thảo/)
 
     writeCleanState(path.join(cp, "valid"), 7, 0, 0)
     assert.equal(core.trackingCheckpointIssue(path.join(cp, "valid"), true, 7), null)
@@ -825,15 +825,15 @@ test("proseBlockReason, outlineIsEmpty, debt gate, trackingCheckpointIssue, and 
     write(path.join(hot, "book/正文/第001章_开端.md"), "# 第1章 开端\n正文。\n")
     writeCleanState(path.join(hot, "book"), 1, 0, 0)
     write(path.join(hot, "book/追踪/上下文.md"), "> 状态修订：0\n" + "状态".repeat(7000))
-    assert.ok(core.continuityFindings(hot).some((m) => m.includes("超出续写状态卡预算 12288 字节")))
+    assert.ok(core.continuityFindings(hot).some((m) => m.includes("vượt ngân sách thẻ trạng thái nối viết 12288 byte")))
 
     // toxicRescanHint
     assert.equal(
       core.toxicRescanHint("/p/书/正文/第012章_夜路.md"),
-      "完整检查：node <story-long-write>/scripts/storyctl.js chapter check --project <书目录> --chapter 12"
+      "Kiểm tra toàn bộ: node <story-long-write>/scripts/storyctl.js chapter check --project <书目录> --chapter 12"
     )
     for (const sample of ["/p/书/正文.md", "/p/书/草稿/第3章.md", ""]) {
-      assert.equal(core.toxicRescanHint(sample), "完整扫描：node <skill>/scripts/check-ai-patterns.js --check <正文文件>")
+      assert.equal(core.toxicRescanHint(sample), "Quét toàn bộ: node <skill>/scripts/check-ai-patterns.js --check <正文文件>")
     }
 
     // Short-story 正文.md mode: relaxed not-is threshold, trailer-ending skipped <6000 chars,
@@ -863,8 +863,8 @@ test("proseBlockReason, outlineIsEmpty, debt gate, trackingCheckpointIssue, and 
     const sixNotIs = `${fiveNotIs}\n我不是求和，而是来清算。`
     write(shortFile, `# 试写\n\n${pad}\n${sixNotIs}\n她关上了门。\n`)
     const shortStyleWarn = core.proseAfterWrite(root, shortFile)
-    assert.match(shortStyleWarn, /短篇风格复核提醒（非阻断）/)
-    assert.match(shortStyleWarn, /短篇软提醒，非阻断/)
+    assert.match(shortStyleWarn, /【Nhắc rà soát văn phong truyện ngắn \(không chặn\)】/)
+    assert.match(shortStyleWarn, /nhắc mềm truyện ngắn, không chặn/)
     assert.ok(!shortStyleWarn.includes("本章须清零后再继续"), "short mode must not use blocking phrasing")
     assert.match(shortStyleWarn, /check-ai-patterns\.js --check <正文文件>/)
     assert.equal(core.hasHardProseFindings(root, shortFile), false)
@@ -891,7 +891,7 @@ test("proseBlockReason, outlineIsEmpty, debt gate, trackingCheckpointIssue, and 
     // Hard degeneration in short 正文.md still triggers hard warning & hasHardProseFindings === true
     write(shortFile, `# 成稿\n\n${pad}\n她冲过去一把扯住`)
     assert.equal(core.hasHardProseFindings(root, shortFile), true)
-    assert.match(core.proseAfterWrite(root, shortFile), /【退化\/工程词\/毒句式】[\s\S]*疑似截断/)
+    assert.match(core.proseAfterWrite(root, shortFile), /【Thoái hoá\/từ kỹ thuật\/câu độc】[\s\S]*nghi bị cắt/)
 
     // Long-form chapter uses soft-gate aligned phrasing (no stale 本章须清零后再继续) for 3 not-is hits & trailer-ending
     const longChapter = path.join(shortBook, "正文/第001章_长篇对照.md")
@@ -900,7 +900,7 @@ test("proseBlockReason, outlineIsEmpty, debt gate, trackingCheckpointIssue, and 
       `# 第1章\n\n${pad}\n他不是心软，而是怕曝光。\n那不是巧合，而是设局。\n她不是不懂，而是装傻。\n她关上了门。\n`
     )
     const longWarn = core.proseAfterWrite(root, longChapter)
-    assert.match(longWarn, /风格软门禁复核提醒（非阻断）/)
+    assert.match(longWarn, /Nhắc rà soát cổng mềm văn phong \(không chặn\)/)
     assert.ok(!longWarn.includes("本章须清零后再继续"), "long mode must use soft-gate aligned wording")
 
     // Long-mode trailer-ending parity: `[他她它]们?不知道的是` must be caught by story_hook_core.js too
@@ -1017,7 +1017,7 @@ test("detectStoryGaps foreshadowing, gaps, incomplete analyses, and protocol/sto
       const sub = path.join(root, label)
       fs.mkdirSync(sub, { recursive: true })
       setupBook(`${label}/book`, row)
-      assert.match(core.detectStoryGaps(sub), /检测到过期或异常的伏笔条目/, label)
+      assert.match(core.detectStoryGaps(sub), /phát hiện mục mối gieo trước quá hạn hoặc bất thường/, label)
     }
 
     // Chapters > 10 & settings < 3 + incomplete vs completed _progress.md
@@ -1027,8 +1027,8 @@ test("detectStoryGaps foreshadowing, gaps, incomplete analyses, and protocol/sto
     write(path.join(gaps, "拆文库/pending/_progress.md"), "# 进度\n- 最终状态：paused_after_stage1\n")
     write(path.join(gaps, "拆文库/done/_progress.md"), "# 进度\n- 最终状态：completed\n")
     const out = core.detectStoryGaps(gaps)
-    assert.match(out, /正文 11 章，但设定文件只有 0 个/)
-    assert.match(out, /拆文未完成：拆文库\/pending\/_progress\.md/)
+    assert.match(out, /chính văn 11 chương, nhưng file thiết lập chỉ có 0 cái/)
+    assert.match(out, /Phân tích chưa hoàn thành: 拆文库\/pending\/_progress\.md/)
     assert.ok(!out.includes("拆文库/done/_progress.md"))
 
     // safeRelative canonicalizes alias roots (symlink on POSIX / 8.3 short path on Windows)
@@ -1081,7 +1081,7 @@ test("parity with check-degeneration.js on truncation, panels, tier-1 engineerin
       const fp = path.join(root, `${name}.md`)
       fs.writeFileSync(fp, content, "utf8")
       const findings = core.proseNetFindings(content)
-      const hookHard = findings.some((f) => !f.includes("毒句式"))
+      const hookHard = findings.some((f) => !f.includes("câu độc kiểu"))
       const run = spawnSync(process.execPath, [degenScript, "--check", "--fail-on=blocking", fp], {
         encoding: "utf8",
       })
@@ -1133,8 +1133,8 @@ test("Wave 5 Track 5C-Core: brace/panel truncation whitelist, bracket name place
 
   // 2) P2 Wave 4A: normal bracketed name / 略显 must not trigger placeholder-leak; genuine omission still blocks
   assert.deepEqual(core.proseDegenerationFindings("照片里的两人（程煜时）夫妻相十足，她（略显尴尬）地笑了一声。"), [])
-  assert.ok(core.proseDegenerationFindings("大战三百回合（此处省略五百字）后结束。").some((x) => x.includes("占位符")))
-  assert.ok(core.proseDegenerationFindings("其余琐事（略）不再赘述。").some((x) => x.includes("占位符")))
+  assert.ok(core.proseDegenerationFindings("大战三百回合（此处省略五百字）后结束。").some((x) => x.includes("chỗ giữ chỗ")))
+  assert.ok(core.proseDegenerationFindings("其余琐事（略）不再赘述。").some((x) => x.includes("chỗ giữ chỗ")))
 
   // 3) P2 Wave 4A: voice-contrast 很淡 matches check-ai-patterns.js
   const vd = core.proseNetFindings("他语气很淡，却让满屋瞬间安静下来。\n她声音很淡，但字字带刺。\n")
@@ -1167,7 +1167,7 @@ test("R094: proseBlankLineFindings flags >=2 consecutive blank lines and illegal
   assert.deepEqual(core.proseDegenerationFindings(multiBlank), [], "blank lines must never hard-block")
   const multiNet = core.proseNetFindings(multiBlank)
   assert.equal(multiNet.filter((x) => x.includes("[blank-lines]")).length, 1, JSON.stringify(multiNet))
-  assert.match(multiNet[0], /第4行 正文连续空行\[blank-lines\]/)
+  assert.match(multiNet[0], /Dòng 4 chính văn có dòng trống liên tiếp \[blank-lines\]/)
 
   // 2) >=3 illegal single blank lines between prose paragraphs triggers soft [blank-lines] finding
   const scatteredBlanks = [
@@ -1184,7 +1184,7 @@ test("R094: proseBlankLineFindings flags >=2 consecutive blank lines and illegal
   assert.deepEqual(core.proseDegenerationFindings(scatteredBlanks), [])
   const scatteredNet = core.proseNetFindings(scatteredBlanks)
   assert.equal(scatteredNet.filter((x) => x.includes("[blank-lines]")).length, 1, JSON.stringify(scatteredNet))
-  assert.match(scatteredNet[0], /正文非法场间空行块\[blank-lines\]/)
+  assert.match(scatteredNet[0], /khối dòng trống giữa trường bất hợp lệ trong chính văn \[blank-lines\]/)
 
   // 3) Clean tight paragraphs + legal single blank lines adjacent to headings / section markers / POV headers / dividers stay silent
   const cleanLayout = [
@@ -1221,7 +1221,7 @@ test("R094: proseBlankLineFindings flags >=2 consecutive blank lines and illegal
     write(body, padded)
     assert.equal(core.hasHardProseFindings(root, body), false, "blank lines must not trigger hasHardProseFindings")
     const notice = core.proseAfterWrite(root, body)
-    assert.match(notice, /短篇风格复核提醒（非阻断）/)
+    assert.match(notice, /【Nhắc rà soát văn phong truyện ngắn \(không chặn\)】/)
     assert.match(notice, /\[blank-lines\]/)
   } finally {
     fs.rmSync(root, { recursive: true, force: true })

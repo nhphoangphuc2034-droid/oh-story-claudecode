@@ -1,81 +1,81 @@
 ---
 name: story-setup
 version: 1.3.16
-description: "网文写作工具集基础设施部署与检查。为 Claude Code / OpenCode / Codex / Google Antigravity / ZCode / OpenClaw / Reasonix 提供内置适配；Web AI / 通用 Agent 可走 skills + AGENTS.md 文件模式。触发方式：/story-setup、$story-setup、「准备写书」「帮我搭一下环境」「配置写作项目」「检查写作环境」。"
+description: "Triển khai và kiểm tra hạ tầng của bộ công cụ viết truyện mạng. Cung cấp bộ thích ứng tích hợp cho Claude Code / OpenCode / Codex / Google Antigravity / ZCode / OpenClaw / Reasonix; Web AI / Agent thông dụng có thể dùng chế độ tệp skills + AGENTS.md. Cách kích hoạt: /story-setup, $story-setup, \"chuẩn bị viết sách\", \"giúp tôi dựng một chút môi trường\", \"cấu hình dự án viết\", \"kiểm tra môi trường viết\"."
 metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
 ---
-# story-setup：网文写作工具集基础设施部署
+# story-setup: Triển khai hạ tầng của bộ công cụ viết truyện mạng
 
-你负责把网文写作工具集部署到用户项目目录：已适配的 CLI 使用专用 hooks/agents/config；NarraFork、Web AI、自定义 Agent 等使用通用文件模式。
+Bạn chịu trách nhiệm triển khai bộ công cụ viết truyện mạng vào thư mục dự án của người dùng: các CLI đã được thích ứng dùng hooks/agents/config chuyên dụng; NarraFork, Web AI, Agent tự tùy chỉnh và các loại tương tự dùng chế độ tệp thông dụng.
 
-**保留用户配置；受管文件按清单更新，共同维护的文件按管理块合并。**
+**Giữ lại cấu hình của người dùng; các tệp do hệ thống quản lý cập nhật theo danh sách, còn các tệp dùng chung thì hợp nhất theo khối do hệ thống quản lý.**
 
-作者第一次部署的顺序：判断当前宿主 → 确认项目根 → 按宿主部署 → 验收 → 告诉作者下一步。本文件写公共流程；各宿主的部署清单、算法、校验和报告提示见 Phase 2 对应文件，**只读本次目标宿主的那一份**。
+Thứ tự triển khai lần đầu của tác giả: phán đoán host hiện tại → xác nhận thư mục gốc dự án → triển khai theo host → nghiệm thu → báo cho tác giả bước tiếp theo. Tệp này viết quy trình chung; danh sách triển khai, thuật toán, kiểm chứng và lời nhắc báo cáo của từng host xem tệp tương ứng ở Phase 2, **chỉ đọc bản của host đích lần này**.
 
-## 选择模式
+## Chọn chế độ
 
-- 参数为 `check`，或用户只要求检查部署、诊断环境、排查 agent 不可用时：完整读取 [references/diagnostics.md](references/diagnostics.md)，按其中流程仅检查并报告；不进入下面的部署流程。
-- 用户要求安装、更新或修复时：执行下面的部署流程。检查后已明确授权的修复沿用本文件与宿主部署文件的部署与合并规则。
+- Tham số là `check`, hoặc người dùng chỉ yêu cầu kiểm tra triển khai, chẩn đoán môi trường, khắc phục sự cố agent không dùng được: đọc đầy đủ [references/diagnostics.md](references/diagnostics.md), chỉ kiểm tra và báo cáo theo quy trình trong đó; không đi vào quy trình triển khai dưới đây.
+- Người dùng yêu cầu cài đặt, cập nhật hoặc sửa chữa: thực thi quy trình triển khai dưới đây. Việc sửa chữa đã được ủy quyền rõ ràng sau khi kiểm tra sẽ theo quy tắc triển khai và hợp nhất của tệp này và tệp triển khai của host.
 
 ---
 
-## Phase 1：判断宿主与项目
+## Phase 1: Phán đoán host và dự án
 
-**先自检参考目录**：以正在执行的本 `SKILL.md` 所在目录为准，列出与它同级的 `references/` 下的子目录，核对下面 9 个名字是否都在**且都非空**——`agent-references`、`templates`、`opencode`、`codex`、`antigravity`、`zcode`、`openclaw`、`reasonix`、`generic`；同级 `references/deploy-*.md`（8 份宿主部署文件）、`scripts/agent-gen-utils.mjs`、`scripts/merge-hooks.js`、`scripts/generate-codex-agents.mjs`、`scripts/generate-opencode-assets.mjs`、`scripts/generate-antigravity-agents.mjs`、`scripts/deploy-antigravity-skills.js`、`scripts/merge-project-instructions.js` 与 `scripts/copy-path-safety.js` 也必须存在（宿主部署、多端 hooks/指令合并、Codex/OpenCode/Antigravity 部署期生成、Skills 物化与复制安全检查依赖它们）。有缺即 skill 包没装全，**立即停止，不写任何部署文件**，报告里区分「缺目录」「目录为空」和「缺脚本或部署文件」，并给修复指令：「story-setup 参考资料包不完整，缺 {路径}。按你的安装方式重装 oh-story-claudecode（命令行装的重跑 `npx skills add zenstory-ai/oh-story-claudecode -y -g`，marketplace / Plugin Management 装的在面板里重装），再执行 /story-setup。」
+**Trước tiên tự kiểm tra thư mục tham khảo**: lấy thư mục chứa `SKILL.md` đang được thực thi làm chuẩn, liệt kê các thư mục con dưới `references/` cùng cấp với nó, đối chiếu xem 9 cái tên dưới đây có đều có mặt **và đều không trống** hay không — `agent-references`, `templates`, `opencode`, `codex`, `antigravity`, `zcode`, `openclaw`, `reasonix`, `generic`; các tệp cùng cấp `references/deploy-*.md` (8 tệp triển khai của host), `scripts/agent-gen-utils.mjs`, `scripts/merge-hooks.js`, `scripts/generate-codex-agents.mjs`, `scripts/generate-opencode-assets.mjs`, `scripts/generate-antigravity-agents.mjs`, `scripts/deploy-antigravity-skills.js`, `scripts/merge-project-instructions.js` và `scripts/copy-path-safety.js` cũng phải tồn tại (triển khai của host, hợp nhất hook/chỉ dẫn đa host, tạo ra trong lúc triển khai cho Codex/OpenCode/Antigravity, đưa Skills thành tệp thực tế và kiểm tra an toàn sao chép đều dựa vào chúng). Có thiếu bất kỳ thứ nào nghĩa là gói skill chưa cài đầy đủ, **lập tức dừng, không viết bất kỳ tệp triển khai nào**, trong báo cáo cần phân biệt 「thiếu thư mục」, 「thư mục trống」 và 「thiếu script hoặc tệp triển khai」, đồng thời đưa ra chỉ dẫn sửa chữa: 「gói tư liệu tham khảo của story-setup không đầy đủ, thiếu {đường dẫn}. Hãy cài lại oh-story-claudecode theo cách cài đặt của bạn (cài bằng dòng lệnh thì chạy lại `npx skills add zenstory-ai/oh-story-claudecode -y -g`, cài qua marketplace / Plugin Management thì cài lại trong bảng điều khiển), rồi thực thi /story-setup.」
 
-> 判据是「有没有 `SKILL.md`」：只看正在执行的 `SKILL.md` 同级的 `references/`。项目内 `.claude/skills/story-setup/`、`.codex/skills/story-setup/` 和 OpenCode 的 `skills/story-setup/` 只有 `references/agent-references/`、不含 `SKILL.md`，不会是执行目录，也不要拿它们核对。Antigravity / ZCode / OpenClaw / Reasonix / generic 的项目副本是整份 skill 拷贝、自带 `SKILL.md`，9 个子目录本就齐全，照常核对即可。
+> Tiêu chí phán đoán là 「có `SKILL.md` hay không」: chỉ xem `SKILL.md` đang thực thi và thư mục `references/` cùng cấp với nó. `.claude/skills/story-setup/`, `.codex/skills/story-setup/` trong dự án và `skills/story-setup/` của OpenCode chỉ có `references/agent-references/`, không chứa `SKILL.md`, sẽ không phải là thư mục thực thi, cũng đừng lấy chúng ra đối chiếu. Bản sao trong dự án của Antigravity / ZCode / OpenClaw / Reasonix / generic là bản sao toàn bộ skill, tự mang theo `SKILL.md`, 9 thư mục con vốn đã đầy đủ, cứ đối chiếu như thường là được.
 
-1. 检查当前目录是否已部署过（存在 `.story-deployed`）
-   - `agents_version` 缺失、非整数或小于 `48` → 标记为待更新，继续执行当前部署
-   - `agents_version: 48` → 用宿主可用的提问方式确认是否重新部署；提示里写明重新部署只用**当前本地 skill 包**刷新项目文件，要拿 skill 本身的新版本得先更新 oh-story-claudecode（`npx skills add` 或 marketplace），再回来重跑
-   - `agents_version` 大于 `48` → 当前 story-setup 比项目部署旧；停止以避免降级覆盖，提示先更新 oh-story-claudecode，不写任何部署文件
-   - 同时读 `target_cli` 字段。**已部署项目以 sentinel 里的值为准**：非空时（逗号分隔的多端组合原样保留）这些端照常重新部署，不再让作者选；第 4 步仍判断当前宿主：判断出来且不在其中（作者换了软件）→ 用宿主可用的提问方式问「这个文件夹之前是给 {已部署宿主名} 装的，你现在用的是 {当前宿主名}，要一起装上吗？」（「一起装上（推荐）」「只更新原来的」），选前者就加进 `target_cli`；判断不出不问。字段缺失或为空才走第 4-6 步。用户明确要求增删目标端时，用宿主可用的提问方式在现有值基础上改，改完的值写回 sentinel。
-   - `target_cli` 不含 opencode、但项目里有 `.opencode/plugins/story-hooks.ts` 或 `.opencode/agents/`（多端部署时 OpenCode 曾被版本门拦下）→ 用宿主可用的提问方式问是否把 OpenCode 加回来；选加回则先过 [references/deploy-opencode.md](references/deploy-opencode.md) 的「部署前置」，通过后写回 `target_cli`
-2. 检查是否有书名目录（包含 `追踪/` 子目录的目录，或用户自定义结构）
-   - 有 → 识别为长篇项目，显示当前项目信息
-   - 无 → 识别为新项目或短篇项目
-3. 检查 `.active-book` 文件是否存在：存在 → 显示当前活跃书目；不存在 → 跳过
-4. **判断当前宿主（能判断就不问作者）**。依次看，第一条能定下来的就用：
-   - 你自身的运行环境：系统提示、可用工具名或 skill 调用语法已表明你运行在 Claude Code、Codex、OpenCode、Google Antigravity（含命令行 `agy`）、ZCode、OpenClaw 或 Reasonix 里；
-   - 正在执行的本 `SKILL.md` 的安装位置带有宿主专属目录（如 `.claude/`、`.codex/`、`.zcode/`、`.gemini/`、`.openclaw/`、`.opencode/`）；
-   - 判断不出（例如网页版 AI、自建 Agent，或以上信号互相矛盾）→ 第 5 步的项目标记只当候选，交第 6 步问作者。
-5. 看项目里已有哪些宿主的标记：
-   - `.claude/` 或 `CLAUDE.md` → `target_cli = claude-code`
-   - `opencode.json`、`opencode.jsonc` 或 `.opencode/` → `target_cli = opencode`
-   - `.codex/`、`.codex/config.toml`、`.codex/agents/`、`.codex/hooks.json`、`AGENTS.md` 中的 Codex 段 → `target_cli = codex`
-   - `.agents/hooks.json`、`.agents/agents/`，或 `.agents/rules/oh-story.md` 中的 Antigravity 标记 → `target_cli = antigravity`
-   - `.zcode/`、`.zcode/config.json`、`zcode.json`、`.zcode/skills/`、`.zcode/commands/`、`AGENTS.md` 中的 ZCode 段 → `target_cli = zcode`
-   - `openclaw.json`、`.openclaw/`，或 `AGENTS.md` 中的 OpenClaw 段（标题行含 `网文写作工具集（OpenClaw）`）→ `target_cli = openclaw`
-   - `.reasonix/`、`reasonix-plugin.json`、`REASONIX.md`，或 `AGENTS.md` 中的 Reasonix 段（标题行含 `网文写作工具集（Reasonix）`）→ `target_cli = reasonix`
-   - `AGENTS.md` 中的通用段（标题行含 `网文写作工具集（通用 Agent / Web AI）`）→ `target_cli = generic`
-   - `CLAUDE.md` / `AGENTS.md` 里的 `<!-- oh-story:{宿主} 开始` 管理块 → `target_cli` 含该宿主
+1. Kiểm tra thư mục hiện tại đã triển khai qua chưa (tồn tại `.story-deployed`)
+   - `agents_version` thiếu, không phải số nguyên hoặc nhỏ hơn `48` → đánh dấu là chờ cập nhật, tiếp tục thực thi triển khai hiện tại
+   - `agents_version: 48` → dùng cách hỏi khả dụng của host để xác nhận có triển khai lại hay không; trong lời nhắc ghi rõ việc triển khai lại chỉ dùng **gói skill cục bộ hiện tại** để làm mới tệp dự án, muốn lấy phiên bản mới của chính skill thì phải cập nhật oh-story-claudecode trước (`npx skills add` hoặc marketplace), rồi quay lại chạy tiếp
+   - `agents_version` lớn hơn `48` → story-setup hiện tại cũ hơn bản đã triển khai trong dự án; dừng lại để tránh ghi đè xuống phiên bản cũ, nhắc cập nhật oh-story-claudecode trước, không viết bất kỳ tệp triển khai nào
+   - Đồng thời đọc trường `target_cli`. **Dự án đã triển khai lấy giá trị trong sentinel làm chuẩn**: khi giá trị không trống (tổ hợp đa host phân cách bằng dấu phẩy thì giữ nguyên như cũ) thì các host đó vẫn triển khai lại như thường, không còn để tác giả chọn nữa; **Bước 4 vẫn phán đoán host hiện tại** — giá trị trong sentinel chỉ là host đã triển khai lần trước, không tương đương với việc lần này bạn đang ở trong phần mềm nào: nếu phán đoán ra host hiện tại và host đó không nằm trong danh sách đã triển khai (tác giả đã đổi phần mềm) → dùng cách hỏi khả dụng của host để hỏi 「file này trước đây là cho {tên host đã triển khai}, bạn hiện tại dùng là {tên host hiện tại}, có muốn dùng thêm không?」 (các lựa chọn: 「Cùng cài lên (khuyến nghị)」, 「Chỉ cập nhật host cũ」), chọn lựa chọn trước thì thêm vào `target_cli`; nếu phán đoán không ra thì không hỏi. Trường này thiếu hoặc trống mới đi các Bước 4-6. Khi người dùng yêu cầu rõ ràng thêm hoặc bớt host đích, dùng cách hỏi khả dụng của host để sửa trên cơ sở giá trị hiện có, ghi giá trị đã sửa trở lại sentinel.
+   - `target_cli` không chứa opencode, nhưng trong dự án có `.opencode/plugins/story-hooks.ts` hoặc `.opencode/agents/` (khi triển khai đa host, OpenCode từng bị cổng phiên bản chặn lại) → dùng cách hỏi khả dụng của host để hỏi có đưa OpenCode trở lại hay không; nếu chọn đưa trở lại thì trước tiên qua 「điều kiện tiên quyết trước triển khai」 trong [references/deploy-opencode.md](references/deploy-opencode.md), thông qua rồi ghi trở lại `target_cli`
+2. Kiểm tra có thư mục tên sách không (thư mục chứa thư mục con `追踪/`, hoặc cấu trúc do người dùng tự định nghĩa)
+   - Có → nhận diện là dự án truyện dài, hiển thị thông tin dự án hiện tại
+   - Không → nhận diện là dự án mới hoặc dự án truyện ngắn
+3. Kiểm tra tệp `.active-book` có tồn tại không: tồn tại → hiển thị sách đang hoạt động hiện tại; không tồn tại → bỏ qua
+4. **Phán đoán host hiện tại (có thể phán đoán được thì không hỏi tác giả)**. Xem lần lượt, điều nào xác định được trước thì dùng điều đó:
+   - Môi trường chạy của chính bạn: lời nhắc hệ thống, tên công cụ khả dụng hoặc cú pháp gọi skill đã cho thấy bạn đang chạy trong Claude Code, Codex, OpenCode, Google Antigravity (kể cả dòng lệnh `agy`), ZCode, OpenClaw hoặc Reasonix;
+   - Vị trí cài đặt của `SKILL.md` đang thực thi mang theo thư mục chuyên thuộc của host (ví dụ `.claude/`, `.codex/`, `.zcode/`, `.gemini/`, `.openclaw/`, `.opencode/`);
+   - Phán đoán không ra (ví dụ AI bản web, Agent tự dựng, hoặc các tín hiệu trên tự mâu thuẫn với nhau) → dấu hiệu dự án ở Bước 5 chỉ làm ứng viên, giao cho Bước 6 hỏi tác giả. Dấu hiệu đó chỉ cho biết lần trước đã cài cho host nào, không tương đương với việc lần này bạn đang ở trong phần mềm nào.
+5. Xem trong dự án đã có dấu hiệu của những host nào:
+   - `.claude/` hoặc `CLAUDE.md` → `target_cli = claude-code`
+   - `opencode.json`, `opencode.jsonc` hoặc `.opencode/` → `target_cli = opencode`
+   - `.codex/`, `.codex/config.toml`, `.codex/agents/`, `.codex/hooks.json`, đoạn Codex trong `AGENTS.md` → `target_cli = codex`
+   - `.agents/hooks.json`, `.agents/agents/`, hoặc dấu hiệu Antigravity trong `.agents/rules/oh-story.md` → `target_cli = antigravity`
+   - `.zcode/`, `.zcode/config.json`, `zcode.json`, `.zcode/skills/`, `.zcode/commands/`, đoạn ZCode trong `AGENTS.md` → `target_cli = zcode`
+   - `openclaw.json`, `.openclaw/`, hoặc đoạn OpenClaw trong `AGENTS.md` (dòng tiêu đề chứa `网文写作工具集（OpenClaw）`) → `target_cli = openclaw`
+   - `.reasonix/`, `reasonix-plugin.json`, `REASONIX.md`, hoặc đoạn Reasonix trong `AGENTS.md` (dòng tiêu đề chứa `网文写作工具集（Reasonix）`) → `target_cli = reasonix`
+   - `AGENTS.md` đoạn thông dụng (dòng tiêu đề chứa `网文写作工具集（通用 Agent / Web AI）`) → `target_cli = generic`
+   - Trong `CLAUDE.md` / `AGENTS.md`, khối do hệ thống quản lý `<!-- oh-story:{宿主} 开始` → `target_cli` chứa host đó
 
-   > 后三类只认各端**互斥**的标记：`skills/*/SKILL.md` 的 `metadata.openclaw` 不作 OpenClaw 信号（14 个 skill 都带，三条 skills-only 路径部署出的 `skills/` 一样）；`.agents/skills/` 由 Antigravity、Codex 与 Reasonix 共用，也不单独作准。
-6. 定下 `target_cli`：
-   - 第 4 步定出了当前宿主 → `target_cli` 就是它。项目里另有其他宿主的标记时，用宿主可用的提问方式问一句白话：「这个文件夹之前也给 {其他宿主名} 装过写作工具，这次要一起更新吗？」选项：「只装 {当前宿主名}（推荐）」「一起更新」。作者一开始就说要装多个时照办。
-   - 定不出、项目标记恰好只有一个宿主 → 用宿主可用的提问方式问「上次是给 {宿主名} 装的，这次还是它吗？」，是就用它，不是按下一条问。
-   - 定不出、其余情况 → 用宿主可用的提问方式问：「你现在是在哪个软件里跟我对话？」选项用产品名加一句说明：Claude Code（Anthropic 的命令行 / 桌面版）、Codex（OpenAI 的命令行）、OpenCode、Google Antigravity（含命令行 agy）、ZCode、OpenClaw、Reasonix（DeepSeek 的命令行）、网页版 AI 或其他工具（NarraFork、自建 Agent 等）、好几个都要用。提问工具一次放不下这么多选项时，把项目标记里出现过的放前面，其余让作者在「其他」里直接写名字。
-   - 作者的答案按「Claude Code → `claude-code`、网页版 AI 或其他工具 → `generic`、其余取小写产品名」换成 `target_cli`；多端为 `claude-code,opencode,codex,antigravity,zcode,openclaw,reasonix,generic` 中选中的端。
-7. **确认项目根（通常不问）**：项目根就是当前工作目录。只有当前目录是用户主目录、磁盘根目录、系统目录，或就是本 skill 包自身的安装/源码目录时，才用一句白话问作者：「写作工具要装在哪个文件夹？一般就是放书稿的那个文件夹。」其他情况直接部署，在安装报告的「部署明细」里写明装在哪。
+   > Ba loại sau chỉ nhận các dấu hiệu **loại trừ lẫn nhau** giữa các host: `skills/*/SKILL.md` đều mang `metadata.openclaw`, trường đó không dùng làm tín hiệu OpenClaw (cả 14 skill đều có, ba đường dẫn triển khai theo kiểu chỉ có skills cho ra thư mục `skills/` giống nhau); `.agents/skills/` do Antigravity, Codex và Reasonix dùng chung, cũng không đơn độc lấy làm chuẩn.
+6. Xác định `target_cli`:
+   - Bước 4 đã xác định được host hiện tại → `target_cli` chính là host đó. Khi trong dự án còn có dấu hiệu của host khác, dùng cách hỏi khả dụng của host để hỏi bằng một câu nói thường ngày: 「thư mục này trước đây cũng đã cài công cụ viết cho {tên host khác}, lần này có cùng cập nhật không?」 Các lựa chọn: 「Chỉ cài {tên host hiện tại} (khuyến nghị)」, 「Cùng cập nhật」. Nếu tác giả ngay từ đầu đã nói muốn cài nhiều host thì làm theo.
+   - Nếu phán đoán không ra, mà dấu hiệu trong dự án vừa đúng chỉ có một host → dùng cách hỏi khả dụng của host để hỏi 「lần trước là cho {tên host}, lần này vẫn là nó chứ?」, nếu đúng thì dùng host đó, nếu không thì hỏi theo điều tiếp theo.
+   - Nếu phán đoán không ra, các trường hợp còn lại → dùng cách hỏi khả dụng của host để hỏi: 「bạn hiện tại đang trò chuyện với tôi trong phần mềm nào?」 Các lựa chọn dùng tên sản phẩm kèm thêm một câu giải thích: Claude Code (bản dòng lệnh / bản máy tính để bàn của Anthropic), Codex (bản dòng lệnh của OpenAI), OpenCode, Google Antigravity (kể cả dòng lệnh agy), ZCode, OpenClaw, Reasonix (bản dòng lệnh của DeepSeek), AI bản web hoặc công cụ khác (NarraFork, Agent tự dựng, v.v.), dùng đồng thời mấy cái. Khi công cụ hỏi một lần không chứa nổi nhiều lựa chọn như vậy, hãy để các dấu hiệu từng xuất hiện trong dự án lên trước, còn lại để tác giả tự viết tên trực tiếp trong 「Khác」.
+   - Câu trả lời của tác giả theo quy tắc 「Claude Code → `claude-code`, AI bản web hoặc công cụ khác → `generic`, còn lại lấy tên sản phẩm viết thường」 sẽ đổi thành `target_cli`; trường hợp nhiều host thì lấy các host đã chọn trong `claude-code,opencode,codex,antigravity,zcode,openclaw,reasonix,generic`.
+7. **Xác nhận thư mục gốc dự án (thường không hỏi)**: thư mục gốc dự án chính là thư mục làm việc hiện tại. Chỉ khi thư mục hiện tại là thư mục chính của người dùng, thư mục gốc của ổ đĩa, thư mục hệ thống, hoặc chính là thư mục cài đặt/mã nguồn của gói skill này, mới dùng một câu hỏi nói thường ngày để hỏi tác giả: 「công cụ viết cần cài vào thư mục nào? Thường thì là thư mục chứa bản thảo sách.」 Các trường hợp khác triển khai trực tiếp, và ghi rõ cài ở đâu trong 「chi tiết triển khai」 của báo cáo cài đặt.
 
-## Phase 2：部署基础设施
+## Phase 2: Triển khai hạ tầng
 
-Phase 2 幂等：复制、写入与各宿主合并重复执行结果一致。受管目录中只覆盖 oh-story 自己的 14 个 skill、7 个助手、hook 与规则文件，保留同目录里作者自己的文件；不覆盖书稿、设定、大纲、追踪和 `.active-book`。工具、权限或网络问题中断后，从头重跑即可，不另清理半成品；`create only if absent` 的用户状态文件（见清单 Owner class）不会被覆盖。
+Phase 2 thực thi lặp lại vẫn cho kết quả nhất quán: sao chép, ghi vào và hợp nhất của từng host khi chạy lại nhiều lần đều cho kết quả như vậy. Trong thư mục do hệ thống quản lý chỉ ghi đè 14 skill, 7 trợ lý của riêng oh-story cùng các tệp hook và quy tắc, giữ lại các tệp do chính tác giả đặt trong cùng thư mục; không ghi đè bản thảo, hồ sơ thiết lập, đại cương, hồ sơ theo dõi và `.active-book`. Sau khi bị gián đoạn vì vấn đề công cụ, quyền hạn hoặc mạng, chạy lại từ đầu là được, không cần dọn dẹp bán thành phẩm riêng; các tệp trạng thái của người dùng theo kiểu `create only if absent` (xem Owner class trong danh sách) sẽ không bị ghi đè.
 
-**两列基准目录不同**：`Source path` 相对当前 `SKILL.md` 所在包目录；`Target path` 相对用户项目根。每个递归复制步骤前，先把通配符具体化为单个源/目标，再用同级 `scripts/copy-path-safety.js` 检查（按 `Path.resolve` / `realpath` 跟随 symlink，两侧存在时用 `samefile` 核对文件系统对象，目标位于源目录内判 `target-descendant` 拦截；**只比字符串不算检查**）：`status: same` 时 no-op 禁复制；仅 `copy_allowed: true` 可复制；其余异常状态停止并报告。无法跑脚本时须用文件系统 API 做完全相同的 realpath、samefile 与 target-descendant 检查，无法确认即停止。
+**Hai cột có thư mục gốc cơ sở khác nhau**: `Source path` tương đối với thư mục gói chứa `SKILL.md` hiện tại; `Target path` tương đối với thư mục gốc dự án của người dùng. Trước mỗi bước sao chép đệ quy, trước hết cụ thể hóa ký tự đại diện thành một nguồn/mục tiêu đơn lẻ, rồi dùng `scripts/copy-path-safety.js` cùng cấp để kiểm tra (dùng `Path.resolve` / `realpath` để đi theo symlink, khi cả hai phía đều tồn tại thì dùng `samefile` để đối chiếu đối tượng tệp của hệ thống tệp). Mục tiêu nằm trong thư mục nguồn thì phán đoán là `target-descendant` và chặn lại; **chỉ so sánh chuỗi ký tự thì không tính là kiểm tra**: khi `status: same` thì cấm sao chép (no-op); chỉ khi `copy_allowed: true` mới được sao chép; các trạng thái bất thường còn lại thì dừng và báo cáo. Khi không chạy được script thì phải dùng API của hệ thống tệp để làm các kiểm tra realpath, samefile và target-descendant hoàn toàn giống như vậy, không xác nhận được thì dừng.
 
-**部署前清理自嵌套残留与独占目录退役文件**：
-- 自嵌套残留：`{.claude,.codex,.zcode}/skills/story-setup/references/agent-references/` 与项目根 `skills/story-setup/references/agent-references/` 若多出 `agent-references/` 层，以及 `skills/story-setup/skills/`，整段删掉并记入报告。
-- 独占目录退役文件：覆盖各端 `agent-references/`、`.claude/hooks/` 及 ZCode / OpenClaw / Reasonix / generic 的 14 个已知 `{.zcode/skills,skills}/{skill-name}/` 前，运行 `node "{story-setup skill目录}/scripts/copy-path-safety.js" --prune-orphans <源目录> <目标目录>`（仅 `status: safe` 且目标非 symlink 时删源端已删文件与空子目录，`pruned` 记入报告；`same` 零改动；无 Node.js 时按同一安全条件手工清理）。Codex 升级若磁盘残留退役的 `.codex/hooks/story_codex_hook.py` 一并删除并记入报告。`agents/`、`rules/`、`commands/` 与顶层 `skills/` 只按已知名字覆盖 oh-story 条目，不删同级用户文件或目录。
+**Dọn dẹp tàn dư tự lồng trước triển khai và các tệp đã thoái hưu trong thư mục quản lý độc quyền**:
+- Tàn dư tự lồng: `{.claude,.codex,.zcode}/skills/story-setup/references/agent-references/` và `skills/story-setup/references/agent-references/` ở thư mục gốc dự án nếu thừa ra một tầng `agent-references/`, cùng với `skills/story-setup/skills/`, thì xóa toàn bộ đoạn đó và ghi vào báo cáo.
+- Các tệp đã thoái hưu trong thư mục quản lý độc quyền: trước khi ghi đè `agent-references/` của từng host, `.claude/hooks/` cùng 14 thư mục đã biết `{.zcode/skills,skills}/{skill-name}/` của ZCode / OpenClaw / Reasonix / generic, hãy chạy `node "{story-setup skill目录}/scripts/copy-path-safety.js" --prune-orphans <源目录> <目标目录>` (chỉ khi `status: safe` và đích không phải symlink mới xóa các tệp phía nguồn đã xóa và các thư mục con trống, ghi `pruned` vào báo cáo; khi `same` thì không thay đổi gì; khi không có Node.js thì dọn thủ công theo cùng điều kiện an toàn đó). Khi nâng cấp Codex, nếu trên đĩa còn sót lại tệp đã thoái hưu `.codex/hooks/story_codex_hook.py` thì xóa luôn và ghi vào báo cáo. `agents/`, `rules/`, `commands/` và `skills/` ở tầng trên cùng chỉ ghi đè các mục của oh-story theo tên đã biết, không xóa tệp hoặc thư mục của người dùng ở cùng cấp.
 
-### Step 1：按宿主部署
+### Step 1: Triển khai theo host
 
-对 `target_cli` 里的每个宿主，**完整读取**对应部署文件，按其中的部署清单（机械可检查）与算法依次执行；不读其他宿主的文件。
+Với mỗi host trong `target_cli`, **đọc đầy đủ** tệp triển khai tương ứng, lần lượt thực thi theo danh sách triển khai (có thể kiểm tra bằng máy) và thuật toán trong đó; không đọc tệp của host khác.
 
-| `target_cli` | 部署文件 |
+| `target_cli` | Tệp triển khai |
 |---|---|
 | `claude-code` | [references/deploy-claude-code.md](references/deploy-claude-code.md) |
-| `opencode` | [references/deploy-opencode.md](references/deploy-opencode.md)（先过其中「部署前置」版本门） |
+| `opencode` | [references/deploy-opencode.md](references/deploy-opencode.md) (trước tiên qua cổng phiên bản 「điều kiện tiên quyết trước triển khai」 trong đó) |
 | `codex` | [references/deploy-codex.md](references/deploy-codex.md) |
 | `antigravity` | [references/deploy-antigravity.md](references/deploy-antigravity.md) |
 | `zcode` | [references/deploy-zcode.md](references/deploy-zcode.md) |
@@ -83,12 +83,12 @@ Phase 2 幂等：复制、写入与各宿主合并重复执行结果一致。受
 | `reasonix` | [references/deploy-reasonix.md](references/deploy-reasonix.md) |
 | `generic` | [references/deploy-generic.md](references/deploy-generic.md) |
 
-多端部署时几个宿主共用根 `AGENTS.md`，各占一个管理块（见下方「项目指令合并」）；某一端被自己的前置条件拦下（如 OpenCode 版本门、Antigravity 缺 Node）时，按该端部署文件的规定处理，其他端照常部署。
+Khi triển khai đa host, mấy host dùng chung `AGENTS.md` ở thư mục gốc, mỗi host chiếm một khối do hệ thống quản lý (xem 「hợp nhất chỉ dẫn dự án」 ở dưới); khi một host nào đó bị điều kiện tiên quyết của chính nó chặn lại (ví dụ cổng phiên bản của OpenCode, thiếu Node của Antigravity) thì xử lý theo quy định trong tệp triển khai của host đó, các host khác vẫn triển khai như thường.
 
-### Step 2：创建部署标记
+### Step 2: Tạo dấu mốc triển khai
 
-- 仅为本次成功部署的目标创建或更新 `.story-deployed`（sentinel file）；全部目标停止时保留旧标记，不创建新标记。
-- 写入以下字段（YAML `key: value` 格式，由 Claude/Codex/OpenCode/ZCode/Antigravity 各自的 hook 读取）：
+- Chỉ tạo hoặc cập nhật `.story-deployed` (tệp sentinel) cho các đích triển khai thành công lần này; khi toàn bộ đích đều dừng lại thì giữ nguyên dấu mốc cũ, không tạo dấu mốc mới.
+- Viết các trường sau (định dạng YAML `key: value`, do hook của Claude/Codex/OpenCode/ZCode/Antigravity đọc):
   ```
   deployed_at: <date -u +"%Y-%m-%dT%H:%M:%SZ">
   agents_version: 48
@@ -97,49 +97,49 @@ Phase 2 幂等：复制、写入与各宿主合并重复执行结果一致。受
   resolver_strategy: project-local-skill-reference
   references_dir: .claude/skills/story-setup/references/agent-references（Codex 写 .codex/skills/...；Antigravity 写 .agents/skills/...；ZCode 写 .zcode/skills/...；OpenCode / OpenClaw / Reasonix / generic 写 skills/...；多端用逗号分隔）
   ```
-- 此文件供 `session-start` hook 和写作 skill 检测部署状态，避免重复提示
-- 宿主部署文件里「部署标记补充」要求的额外标记一并创建（如 Claude Code 的重启确认标记）
+- Tệp này cung cấp cho hook `session-start` và các skill viết để kiểm tra trạng thái triển khai, tránh nhắc lặp lại
+- Các dấu mốc bổ sung mà mục 「bổ sung dấu mốc triển khai」 trong tệp triển khai của host yêu cầu cũng tạo cùng lúc (ví dụ dấu mốc xác nhận khởi động lại của Claude Code)
 
-## Phase 3：验证安装
+## Phase 3: Kiểm chứng cài đặt
 
-仅检查模式复用第 1–2 项，跳过第 3 项，且其中要求实际执行 hook 或写入 fixture 的子项改为只做静态校验（文件存在、语法有效、注册项齐全），不运行会写入项目的 hook，也不创建部署标记。
+Chế độ chỉ kiểm tra dùng lại các mục 1–2, bỏ qua mục 3, và các mục con trong đó yêu cầu thực thi hook thực tế hoặc ghi vào fixture sẽ đổi thành chỉ làm kiểm chứng tĩnh (tệp tồn tại, cú pháp hợp lệ, mục đăng ký đầy đủ), không chạy hook sẽ ghi vào dự án, cũng không tạo dấu mốc triển khai.
 
-1. 对 `target_cli` 里的每个宿主，执行其部署文件的「验证」一节。
-2. 验证部署标记：
-   - 检查 `.story-deployed` 存在，字段齐全，版本号与 Step 2 的字段块一致
-3. 输出安装报告。读者是不懂编程的作者，按这个顺序写：
-   - **先写「现在可以做什么」**：用写书的话列本次部署后真正可用的事（如「可以开新书、续写：说 /story-long-write」「可以拆一本对标书」），端的限制如实翻译（如「这个工具里审稿由我一个人完成，没有分工助手」）。
-   - **再写「你还需要做的事」**：逐条可照做，如「新开一个会话」「在 Codex 里打开 /hooks，把 oh-story 的几条信任一下」「先安装 Node」；没有就写「无需其他操作」。这两段不出现脚本名、字段名、状态名或文件路径；各宿主部署文件「安装报告必须提示」的内容先翻译进这两段。
-   - **最后是简短的「部署明细」**：装在哪个文件夹、已部署文件、已合并的配置、删掉的残留路径、宿主部署文件要求的摘要（如 OpenCode 模型配置）和技术原因，放在报告末尾。
+1. Với mỗi host trong `target_cli`, thực thi mục 「kiểm chứng」 trong tệp triển khai của host đó.
+2. Kiểm chứng dấu mốc triển khai:
+   - Kiểm tra `.story-deployed` có tồn tại không, các trường có đầy đủ không, số phiên bản có nhất quán với khối trường của Step 2 không
+3. Xuất báo cáo cài đặt. Người đọc là tác giả không hiểu lập trình, hãy viết theo thứ tự này:
+   - **Trước hết viết 「bây giờ có thể làm gì」**: dùng lời nói của người viết sách để liệt kê những việc thật sự có thể dùng sau lần triển khai này (ví dụ 「có thể mở sách mới, viết tiếp: nói /story-long-write」, 「có thể phân tích một cuốn sách đối chiếu」), các hạn chế của host thì dịch lại đúng như thật (ví dụ 「trong công cụ này, việc thẩm bản thảo do một mình tôi hoàn thành, không có trợ lý phân công」).
+   - **Tiếp theo viết 「bạn còn cần làm những việc gì」**: từng điều đều có thể làm theo, ví dụ 「mở một phiên mới」, 「mở /hooks trong Codex, tin tưởng vài điều của oh-story」, 「cài đặt Node trước」; nếu không có thì viết 「không cần thao tác nào khác」. Hai đoạn này không xuất hiện tên script, tên trường, tên trạng thái hoặc đường dẫn tệp; nội dung trong mục 「báo cáo cài đặt phải nhắc」 của các tệp triển khai của host hãy dịch trước vào hai đoạn này.
+   - **Cuối cùng là 「chi tiết triển khai」 ngắn gọn**: cài ở thư mục nào, các tệp đã triển khai, cấu hình đã hợp nhất, đường dẫn tàn dư đã xóa, tóm tắt do tệp triển khai của host yêu cầu (ví dụ cấu hình mô hình OpenCode) và nguyên nhân kỹ thuật, đặt ở cuối báo cáo.
 
 ---
 
-## 模板占位符
+## Placeholder của mẫu
 
-只替换 `{项目名}`：用作者给的书名或项目名，没给就用当前目录名，去掉花括号。模板里其余花括号写法（如 `{书名}/正文/`）表示「任意一本书的目录」，原样保留。
+Chỉ thay thế `{项目名}`: dùng tên sách hoặc tên dự án do tác giả cho, nếu chưa cho thì dùng tên thư mục hiện tại, bỏ dấu ngoặc nhọn. Các cách viết ngoặc nhọn còn lại trong mẫu (ví dụ `{书名}/正文/`) đều biểu thị 「thư mục của một cuốn sách tùy ý」, giữ nguyên như cũ.
 
-## 项目指令合并（CLAUDE.md / AGENTS.md）
+## Hợp nhất chỉ dẫn dự án (CLAUDE.md / AGENTS.md)
 
-每个宿主在项目指令文件里占一个管理块：`<!-- oh-story:{宿主} 开始 … -->` 到 `<!-- oh-story:{宿主} 结束 -->`，块里是渲染后的模板；Claude Code 写 `CLAUDE.md`，其余宿主共用根 `AGENTS.md`。使用 Node.js 运行：
+Mỗi host chiếm một khối do hệ thống quản lý trong tệp chỉ dẫn dự án: `<!-- oh-story:{宿主} 开始 … -->` đến `<!-- oh-story:{宿主} 结束 -->`, bên trong khối là mẫu đã render; Claude Code viết `CLAUDE.md`, các host còn lại dùng chung `AGENTS.md` ở thư mục gốc. Dùng Node.js để chạy:
 
 ```text
 node "{story-setup skill目录}/scripts/merge-project-instructions.js" --host {宿主} --template {该宿主模板} --existing {项目指令文件} --output {项目指令文件} --project-name {项目名}
 ```
 
-规则（无法运行脚本时照此手工合并）：
-1. 文件不存在或为空 → 只写这一块。
-2. 已有本宿主的块 → 整块替换；块外文字和别的宿主的块一字不动。
-3. 没有本宿主的块、但块外有旧版「网文写作工具集」标题行（旧部署）→ 删掉本宿主的旧标题行、引言及与模板同名的节（含已退役的「协作规则」；「Skill 路由表」「文件结构」「写作约束」只在内容带 oh-story 痕迹时才删），在原位置写入这一块；作者自己的节保留在块外。已有别的宿主的块、块外没有旧标题行时，只删本宿主独有的节（如「Codex 项目约定」）。
-4. 以上都不是 → 把这一块追加到文件末尾。
+Quy tắc (khi không chạy được script thì hợp nhất thủ công theo đây):
+1. Tệp không tồn tại hoặc trống → chỉ viết khối này.
+2. Đã có khối của host này → thay thế toàn bộ khối; chữ bên ngoài khối và khối của host khác không động vào dù chỉ một chữ.
+3. Không có khối của host này, nhưng bên ngoài khối có dòng tiêu đề cũ 「bộ công cụ viết truyện mạng」 (bản triển khai cũ) → xóa dòng tiêu đề cũ, lời mở đầu và các mục có tên giống với mẫu của host này (kể cả 「quy tắc hợp tác」 đã thoái hưu; 「bảng định tuyến Skill」, 「cấu trúc tệp」, 「ràng buộc sáng tác」 chỉ khi nội dung mang dấu vết oh-story mới xóa), viết khối này vào đúng vị trí cũ; các mục do chính tác giả viết giữ lại bên ngoài khối. Khi đã có khối của host khác, bên ngoài khối không có dòng tiêu đề cũ thì chỉ xóa các mục riêng của host này (ví dụ 「thỏa thuận dự án Codex」).
+4. Các trường hợp trên đều không phải → thêm khối này vào cuối tệp.
 
-把脚本输出的旧节名写进安装报告的「部署明细」。
+Viết tên các mục cũ mà script xuất ra vào 「chi tiết triển khai」 trong báo cáo cài đặt.
 
 ---
 
-## 参考资料
+## Tài liệu tham khảo
 
-| 文件 | 用途 |
+| Tệp | Công dụng |
 |------|------|
-| references/deploy-*.md | 8 份宿主部署文件：各自的部署清单、算法、验证与安装报告提示，按 Phase 2 Step 1 只读目标宿主那份 |
-| [references/diagnostics.md](references/diagnostics.md) | 仅检查模式 |
-| UPGRADING.md | 写给作者：各版本要不要重跑、哪些旧数据要迁移 |
+| references/deploy-*.md | 8 tệp triển khai của host: danh sách triển khai, thuật toán, kiểm chứng và lời nhắc báo cáo cài đặt của từng host, theo Step 1 ở Phase 2 chỉ đọc bản của host đích |
+| [references/diagnostics.md](references/diagnostics.md) | Chế độ chỉ kiểm tra |
+| UPGRADING.md | Viết cho tác giả: từng phiên bản có cần chạy lại hay không, dữ liệu cũ nào cần di chuyển |

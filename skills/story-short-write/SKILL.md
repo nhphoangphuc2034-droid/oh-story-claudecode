@@ -1,74 +1,74 @@
 ---
 name: story-short-write
 version: 2.0.0
-description: "短篇网文写作。面向知乎盐言、七猫、番茄短故事、黑岩、点众等平台的商业网络短篇创作，从选题导语到成稿清算一站完成，聚焦竖屏快节奏、强情绪拉扯与高密打脸爽点。触发方式：/story-short-write、/写短篇、「帮我写一篇短篇」「写个盐言故事」。"
+description: "Viết truyện ngắn trên mạng. Hướng tới sáng tác truyện ngắn thương mại trên các nền tảng 知乎盐言, 七猫, 番茄短故事, 黑岩, 点众, tập trung nhịp nhanh màn dọc, kéo cảm xúc mạnh và điểm sảng đánh mặt mật độ cao, từ chọn đề tài, đoạn dẫn đến thanh toán thành phẩm hoàn thành một trạm. Cách kích hoạt: /story-short-write, /viết truyện ngắn, «giúp tôi viết một truyện ngắn», «viết một truyện 知乎盐言»."
 metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
 ---
-# story-short-write：网络短篇小说写作
+# story-short-write：Viết tiểu thuyết ngắn trên mạng
 
-## 1. 读取规则（先读后写）
+## 1. Quy tắc đọc (đọc trước viết sau)
 
-同会话跑完 Phase 1–4，默认读本文件＋题材包：用 `node {skill 根}/scripts/slice-genre-pack.js --stage plan|write` 取节（`plan` 取 **1–3 节**，`write` 取 **4–5 节**）。
+Cùng phiên chạy hết Phase 1–4, mặc định đọc file này＋gói đề tài: dùng `node {skill 根}/scripts/slice-genre-pack.js --stage plan|write` lấy đoạn (`plan` lấy **1–3 tiết**, `write` lấy **4–5 tiết**).
 
-24 流派（`references/genre-styles/`）：追妻火葬场、总裁豪门、世情打脸、职场行业反杀、宅斗宫斗、古言情缘、年代重生打脸、脑洞设定流、复仇打脸、甜宠、亲情温情救赎、娱乐圈明星、双男主、男频都市反杀、男频历史架空、男频重生校园、男频玄幻高武、校园青春暗恋、仙侠奇幻、末世重生求生、都市玄学奇幻、悬疑、规则民俗怪谈、通用短篇。
+24 thể loại (`references/genre-styles/`): 追妻火葬场、总裁豪门、世情打脸、职场行业反杀、宅斗宫斗、古言情缘、年代重生打脸、脑洞设定流、复仇打脸、甜宠、亲情温情救赎、娱乐圈明星、双男主、男频都市反杀、男频历史架空、男频重生校园、男频玄幻高武、校园青春暗恋、仙侠奇幻、末世重生求生、都市玄学奇幻、悬疑、规则民俗怪谈、通用短篇.
 
-3 份辅件**按需读**：有 `对标/`/`拆文库/`/参考书 → `references/benchmark-recall.md`；管习惯 → `references/author-memory.md`（完即停）；派助手 → `references/agent-calls.md`。
+3 tài liệu phụ trợ **đọc khi cần**: có `对标/`/`拆文库/`/sách tham chiếu → `references/benchmark-recall.md`; quản thói quen → `references/author-memory.md` (xong thì dừng); phái trợ thủ → `references/agent-calls.md`.
 
-> 宿主派发：Claude `.claude/agents`（`subagent_type`）、OpenCode `.opencode/agents`（`subagent`）、Codex `.codex/agents` TOML（`agent_type`）、Antigravity `.agents/agents`（`invoke_subagent`）、ZCode 插件注册角色（`Agent`）；OpenClaw/Reasonix 或缺角色直接自写只说「这次我自己写」。`.story-deployed` 的 `agents_version` ≠ `agents_version: 48` 时照常派发，仅提示升 `/story-setup`（>48 先更仓）。有作者记忆写前跑 `node {skill 根}/scripts/author_memory_commit.js query --workspace {工作区} --book-root {项目目录} --kind prose_style --kind story_design [--genre {题材}] [--workflow 短篇]`（去味仅 `prose_style`），`lines` 作倾向，没装下的交稿原话告知。
+> Phái theo host: Claude `.claude/agents` (`subagent_type`), OpenCode `.opencode/agents` (`subagent`), Codex `.codex/agents` TOML (`agent_type`), Antigravity `.agents/agents` (`invoke_subagent`), ZCode vai trò đăng ký plugin (`Agent`); OpenClaw/Reasonix hoặc thiếu vai trò thì trực tiếp tự viết chỉ nói «lần này tôi tự viết». Khi `.story-deployed` có `agents_version` ≠ `agents_version: 48` thì phái như thường, chỉ nhắc nâng `/story-setup` (>48 cập nhật kho trước). Có bộ nhớ tác giả thì trước khi viết chạy `node {skill 根}/scripts/author_memory_commit.js query --workspace {工作区} --book-root {项目目录} --kind prose_style --kind story_design [--genre {题材}] [--workflow 短篇]` (khử mùi chỉ `prose_style`), `lines` làm khuynh hướng, phần không chứa hết thì báo bằng nguyên lời giao bản thảo.
 
-优先级：本次要求 ＞ `设定.md`「文风约定」「作者已定」 ＞ 作者记忆 ＞ 对标原文切片 ＞ 题材包 ＞ 本文件默认。
+Ưu tiên: yêu cầu lần này ＞ mục `文风约定`、`作者已定` trong `设定.md` ＞ bộ nhớ tác giả ＞ lát cắt nguyên văn sách đối chiếu ＞ gói đề tài ＞ mặc định của file này.
 
 ---
 
-## 2. 网文短篇笔法与平台表
+## 2. Bút pháp truyện ngắn mạng và bảng nền tảng
 
-**总铁律：先保开篇痛感/爽感冲劲与带刺活人口语，别为显得稳重克制把冲突写平写软。开头一两段直入冲突/钩子，按卖点和已定结局选择节奏**：①**打脸爽文**（积压到能反击时启动清算）；②**脑洞/甜宠**（高密吐槽/糖点，不硬造反派）；③**意难平/死人/追夫**（先立牺牲与迟来的醒悟，再靠崩溃或证据反转兑现）；④**悬疑留白**（给足公平线索，谜底揭开后可留余味）。禁前段纯回忆、车轱辘与强洗白；**女频反油腻雌竞**：禁爹味称呼、扯头花、乞爱，真出轨/暴力不强 HE，双洁/男二上位/无CP 首节交代。
+**Tổng quy tắc sắt: trước hết giữ xung lực đau đớn/sảng khoái lúc mở đầu và khẩu ngữ sống có gai, đừng vì muốn tỏ ra vững vàng kiềm chế mà viết xung đột cho phẳng cho mềm. Đoạn đầu một hai đoạn đi thẳng vào xung đột/móc câu, theo điểm bán và kết cục đã định chọn nhịp**: ①**văn sảng đánh mặt** (tích áp đến khi có thể phản kích mới khởi động thanh toán); ②**não động/ngọt yêu** (cà khịa/điểm đường mật độ cao, không cứng tạo phản diện); ③**khó nguôi/chết người/truy phu** (trước lập hy sinh và tỉnh ngộ muộn màng, rồi dựa vào sụp đổ hoặc đảo ngược bằng chứng mới thực hiện); ④**huyền nghi để ngỏ** (cho đủ manh mối công bằng, sau khi vén đáp án có thể lưu dư vị). Cấm phần đầu toàn hồi ức, lặp vòng vo và tẩy trắng mạnh; **kênh nữ chống kiểu nữ tranh giành dầu mỡ**: cấm cách xưng mùi cha chú, giật tóc, van xin tình yêu; thật sự ngoại tình/bạo lực không ép HE, song khiết/nam hai thượng vị/vô CP tiết đầu giao đãi rõ.
 
-1. **人称视角**：默认第一人称「我」（幻想/仙侠或指定可换第三人称）。情绪直写、自然吐槽，剧透句极少用。**严禁第一人称正文半途打标签硬切反派视角**（反派崩盘须由主角在场亲见或借故事内自然渠道传来，不缺席高潮）；番外另算。
-2. **短段呼吸与少账单**：动作台词分行，狠话独行，**爆点用短句切，铺场景、算明细或对质细节留 40–65 字完整段，别硬掰碎**（单 `\n` 禁 Markdown）；非商战只留关键证物与 1–2 个筹码；前 30% 写足真委屈与自然 `？`/`……`，忌开篇像冷冰冰取证机器。
-3. **对话与标点**：强冲突打脸文靠正面对质推剧情，核心交锋直进引号禁转述；知乎脑洞/悬疑可多写内心吐槽或推理。对白短脆换行，忌长段揭底演讲（拆短问答互怼）；叙述平时用句号，少用感叹号和旁白破折号。
-4. **开门见山导语（150–300 字）与 4 种直接续接**：不写「导语」，开头直接进事件、对白或赌注，不写景垫场；知乎置 `1.` 前，分章平台嵌首节开头接 `……`/`1.`/`······`。**严禁在分隔符后复述导语或倒带重演导语已演完的动作**，4 种直接续接：①顺最后一句原话直演②冷吐槽破局③把赌注翻倍④当场试探外挂细节；第 1 节用具体生活细节与痛点写透委屈不公。
-5. **付费卡点（32%–44%）与留新牌**：免费段（1–3 节）每节聚焦 **1 场**、控体量防撑爆付费线；3–4 节末（**32%–44%**，知乎约四成）卡五型：**倒计时封门 / 微笑顺从亮杀招 / 推门见血+证物切视角 / 底牌炸场 / 摊牌打住**，付费后即兑现。**铁律：免费段留白不摊光底牌、核心证据不复读、重磅反杀留中后段；跨期核对季节与时代常识**，非末节留钩。
-6. **重头戏一步步掀牌**：立局、卡点、高潮重场按「**苗头/异常 → 误判或初步反应 → 加压/阻滞 → 掀牌与二次反应**」展开，别两句直奔结果；轻松过渡节顺手带过。
-7. **具体动作收尾、首尾呼应与结尾三禁**：反派付实质代价并留具体惨状现场画面（别全靠转述念下场），善用开篇已埋原物/原话**首尾呼应**，世情可克制回甘、悬疑可留白；**用具体动作或沉默画面直接收尾**，**三禁**：①「恰巧当日…」巧合团灭 ②用新闻或判决书草草交代结局 ③空泛鸡汤升华尾。
-   - ❌「后来听说他入狱，而我将光芒万丈。」→ ✅「雨夜他捧着粘好的旧夜灯跪在门口，我把钻戒松手丢进下水道格栅，绕过他上车：『碎了的灯，照不了我的路。』」
+1. **Ngôi xưng góc nhìn**: mặc định ngôi thứ nhất «tôi» (ảo tưởng/tiên hiệp hoặc được chỉ định có thể đổi ngôi thứ ba). Cảm xúc viết thẳng, cà khịa tự nhiên, câu kịch thấu cực ít dùng. **Nghiêm cấm chính văn ngôi thứ nhất giữa chừng gắn nhãn cứng cắt sang góc nhìn phản diện** (phản diện sụp đổ phải do nhân vật chính có mặt tận mắt thấy hoặc mượn kênh tự nhiên trong truyện truyền đến, không vắng mặt trong cao trào); ngoại truyện tính riêng.
+2. **Đoạn ngắn lấy hơi và ít sổ sách**: động tác lời thoại tách dòng, lời tàn độc hành, **điểm bùng dùng câu ngắn cắt, trải cảnh, tính chi tiết hoặc đối chất giữ đoạn trọn 40–65 chữ, đừng cứng bẻ vụn** (đơn `\n` cấm Markdown); phi thương chiến chỉ lưu chứng vật then chốt và 1–2 quân bài; 30% đầu viết đủ ủy khuất thật và `？`/`……` tự nhiên, kỵ mở đầu như máy lấy chứng lạnh băng.
+3. **Đối thoại và dấu câu**: văn đánh mặt xung đột mạnh dựa vào đối chất trực diện đẩy cốt truyện, giao phong cốt lõi đi thẳng vào ngoặc kép cấm chuyển thuật; 知乎盐言 não động/huyền nghi có thể viết nhiều cà khịa nội tâm hoặc suy lý. Đối thoại ngắn giòn xuống dòng, kỵ diễn thuyết vén đáy dài đoạn (bẻ ngắn hỏi đáp cãi cọ); kể chuyện thường ngày dùng dấu chấm, ít dùng dấu cảm thán và dấu gạch ngang lời bàng bạch.
+4. **Đoạn dẫn đi thẳng vào vấn đề (150–300 chữ) và 4 cách nối trực tiếp**: không viết «đoạn dẫn», mở đầu đi thẳng vào sự kiện, đối thoại hoặc tiền cược, không viết cảnh đệm; 知乎盐言 đặt trước `1.`, nền tảng phân chương nhúng đầu tiết đầu nối `……`/`1.`/`······`. **Nghiêm cấm sau dấu phân cách lặp lại đoạn dẫn hoặc quay ngược diễn lại động tác đoạn dẫn đã diễn xong**, 4 cách nối trực tiếp: ①theo nguyên lời câu cuối diễn thẳng②cà khịa lạnh phá cục③gấp đôi tiền cược④tại chỗ thử chi tiết ngoại quải; tiết 1 dùng chi tiết sinh hoạt cụ thể và điểm đau viết thấu ủy khuất bất công.
+5. **Điểm kẹt trả phí (32%–44%) và lưu quân bài mới**: đoạn miễn phí (tiết 1–3) mỗi tiết tập trung **1 cảnh**, khống chế thể lượng phòng nổ đường trả phí; cuối tiết 3–4 (**32%–44%**, 知乎盐言 khoảng bốn thành) kẹt năm kiểu: **đếm ngược chặn cửa / mỉm cười thuận theo lộ chiêu sát / đẩy cửa thấy máu+chứng vật cắt góc nhìn / quân bài đáy nổ sân / ngả bài rồi dừng**, sau trả phí lập tức thực hiện. **Quy tắc sắt: đoạn miễn phí lưu bạch không phô hết quân bài đáy, chứng cứ cốt lõi không lặp lại, phản sát trọng lượng lưu trung hậu đoạn; kiểm tra chéo mùa và thường thức thời đại**, phi tiết cuối lưu móc câu.
+6. **Trọng điểm từng bước vén bài**: lập cục, điểm kẹt, cao trào trường lớn theo «**manh mối/điều bất thường → ngộ phán hoặc phản ứng sơ bộ → tăng áp/chặn trở → vén bài và phản ứng lần hai**» triển khai, đừng hai câu đi thẳng kết quả; tiết quá độ nhẹ nhàng thuận tay lướt qua.
+7. **Thu bằng động tác cụ thể, đầu cuối hô ứng và ba cấm kết đuôi**: phản diện trả giá thực chất và lưu hình ảnh hiện trường thảm trạng cụ thể (đừng toàn dựa vào chuyển thuật đọc kết cục), khéo dùng nguyên vật/nguyên lời đã chôn ở mở đầu **hô ứng đầu cuối**, thế tục có thể kiềm chế hồi ngọt, huyền nghi có thể lưu bạch; **dùng động tác cụ thể hoặc hình ảnh trầm mặc trực tiếp thu đuôi**, **ba cấm**: ①「đúng ngày hôm đó…」trùng hợp đoàn diệt ②dùng tin tức hoặc phán quyết thư qua loa giao đãi kết cục ③đuôi toàn lời nâng hoa trống rỗng kiểu canh gà.
+   - ❌「Sau này nghe nói hắn vào tù, mà tôi sẽ sáng chói muôn trượng.」→ ✅「Đêm mưa hắn ôm chiếc đèn đêm cũ đã dán lại quỳ ở cửa, tôi buông tay ném nhẫn kim cương vào song thoát nước dưới cống, vòng qua hắn lên xe: 『Đèn vỡ rồi, không chiếu được đường của tôi.』」
 
-| 平台 | 调性 | 排版、标记与引号 | 字数 | 首章与付费点 |
+| Nền tảng | Tông điệu | Kiểu chữ, dấu hiệu và ngoặc kép | Số chữ | Chương đầu và điểm kẹt trả phí |
 |---|---|---|---|---|
-| 知乎盐言 | 脑洞吐槽/ABO病娇/大女主反杀 | 极短段、短标题；`1.`；`「」` | 10000–13000 | `1.` 前导语，约四成处大反转 |
-| 七猫 | 豪门/世情/男频追夫反杀，清算痛快 | 紧凑短段；`###第N章`/`###1.`；`“…”` | 9500–12000 | 首章内嵌导语，3–4 节末 |
-| 黑岩 | 强情绪虐爽/复仇/世情/民俗 | 一句一段；`###第N章`/`###1.`；`“…”` | 9500–12000 | 首章内嵌导语，3–4 节末 |
-| 点众·小程序 | 羞辱→亮牌→围观打脸快循环 | 极短段多对话；`###1.`；`“…”` | 10000–13000 | 首章内嵌导语，强卡点断章 |
-| 番茄 | 顺滑无毒点，反派速成垫脚石 | 短段交织对话；`###第N章`；`“…”` | 8000–12000 | 三成试读末节强翻盘钩 |
+| 知乎盐言 | Cà khịa não động/ABO bệnh kiều/nữ chính lớn phản sát | Đoạn cực ngắn, tiêu đề ngắn; `1.`; `「」` | 10000–13000 | Trước đoạn dẫn của `1.`, khoảng bốn thành chỗ đảo ngược lớn |
+| 七猫 | Hào môn/thế tục/kênh nam truy phu phản sát, thanh toán thống khoái | Đoạn ngắn chặt chẽ; `###第N章`/`###1.`; `“…”` | 9500–12000 | Nhúng đoạn dẫn trong chương đầu, cuối tiết 3–4 |
+| 黑岩 | Cảm xúc mạnh ngược sảng/phục thù/thế tục/dân tục | Một câu một đoạn; `###第N章`/`###1.`; `“…”` | 9500–12000 | Nhúng đoạn dẫn trong chương đầu, cuối tiết 3–4 |
+| 点众·mini-app | Sỉ nhục→lật bài→vây xem đánh mặt chu trình nhanh | Đoạn cực ngắn nhiều đối thoại; `###1.`; `“…”` | 10000–13000 | Nhúng đoạn dẫn trong chương đầu, điểm kẹt mạnh cắt chương |
+| 番茄 | Trôi mượt không điểm độc, phản diện tốc thành làm đá lót chân | Đoạn ngắn xen đối thoại; `###第N章`; `“…”` | 8000–12000 | Ba thành thử đọc tiết cuối móc câu đảo ngược mạnh |
 
-小节标记独占一行、后不接小标题；未定平台写 `未定`，默认 `###1.`、`“…”`、9500–12000 字。
+Dấu hiệu tiểu tiết độc chiếm một dòng, sau không nối tiểu tiêu đề; chưa định nền tảng viết `未定`, mặc định `###1.`、`“…”`、9500–12000 chữ.
 
 ---
 
-## 3. Phase 1–2：定卖点与轻量规划
+## 3. Phase 1–2: Định điểm bán và quy hoạch nhẹ
 
-### Phase 1：定核心钩子、平台与流派
+### Phase 1: Định móc câu cốt lõi, nền tảng và thể loại
 
-上下 3 层（含 `扫榜/` 及 `扫榜/{YYYYMMDD}/` 最新日期目录）有最新 `短篇扫榜结论.md` 先读「选题匹配」首推；过复扫日期提示过期。
+Ở 3 cấp thư mục trên dưới (gồm `扫榜/` và `扫榜/{YYYYMMDD}/` thư mục ngày mới nhất) có `短篇扫榜结论.md` mới nhất thì trước đọc mục «khớp chọn đề» đầu tiên được khuyến nghị; quá ngày quét lại thì nhắc quá hạn.
 
-一句话问清核心矛盾/脑洞、平台（盐言/七猫/番茄/黑岩/小程序/未定）与情绪；明确则选流派进 Phase 2，模糊按下表定：
+Một câu hỏi rõ cốt lõi mâu thuẫn/não động, nền tảng (知乎盐言/七猫/番茄/黑岩/mini-app/chưa định) và cảm xúc; rõ ràng thì chọn thể loại vào Phase 2, mơ hồ thì theo bảng dưới đây mà định:
 
-| 情绪类型 | 适合场景 | 常见流派 |
+| Loại cảm xúc | Cảnh hợp | Thể loại thường gặp |
 |---|---|---|
-| 意难平 | 虐恋、遗憾、错过 | 追妻火葬场 / 古言情缘 / 甜宠（先虐后甜）/ 校园青春暗恋 / 亲情温情救赎 |
-| 反转震撼 | 悬疑、身份错位、反套路 | 悬疑 / 脑洞设定流 / 都市玄学奇幻 / 仙侠奇幻 |
-| 爽感释放 | 打脸、逆袭、反杀 | 世情打脸 / 职场行业反杀 / 复仇打脸 / 总裁豪门 / 娱乐圈明星 / 男频都市反杀 / 男频历史架空 / 男频重生校园 / 男频玄幻高武 / 年代重生打脸 / 宅斗宫斗 / 仙侠奇幻 / 末世重生求生 |
-| 治愈温暖 | 成长、甜宠、救赎 | 甜宠 / 双男主 / 校园青春暗恋 / 亲情温情救赎 |
-| 细思极恐 | 悬疑、规则、民俗 | 悬疑 / 规则民俗怪谈 |
-| 共鸣感动 | 现实、家庭、婚姻 | 世情打脸 / 亲情温情救赎 / 追妻火葬场 / 校园青春暗恋 |
+| Khó nguôi | Ngược tình, tiếc nuối, bỏ lỡ | 追妻火葬场 / 古言情缘 / 甜宠 (trước ngược sau ngọt) / 校园青春暗恋 / 亲情温情救赎 |
+| Đảo ngược chấn động | Huyền nghi, lệch vị thân phận, phản sáo lộ công thức | 悬疑 / 脑洞设定流 / 都市玄学奇幻 / 仙侠奇幻 |
+| Sảng cảm phóng thích | Đánh mặt, nghịch tập, phản sát | 世情打脸 / 职场行业反杀 / 复仇打脸 / 总裁豪门 / 娱乐圈明星 / 男频都市反杀 / 男频历史架空 / 男频重生校园 / 男频玄幻高武 / 年代重生打脸 / 宅斗宫斗 / 仙侠奇幻 / 末世重生求生 |
+| Chữa lành ấm áp | Trưởng thành, ngọt yêu, cứu chuộc | 甜宠 / 双男主 / 校园青春暗恋 / 亲情温情救赎 |
+| Càng nghĩ càng sợ | Huyền nghi, quy tắc, dân tục | 悬疑 / 规则民俗怪谈 |
+| Cộng minh cảm động | Hiện thực, gia đình, hôn nhân | 世情打脸 / 亲情温情救赎 / 追妻火葬场 / 校园青春暗恋 |
 
-### Phase 2：写 `设定.md` 与 `小节大纲.md`
+### Phase 2: Viết `设定.md` và `小节大纲.md`
 
-先跑 `slice-genre-pack.js --list` 看正式包名，再查候选包的开头与核心卖点。用主冲突、读者最想等到的兑现和结局选一个包。例如同写豪门，夺股权选「总裁豪门」，决裂后追悔选「追妻火葬场」。确无专包选「通用短篇」，额外元素写入梗概。定好后写入「题材：」，用 `--stage plan --genre {正式包名}` 取 **1–3 节**；有对标按 `benchmark-recall.md` 核对剧情、人物与场合。
+Trước chạy `slice-genre-pack.js --list` xem tên gói chính thức, lại xem phần mở đầu và điểm bán cốt lõi của gói ứng cử. Dùng xung đột chính, thực hiện mà độc giả muốn chờ nhất và kết cục chọn một gói. Ví dụ cùng viết hào môn, tranh quyền cổ phần chọn「总裁豪门」, sau quyết liệt truy hối chọn「追妻火葬场」. Thật không có gói chuyên thì chọn「通用短篇」, yếu tố thêm ghi vào tóm tắt. Định tốt rồi ghi vào `题材：`, dùng `--stage plan --genre {正式包名}` lấy **1–3 tiết**; có sách đối chiếu theo `benchmark-recall.md` hạch đối cốt truyện, nhân vật và trường hợp.
 
-**导入的书**：有「已写部分的写法」时只补 `[待补充]`，保留已写节。题材为 `[待补充]`、旧别名或自由描述时，续写前根据已有正文重选正式包名。已有包的完整相对路径也可保留。起名避开常见 AI 套名，作者指定除外。
+**Sách đã nhập vào**: khi có `已写部分的写法` thì chỉ bổ sung `[待补充]`, giữ lại các tiết đã viết. Khi đề tài là `[待补充]`, biệt danh cũ hoặc mô tả tự do, trước khi viết tiếp căn cứ chính văn đã có chọn lại tên gói chính thức. Đường dẫn tương đối đầy đủ của gói đã có cũng có thể giữ lại. Đặt tên tránh các tên sáo AI thường gặp, trừ khi tác giả chỉ định.
 
-<!-- 机器按名读取：目标平台、目标字数、平台基调、一句话梗概、这篇靠什么撑住、这篇用的套路、文风约定、作者已定、构思要点（题材、反派五字段、反转类型、反转在、付费点）；小节大纲五列名与「原样出现的原话」。改名须同步检查脚本与导入模板。 -->
+<!-- Máy đọc theo tên: `目标平台`, `目标字数`, `平台基调`, `一句话梗概`, `这篇靠什么撑住`, `这篇用的套路`, `文风约定`, `作者已定`, `构思要点` (`题材`, `反派五字段`, `反转类型`, `反转在`, `付费点`); tên năm cột của đại cương tiểu tiết và `原样出现的原话`. Đổi tên phải đồng bộ kiểm tra script và template nhập vào. -->
 
 ```markdown template=短篇设定
 ## 短篇核心框架
@@ -124,42 +124,42 @@ metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudec
 - 付费点：第 {N} 节末
 ```
 
-无反派写 `- 反派：没有（{原因}）`；无传统反转写 `- 反转类型：无反转` 与 `- 反转在：不适用（{原因}）`。
+Không có phản diện thì viết `- 反派：没有（{原因}）`; không có đảo ngược truyền thống thì viết `- 反转类型：无反转` và `- 反转在：不适用（{原因}）`.
 
 ```markdown template=小节大纲
 | 在全篇哪一段 | 这节发生的事 | 情绪 | 节尾停在哪 | 目标字数 |
 |---|---|---|---|---|
 ```
 
-- `在全篇哪一段`：`开局入局` / `免费升级` / `付费卡点` / `连环反击`（或 `反转`） / `清算收尾`。
-- `这节发生的事`：免费段（1–3 节）每节聚焦 1 场，写清冲突与局面变化及反派真实阻滞/反咬（禁凑条数与换皮送头）；重场按「苗头→初反应→加压→掀牌与二次反应」写动作意图，禁写成品句防复抄，普通/轻松过渡节豁免。
-- `节尾停在哪`：写**卡点动作或局面意图，少写整句台词原话**，留给正文现场发挥（确须逐字进正文的原话另列在大纲末 `原样出现的原话：` 下，逐行缩进）；3–4 节标 `付费点`；末节写清算画面。
-- 跑 `node {skill 根}/scripts/check-phase2-contract.js --json {短篇目录}`：硬错（exit 1）定向修 ≤2 轮，仍不过停告作者；exit 2 或未跑成禁称通过；软提醒按需核。白话报梗概、导语与付费点（不提脚本名、字段或列数），确认后**同会话进 Phase 3**。
+- `在全篇哪一段`：`开局入局` / `免费升级` / `付费卡点` / `连环反击`（hoặc `反转`）/ `清算收尾`.
+- `这节发生的事`: đoạn miễn phí (tiết 1–3) mỗi tiết tập trung 1 cảnh, viết rõ xung đột và thay đổi cục diện và phản diện thật sự chặn trở/phản cắn (cấm gom góp đủ số mục và đổi vỏ đưa đầu); trường lớn theo «manh mối→phản ứng sơ bộ→tăng áp→vén bài và phản ứng lần hai» viết ý đồ động tác, cấm viết câu thành phẩm phòng sao chép lại, tiết thường/nhẹ nhàng quá độ được miễn.
+- `节尾停在哪`: viết **ý đồ động tác điểm kẹt hoặc cục diện, ít viết nguyên câu lời thoại**, lưu cho chính văn tại hiện trường phát huy (nguyên lời thật sự phải từng chữ vào chính văn thì liệt kê riêng dưới `原样出现的原话：` ở cuối đại cương, từng dòng thụt lề); tiết 3–4 đánh dấu `付费点`; tiết cuối viết hình ảnh thanh toán.
+- Chạy `node {skill 根}/scripts/check-phase2-contract.js --json {短篇目录}`: lỗi cứng (exit 1) định hướng sửa ≤2 vòng, vẫn không qua thì dừng báo tác giả; exit 2 hoặc chưa chạy thành cấm xưng thông qua; nhắc mềm theo nhu cầu hạch. Báo bằng lời thường tóm tắt, đoạn dẫn và điểm kẹt trả phí (không nhắc tên script, trường hoặc số cột), xác nhận xong **cùng phiên vào Phase 3**.
 
 ---
 
-## 4. Phase 3：照切片校准语感，连续落稿
+## 4. Phase 3: Theo lát cắt hiệu chỉnh ngữ cảm, liên tục hạ bản thảo
 
-**导入的书**：读「已写部分的写法」，正文从第 N+1 节接着写，不改已写节。
+**Sách đã nhập vào**: đọc `已写部分的写法`, chính văn từ tiết N+1 viết tiếp, không sửa tiết đã viết.
 
-1. **锁参数**：作者字数范围优先（单数取 95%–105%，未给取 `设定.md` 与大纲节数）。写前跑 `check-delivery-contract.js --json --check-contract --min-chars {MIN} --max-chars {MAX} --sections {N} {短篇目录}`（exit 2 调参数）。
-2. **校准语感**：每批前跑 `slice-genre-pack.js --stage write --project {短篇目录}` 读 **4–5 节**校准节奏。登记同题材并成功召回原文时，切包加 `--no-examples` 免重复。缺失或非法题材须重选后再写。
-3. **2–3 节/批写 `正文.md`**（续写重读导语与尾 400 字；**前 2 节、付费点及每批后跑 `check-delivery-contract.js --counts --json` 与 `recall_short_benchmark.js --stage state-check`**，盯 `avg_chars ≤26`、付费累计 ≤`目标×0.44` 及人名/金额/时间自洽）：导语直续第 1 节（禁复述）→ 第 2 节至付费点阶梯加压 → 付费后马上兑现 → 末段清算或首尾呼应。
-4. **红线**：叙述/对话/心理禁 `第X章`/`上一章`/`本章`/`前文`/`后文`/`伏笔`/`细纲`/`读者`（仅标题与节标记可用）；欠字扩现场对话，超字压重复解释。
+1. **Khóa tham số**: phạm vi số chữ của tác giả ưu tiên (số lẻ lấy 95%–105%, chưa cho lấy `设定.md` và số tiết đại cương). Trước khi viết chạy `check-delivery-contract.js --json --check-contract --min-chars {MIN} --max-chars {MAX} --sections {N} {短篇目录}` (exit 2 điều tham số).
+2. **Hiệu chỉnh ngữ cảm**: mỗi lô trước chạy `slice-genre-pack.js --stage write --project {短篇目录}` đọc **tiết 4–5** hiệu chỉnh nhịp. Đăng ký đồng đề tài và triệu hồi nguyên văn thành công thì cắt gói thêm `--no-examples` miễn trùng lặp. Thiếu mất hoặc đề tài không hợp lệ phải chọn lại rồi mới viết.
+3. **2–3 tiết/lô viết `正文.md`** (viết tiếp đọc lại đoạn dẫn và 400 chữ đuôi; **trước 2 tiết, điểm kẹt trả phí và mỗi lô sau chạy `check-delivery-contract.js --counts --json` với `recall_short_benchmark.js --stage state-check`**, theo dõi `avg_chars ≤26`, trả phí tích lũy ≤`目标×0.44` và tên người/số tiền/thời gian tự nhất quán): đoạn dẫn nối thẳng tiết 1 (cấm lặp lại) → tiết 2 đến điểm kẹt trả phí bậc thang tăng áp → sau trả phí lập tức thực hiện → đoạn cuối thanh toán hoặc hô ứng đầu cuối.
+4. **Đường đỏ**: kể chuyện/đối thoại/tâm lý cấm `第X章`/`上一章`/`本章`/`前文`/`后文`/`伏笔`/`细纲`/`读者` (chỉ tiêu đề và dấu hiệu tiết được dùng); thiếu chữ thì mở rộng đối thoại tại hiện trường, vượt chữ thì ép giải thích lặp lại.
 
-## 字数统计
+## Số chữ thống kê
 
-整篇、逐节与导语字数以 `check-delivery-contract.js --counts [--json] {短篇目录}` 为准。
+Số chữ toàn truyện, từng tiết và đoạn dẫn lấy `check-delivery-contract.js --counts [--json] {短篇目录}` làm chuẩn.
 
 ---
 
-## 5. Phase 4：快检、短篇去味与交付
+## 5. Phase 4: Kiểm nhanh, truyện ngắn khử mùi và giao phó
 
-1. **写后自检（必核 3 项）**：有对标跑 `recall_short_benchmark.js --stage revise --project {短篇目录}` 核数据与避坑；自查导语兑现并核 3 项（可派 `consistency-checker`）：① 跨节伏笔、时间线天数与道具账目闭环（**高潮掀牌要用的外援、实证或反杀底牌须在中段提前落地具体准备动作，绝不临场空降，亮证前别让反派无端先慌**）；② 人物在场、视角与口供一致（禁中途硬切反派视角、不在场不凭空知情）；③ 地域、时代与行业常识不穿帮（不熟专业写日常博弈，禁硬编）。
-2. **短篇去味**：只砍①公文/长段说教腔②鸡汤与电影旁白抒情尾③没用的材质穿搭环境摆设与油腻氛围词④纯动作碎句与复述⑤工程词。**放行**直写情绪反应（`脸色一变/心口一沉`）、剧透、围观、吐槽与自然 `！`/`？`。`.deslop-whitelist`（一行一句，上行 `# 来源：…`）**只记作者明确写法，禁自行放行**。
-3. **短篇模式验收**（脚本位于 `{skill 根}/scripts/`）：依次跑 `node …/normalize-punctuation.js --mode=short {短篇目录}/正文.md`（盐言混用加 `--quote-mode=yan`，其余加 `--quote-mode=curly`）、`node …/check-ai-patterns.js --mode=short --check --fail-on=review_required {短篇目录}/正文.md`、`node …/check-degeneration.js --check --fail-on=blocking {短篇目录}/正文.md`、`node …/check-outline-copy.js --outline {短篇目录}/小节大纲.md {短篇目录}/正文.md`（须原样呼应的句子记大纲末 `原样出现的原话：`，逐行缩进）与 `node …/check-delivery-contract.js --json --min-chars {MIN} --max-chars {MAX} --sections {N} {短篇目录}`。硬错（exit 1）最多修 2 轮，仍不过停告作者；exit 2 或未跑成不得声称通过；正文禁留 `<!-- 自检 -->`。
-4. **白话交付**：只报字数、节数、亮点与下步，禁提脚本名与编号。
+1. **Tự kiểm sau viết (bắt buộc hạch 3 mục)**: có sách đối chiếu thì chạy `recall_short_benchmark.js --stage revise --project {短篇目录}` hạch dữ liệu và né hố; tự kiểm tra đoạn dẫn có thực hiện không và hạch 3 mục (có thể phái `consistency-checker`): ①mối gieo trước vượt tiết, số ngày tuyến thời gian và sổ sách đạo cụ khép kín (**ngoại viện, thực chứng hoặc quân bài đáy phản sát cần dùng lúc cao trào vén bài phải đến giữa đoạn trước bằng hành động chuẩn bị cụ thể, tuyệt đối không đột nhiên rơi từ trên trời xuống, trước khi phơi chứng cứ đừng để phản diện vô cớ hoảng trước**); ②nhân vật có mặt, góc nhìn và lời khai nhất quán (cấm giữa chừng cứng cắt góc nhìn phản diện, không có mặt không được vô cớ biết tình); ③địa vực, thời đại và thường thức ngành nghề không lòi sơ hở (không quen chuyên môn thì viết đấu trí hằng ngày, cấm cứng bịa đặt).
+2. **Khử mùi truyện ngắn**: chỉ chém ①giọng công văn/diễn thuyết dài đoạn ②đuôi trữ tình kiểu canh gà và lời bình điện ảnh ③bày biện chất liệu ăn mặc môi trường vô dụng và từ khí quyển dầu mỡ ④câu vụn toàn động tác và thuật lại ⑤từ công trình. **Phóng hành** viết thẳng phản ứng cảm xúc (`脸色一变/心口一沉`), kịch thấu, vây xem, cà khịa và `！`/`？` tự nhiên. `.deslop-whitelist` (một dòng một câu, dòng trên `# 来源：…`) **chỉ ghi cách viết tác giả nêu rõ, cấm tự ý phóng hành**.
+3. **Nghiệm thu chế độ truyện ngắn** (script nằm tại `{skill 根}/scripts/`): lần lượt chạy `node …/normalize-punctuation.js --mode=short {短篇目录}/正文.md` (khi dùng lẫn dấu ngoặc của 知乎盐言 thì thêm `--quote-mode=yan`, còn lại thêm `--quote-mode=curly`), `node …/check-ai-patterns.js --mode=short --check --fail-on=review_required {短篇目录}/正文.md`, `node …/check-degeneration.js --check --fail-on=blocking {短篇目录}/正文.md`, `node …/check-outline-copy.js --outline {短篇目录}/小节大纲.md {短篇目录}/正文.md` (câu phải hô ứng nguyên dạng ghi cuối đại cương `原样出现的原话：`, từng dòng thụt lề) cùng `node …/check-delivery-contract.js --json --min-chars {MIN} --max-chars {MAX} --sections {N} {短篇目录}`. Lỗi cứng (exit 1) tối đa sửa 2 vòng, vẫn không qua thì dừng báo tác giả; exit 2 hoặc chưa chạy thành không được xưng thông qua; chính văn cấm lưu `<!-- 自检 -->`.
+4. **Giao phó bằng lời thường**: chỉ báo số chữ, số tiết, điểm sáng và bước tiếp, cấm nhắc tên script và số hiệu.
 
-## 流程衔接
+## Nối tiếp quy trình
 
-拆书 → `/story-short-analyze`；深度去味 → `/story-deslop`；审稿 → `/story-review`；扫榜 → `/story-short-scan`；上架 → `/story-publish`；超 2 万字改长篇 → `/story-long-write`。
+Phân tích sách → `/story-short-analyze`; khử mùi sâu → `/story-deslop`; thẩm định bản thảo → `/story-review`; quét bảng → `/story-short-scan`; lên kệ → `/story-publish`; vượt 2 vạn chữ đổi truyện dài → `/story-long-write`.

@@ -260,7 +260,7 @@ for p in sorted(base.glob('*.md')):
     assert 'steps:' in fm, f'{p}: missing steps limit'
     assert '.claude/skills/story-setup/references/agent-references/' not in text, f'{p}: leaked Claude reference path'
     assert '.opencode/skills/story-setup/references/agent-references/' not in text, f'{p}: stale hidden OpenCode reference fallback'
-    if p.stem in {'character-designer', 'consistency-checker', 'narrative-writer', 'story-architect'}:
+    if p.stem in {'character-designer', 'consistency-checker', 'narrative-writer', 'story-architect', 'story-explorer'}:
         assert '{项目根}/skills/story-setup/references/agent-references/' in text, f'{p}: missing canonical OpenCode reference path'
 PY
 
@@ -338,7 +338,7 @@ for p in sorted(cmd_dir.glob('*.md')):
     assert text.startswith('---\n'), f'{p}: missing frontmatter'
     fm = text.split('---', 2)[1]
     assert 'description:' in fm, f'{p}: missing description'
-    assert f'请使用 {p.stem} skill' in text, f'{p}: command body must route to same skill'
+    assert f'Hãy dùng skill {p.stem}' in text, f'{p}: command body must route to same skill'
     assert '$ARGUMENTS' in text, f'{p}: command template must place $ARGUMENTS explicitly'
 
 zcode_dir = Path('skills/story-setup/references/zcode/commands')
@@ -349,16 +349,16 @@ if zcode_dir.is_dir():
         assert '$ARGUMENTS' in p.read_text(), f'{p}: command template must place $ARGUMENTS explicitly'
 PY
 
-echo "  OK generated slash command templates (含 \$ARGUMENTS 占位符与 ZCode 对齐)"
+echo "  OK generated slash command templates (\$ARGUMENTS placeholder aligned with ZCode)"
 
 assert_grep '\.opencode/plugins/lib/story_hook_core\.js' "$REPO_ROOT/skills/story-setup/references/deploy-opencode.md" "OpenCode deploy manifest must target .opencode/plugins/lib/story_hook_core.js"
 assert_grep 'references/deploy-opencode\.md' "$REPO_ROOT/skills/story-setup/SKILL.md" "story-setup entry must route opencode to its deploy file"
 SETUP_MD="$REPO_ROOT/skills/story-setup/references/deploy-opencode.md"
-assert_grep '命令不可用或解析不出版本 → 同样停止 OpenCode 部署' "$SETUP_MD" "OpenCode version gate must stop when the version cannot be determined"
-assert_grep 'target 只有 opencode 则不写、不更新 `\.story-deployed`' "$SETUP_MD" "blocked OpenCode-only deploy must not write or bump .story-deployed"
-if grep -q '解析不出版本 → 继续部署' "$SETUP_MD"; then fail "OpenCode version gate must not continue on an unknown version"; fi
-assert_grep '先缓存已有模型配置' "$SETUP_MD" "OpenCode deploy must cache existing agent models before replacing .opencode/agents/"
-assert_grep '拆书助手' "$SETUP_MD" "OpenCode model questions must name roles the author understands"
+assert_grep 'Lệnh không dùng được hoặc không phân tích được phiên bản → cũng dừng triển khai OpenCode' "$SETUP_MD" "OpenCode version gate must stop when the version cannot be determined"
+assert_grep 'target chỉ có opencode thì không viết, không cập nhật `\.story-deployed`' "$SETUP_MD" "blocked OpenCode-only deploy must not write or bump .story-deployed"
+if grep -q 'không phân tích được phiên bản → tiếp tục triển khai' "$SETUP_MD"; then fail "OpenCode version gate must not continue on an unknown version"; fi
+assert_grep 'Trước tiên lưu đệm cấu hình mô hình đã có' "$SETUP_MD" "OpenCode deploy must cache existing agent models before replacing .opencode/agents/"
+assert_grep 'Trợ lý phân tích sách' "$SETUP_MD" "OpenCode model questions must name roles the author understands"
 python3 - "$SETUP_MD" <<'PY' || fail "OpenCode model questions must not show internal agent names to the author"
 import re, sys
 text = open(sys.argv[1], encoding="utf-8").read()
@@ -368,7 +368,7 @@ if hits:
     print("internal agent names inside author-facing quotes: {}".format(hits), file=sys.stderr)
     sys.exit(1)
 PY
-assert_grep 'permissions:` 规则列表' "$REPO_ROOT/skills/story-review/SKILL.md" "story-review must validate OpenCode 2.x agents by their permissions: list"
+assert_grep 'danh sách quy tắc `permissions:`' "$REPO_ROOT/skills/story-review/SKILL.md" "story-review must validate OpenCode 2.x agents by their permissions: list"
 node --experimental-strip-types scripts/test-opencode-plugin.mjs
 assert_grep 'AGENTS\.md|OpenCode' "$ROOT/AGENTS.md.tmpl" "OpenCode AGENTS template must be present"
 assert_grep 'story-long-write|story-short-write|story-review' "$ROOT/AGENTS.md.tmpl" "OpenCode AGENTS template must mention story skill routing"

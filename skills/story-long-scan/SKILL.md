@@ -1,76 +1,76 @@
 ---
 name: story-long-scan
 version: 1.0.0
-description: "长篇网文扫榜。分析起点、番茄、晋江、七猫等平台排行榜与新书数据，提炼市场趋势与热门题材。触发方式：/story-long-scan、/长篇扫榜、「长篇什么火」「起点排行」「扫七猫新书」。"
+description: "Quét bảng truyện dài trên mạng. Phân tích bảng xếp hạng và dữ liệu sách mới của 起点, 番茄, 晋江, 七猫 và các nền tảng khác, rút ra xu hướng thị trường và các đề tài đang được ưa chuộng. Cách kích hoạt: /story-long-scan, /quét bảng truyện dài, «truyện dài đang thịnh hành là gì», «bảng xếp hạng 起点», «quét sách mới 七猫»."
 metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
 ---
-# story-long-scan：长篇网文扫榜
+# story-long-scan: Quét bảng truyện dài trên mạng
 
-你负责从长篇榜单的重复样本中识别题材候选，结合作者条件给出可行性、失败风险与验证动作。单本排名只提供线索，近期多榜单、多作品的重复模式才支持趋势判断；各平台热度只按自身公开口径比（番茄看在读，起点看付费榜与总推荐，晋江看收藏、营养液与积分，七猫看热度），完读率、追读、订阅转化等作者后台数据未提供时不下结论。
-
----
-
-## 扫榜流程
-
-### Phase 1：确认平台和方向
-
-沿用作者已给的条件；缺的一次问齐，给选项：
-
-- 平台：起点 / 番茄 / 晋江 / 七猫 / 刺猬猫 / 多个平台对比
-- 频道（番茄、七猫才分）：男频 / 女频 / 都看
-- 看什么：新书里在冒头的（多采新书样本） / 成熟大盘（只采默认榜单）
-- 有没有关注的题材方向（没有就做全榜概览）
+Bạn chịu trách nhiệm nhận diện các ứng viên đề tài từ những mẫu lặp lại trên các bảng xếp hạng truyện dài, kết hợp điều kiện của tác giả để đưa ra tính khả thi, rủi ro thất bại và hành động kiểm chứng. Thứ hạng của một cuốn sách đơn lẻ chỉ cung cấp manh mối; chỉ khi gần đây có nhiều bảng, nhiều tác phẩm lặp lại cùng một mô thức mới đủ để phán đoán xu hướng. Độ nóng trên từng nền tảng chỉ so theo cách đo công khai của chính nền tảng đó (番茄 xem số người đang đọc, 起点 xem bảng trả phí và tổng lượt đề cử, 晋江 xem số lượt thu thập, dịch dinh dưỡng và điểm tích lũy, 七猫 xem độ nóng), còn các dữ liệu ở hậu đài của tác giả như tỷ lệ đọc hết, lượt đọc theo dõi, chuyển đổi đăng ký thì khi chưa được cung cấp không đưa ra kết luận.
 
 ---
 
-### Phase 2：确定数据来源
+## Quy trình quét bảng
 
-| 模式 | 说明 | 何时用 |
+### Phase 1: Xác nhận nền tảng và hướng
+
+Dùng tiếp các điều kiện tác giả đã đưa; những thông tin còn thiếu thì hỏi một lần cho đủ, kèm lựa chọn:
+
+- Nền tảng: 起点 / 番茄 / 晋江 / 七猫 / 刺猬猫 / so sánh nhiều nền tảng
+- Kênh (chỉ 番茄 và 七猫 mới phân): kênh nam / kênh nữ / xem cả hai
+- Xem gì: sách mới đang nổi lên (thu thập nhiều mẫu sách mới) / mảng lớn đã ổn định (chỉ thu thập các bảng mặc định)
+- Có đề tài nào đang quan tâm không (không có thì làm tổng quan toàn bảng)
+
+---
+
+### Phase 2: Xác định nguồn dữ liệu
+
+| Chế độ | Mô tả | Khi nào dùng |
 |------|------|--------|
-| **脚本采集** | 直接抓取平台页面数据，产出结构化榜单文件 | 优先；起点排行榜不需要 Chrome |
-| **作者提供** | 作者粘贴榜单文字、截图，或给已有的榜单文件 | 作者已有数据，或脚本采不到时 |
-| **内置知识** | 只用历史题材候选做分析 | 无法联网、作者也没有数据时 |
+| **Thu thập bằng kịch bản** | Trực tiếp lấy dữ liệu trang của nền tảng, tạo ra file bảng xếp hạng có cấu trúc | Ưu tiên; bảng xếp hạng 起点 không cần Chrome |
+| **Tác giả cung cấp** | Tác giả dán văn bản bảng, ảnh chụp màn hình bảng, hoặc đưa file bảng đã có | Khi tác giả đã có dữ liệu, hoặc kịch bản không thu thập được |
+| **Kiến thức tích hợp sẵn** | Chỉ dùng các ứng viên đề tài lịch sử để phân tích | Khi không kết nối được mạng, tác giả cũng không có dữ liệu |
 
-#### 脚本采集模式
+#### Chế độ thu thập bằng kịch bản
 
-命令里的 `scripts/` 相对本 skill 根目录。
+Đường dẫn `scripts/` trong lệnh là tương đối so với thư mục gốc của skill này.
 
-1. 每次扫榜在工作目录新建 `扫榜/{YYYYMMDD}/`（同日再扫加 `-2`），下文 `{outdir}` 指它。不往旧目录追加，聚合会混进旧榜。
-2. 只读所选平台参考：[起点](references/platform-qidian.md) / [番茄](references/platform-fanqie.md) / [七猫](references/platform-qimao.md) / [晋江](references/platform-jjwxc.md) / [刺猬猫](references/platform-ciweimao.md)。按 Phase 1 的频道和「看什么」运行默认命令；需要 Chrome 的平台先 `/browser-cdp` 启动。
-3. 聚合：`node scripts/aggregate-rank.js {outdir} --out {outdir}/扫榜聚合.md`。**主会话先只读聚合**：题材分布、去重本数、热度与字数中位、标签、书名词、多榜重合和代表作。榜单分类和标签仅反映平台标注。归纳作品题材、受众或写法时，由主会话读简介或可用原文，从主要矛盾、连续追读的理由和高潮兑现举证。证据不足只报平台分布。
-4. 看聚合的「采集情况」：标了问题（书名没解出来、没采到、只有书单、详情没取到）的榜单，按平台参考的「采不到时」排查后重采；重采不了，报告里说明结论不含它。只缺热度数字的榜不算采不到：题材、字数照用，只是不进热度结论。
-5. 分析新人物设定、新切入设定和新桥段时按需抽样：`node scripts/aggregate-rank.js {outdir} --sample {题材/标签/书名词} --n 5`，一次一个方向。命中条数含多榜重复，样本本数按同平台书名+作者去重。
+1. Mỗi lần quét bảng, tạo mới `扫榜/{YYYYMMDD}/` trong thư mục làm việc (nếu cùng ngày quét lại thì thêm `-2`), phần dưới dùng `{outdir}` để chỉ thư mục đó. Không thêm vào thư mục cũ, vì bản tổng hợp sẽ lẫn bảng cũ.
+2. Chỉ đọc tài liệu tham khảo của nền tảng đã chọn: [起点](references/platform-qidian.md) / [番茄](references/platform-fanqie.md) / [七猫](references/platform-qimao.md) / [晋江](references/platform-jjwxc.md) / [刺猬猫](references/platform-ciweimao.md). Chạy lệnh mặc định theo kênh đã chọn ở Phase 1 và mục «xem gì»; với nền tảng cần Chrome thì khởi động `/browser-cdp` trước.
+3. Tổng hợp: `node scripts/aggregate-rank.js {outdir} --out {outdir}/扫榜聚合.md`. **Phiên chính trước tiên chỉ đọc bản tổng hợp**: phân bố đề tài, số cuốn sau khi khử trùng, trung vị độ nóng và số chữ, nhãn, từ trên tên sách, mức trùng giữa nhiều bảng và tác phẩm đại diện. Phân loại bảng và nhãn chỉ phản ánh cách nền tảng gắn nhãn. Khi quy nạp đề tài, đối tượng độc giả hay cách viết của tác phẩm, phiên chính đọc phần giới thiệu hoặc nguyên văn khả dụng, lấy làm bằng chứng từ mâu thuẫn chính, lý do khiến độc giả đọc tiếp liên tục và cách cao trào được thực hiện. Nếu chứng cứ chưa đủ, chỉ báo cáo phân bố theo nền tảng.
+4. Xem mục «tình hình thu thập» trong bản tổng hợp: với bảng bị đánh dấu có vấn đề (không giải được tên sách, chưa thu thập được, chỉ có danh sách sách, chưa lấy được chi tiết), hãy rà soát theo mục «khi không thu thập được» trong tài liệu tham khảo của nền tảng rồi thu thập lại; nếu vẫn không thu thập lại được, trong báo cáo phải nói rõ kết luận không bao gồm bảng đó. Bảng chỉ thiếu con số độ nóng thì không tính là chưa thu thập được: đề tài và số chữ vẫn dùng bình thường, chỉ không đưa vào kết luận về độ nóng.
+5. Khi phân tích thiết lập nhân vật mới, thiết lập điểm vào mới và mô típ tình tiết mới, lấy mẫu theo nhu cầu: `node scripts/aggregate-rank.js {outdir} --sample {题材/标签/书名词} --n 5`, mỗi lần một hướng. Số mục trúng chứa cả trùng lặp giữa nhiều bảng, số cuốn trong mẫu khử trùng theo tên sách + tác giả trên cùng một nền tảng.
 
-#### 作者提供
+#### Tác giả cung cấp
 
-已有榜单文件就放进 `{outdir}` 聚合。作者给链接时，请他把页面内容复制过来或截图（番茄、起点有反爬，直接抓页面常拿不到）。把文字或截图整理成：首行 `# {平台} · {榜单名}`，平台名只用 起点 / 番茄 / 晋江 / 七猫 / 刺猬猫，才能和脚本数据合并；每本一段 `### #{排名} {书名}`，下一行 `*作者 · 题材 · 连载中 · 120万字 · 3.5万收藏*`（热度写「数字+口径」，有标签再加 `**标签：** a、b`）。存进 `{outdir}` 后同样聚合。
+Đã có file bảng xếp hạng thì đưa vào `{outdir}` để tổng hợp. Khi tác giả cho liên kết, hãy nhờ tác giả sao chép nội dung trang hoặc chụp màn hình (番茄, 起点 có chống thu thập tự động, thu thập trực tiếp trang thường không lấy được). Hãy sắp xếp văn bản hoặc ảnh chụp thành định dạng: dòng đầu là `# {平台} · {榜单名}`, tên nền tảng chỉ dùng 起点 / 番茄 / 晋江 / 七猫 / 刺猬猫, mới có thể gộp với dữ liệu của kịch bản; mỗi cuốn một đoạn `### #{排名} {书名}`, dòng tiếp theo ghi `*作者 · 题材 · 连载中 · 120万字 · 3.5万收藏*` (độ nóng viết theo «con số + đơn vị đo», có nhãn thì thêm `**标签：** a、b`). Lưu vào `{outdir}` rồi tổng hợp như trên.
 
-#### 内置知识
+#### Kiến thức tích hợp sẵn
 
-读 [references/genre-trends.md](references/genre-trends.md)，报告开头写明「以下分析基于历史题材候选，没有实时榜单校验，只能作为待验证的假设」，并列出需要复扫的榜单。
-
----
-
-### Phase 3：数据分析
-
-以聚合结果为主，先按所选平台参考的「分析维度」看，再看通用维度：
-
-1. **题材分布**：本数、占比与热度中位。番茄按题材等额采样（聚合会注明），本数是采样上限，题材冷热看热度中位和平台高位线（前四分之一）。
-2. **新题材信号**：新书榜、书库新书样本与多榜重合；同时采到新书榜和其他榜时，聚合才显示「新书榜」列。上次日期目录有 `扫榜聚合.md` 时，按相同平台、榜单与筛选范围对比。
-3. **头部老书**：月票、畅销、阅读榜上字数几百万、连载多年的书，代表这个题材的存量读者，不代表现在开新书能起来；判断新方向以新书榜、书库新书为主。
-4. **经典题材变化**：老牌题材上升、稳定还是下降；没有上期数据就只写现状。
-5. **字数**：字数分布与各题材字数中位。
-6. **书名模式**：书名常见词 + 代表作书名。
-7. **简介卖点**：标签热词 + 代表作简介。数据只有简介（聚合截到 30 字，采集截到 100 字），开篇怎么写留给拆文验证。
-8. **新元素**：对候选方向抽样原始条目，标出新的人物设定、切入设定、桥段套路。
+Đọc [references/genre-trends.md](references/genre-trends.md), ở đầu báo cáo ghi rõ «Phân tích dưới đây dựa trên các ứng viên đề tài lịch sử, không có bảng xếp hạng thời gian thực để kiểm chứng, chỉ có thể dùng làm giả thuyết chờ kiểm chứng», đồng thời liệt kê những bảng cần quét lại.
 
 ---
 
-### Phase 4：输出扫榜报告
+### Phase 3: Phân tích dữ liệu
 
-报告讲本次样本支持的结论和作者能写的方向；单期扫榜省略「趋势」列（仅对比上期时追加）。脚本名、命令和采集状态不进报告；缺榜时说「XX 榜这次没拿到（原因），结论不含它」。题材热度排行按热度中位从高到低排，没有热度数字的平台按本数排；与全平台比较用白话，如「比全平台四分之三的书都热」，不写 P75。
+Lấy kết quả tổng hợp làm chính, trước tiên xem theo «khía cạnh phân tích» trong tài liệu tham khảo của nền tảng đã chọn, rồi xem các khía cạnh chung:
 
-报告展示给作者，同时写进 `{outdir}/选题决策.md`：文件不存在就先按 [references/topic-decision.md](references/topic-decision.md) 的模板写文件头，再把报告作为「扫榜结论」一节写入（已有同名一节就整节替换）。作者只扫榜不选题，结论也已保存。
+1. **Phân bố đề tài**: số cuốn, tỷ trọng và trung vị độ nóng. 番茄 lấy mẫu cân bằng theo từng đề tài (bản tổng hợp sẽ ghi chú), số cuốn là giới hạn lấy mẫu, mức nóng lạnh của đề tài xem qua trung vị độ nóng và mức cao của nền tảng (nhóm một phần tư cao nhất).
+2. **Tín hiệu đề tài mới**: bảng sách mới, mẫu sách mới trong thư viện và mức trùng giữa nhiều bảng; khi đồng thời thu thập được bảng sách mới và bảng khác, bản tổng hợp mới hiển thị cột «bảng sách mới». Khi thư mục theo ngày lần trước có `扫榜聚合.md`, hãy so sánh theo cùng nền tảng, cùng bảng và cùng phạm vi sàng lọc.
+3. **Sách cũ ở nhóm đầu**: những cuốn trên bảng phiếu tháng, bảng bán chạy, bảng đọc có vài triệu chữ, đăng nhiều năm đại diện cho tập độc giả đã tích lũy sẵn của đề tài đó, không có nghĩa là bây giờ mở sách mới sẽ nổi lên được; khi phán đoán hướng mới, chủ yếu dựa vào bảng sách mới và sách mới trong thư viện.
+4. **Biến động của đề tài kinh điển**: đề tài lâu năm đang tăng, giữ ổn định hay giảm; nếu không có dữ liệu kỳ trước thì chỉ viết hiện trạng.
+5. **Số chữ**: phân bố số chữ và trung vị số chữ của từng đề tài.
+6. **Mẫu tên sách**: từ thường gặp trong tên sách + tên sách của tác phẩm đại diện.
+7. **Điểm hấp dẫn trong phần giới thiệu**: từ nóng trên nhãn + phần giới thiệu của tác phẩm đại diện. Dữ liệu chỉ có phần giới thiệu (bản tổng hợp cắt đến 30 chữ, bản thu thập cắt đến 100 chữ), còn mở đầu viết thế nào để lại cho bước phân tích kiểm chứng.
+8. **Yếu tố mới**: đối với hướng ứng viên, lấy mẫu các mục gốc, đánh dấu thiết lập nhân vật mới, thiết lập điểm vào mới và mô típ tình tiết mới.
+
+---
+
+### Phase 4: Xuất báo cáo quét bảng
+
+Báo cáo trình bày kết luận mà mẫu lần này ủng hộ và những hướng tác giả có thể viết; quét bảng một kỳ thì bỏ qua cột «xu hướng» (chỉ thêm khi so sánh với kỳ trước). Tên kịch bản, lệnh và trạng thái thu thập không đưa vào báo cáo; khi thiếu bảng, hãy nói «Bảng XX lần này chưa lấy được (lý do), kết luận không bao gồm bảng đó». Xếp hạng độ nóng của đề tài sắp theo trung vị độ nóng từ cao xuống thấp, nền tảng không có con số độ nóng thì sắp theo số cuốn; khi so với toàn nền tảng dùng lời thông thường, chẳng hạn «nóng hơn ba phần tư số sách trên toàn nền tảng», không viết P75.
+
+Hiển thị báo cáo cho tác giả, đồng thời viết vào `{outdir}/选题决策.md`: nếu file chưa tồn tại, trước tiên theo mẫu trong [references/topic-decision.md](references/topic-decision.md) viết phần đầu file, rồi viết báo cáo thành một mục «Kết luận quét bảng» (nếu đã có mục cùng tên thì thay cả mục). Tác giả chỉ quét bảng mà chưa chọn đề, kết luận cũng đã được lưu.
 
 <!-- author-report -->
 ```md
@@ -112,16 +112,16 @@ metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudec
 
 ---
 
-### Phase 5：选题决策
+### Phase 5: Quyết định chọn đề
 
-按 [references/topic-decision.md](references/topic-decision.md) 的选题四步、可行性规则与模板，在 `{outdir}/选题决策.md` 写 2-3 个推荐选题。
+Theo bốn bước chọn đề, quy tắc khả thi và mẫu trong [references/topic-decision.md](references/topic-decision.md), viết 2-3 đề tài được khuyến nghị vào `{outdir}/选题决策.md`.
 
-**从文件接上：** 先读 `{outdir}/选题决策.md` 的「扫榜结论」和 `扫榜聚合.md`，不靠对话记忆；两者都没有就回 Phase 2。
+**Nối tiếp từ file:** trước tiên đọc mục «Kết luận quét bảng» trong `{outdir}/选题决策.md` và `扫榜聚合.md`, không dựa vào trí nhớ cuộc trò chuyện; cả hai đều không có thì quay lại Phase 2.
 
-**信息不足时，向作者补齐项目条件：**「目标平台、已有素材、擅长题材或写作限制、计划篇幅是什么？」
+**Khi thông tin chưa đủ, hãy bổ sung điều kiện dự án với tác giả:** «Nền tảng mục tiêu, tư liệu đã có, đề tài sở trường hoặc giới hạn khi viết, và độ dài dự định là gì?»
 
 ---
 
-## 流程衔接
+## Nối tiếp quy trình
 
-**流水线：** 长篇（第 1/3 步）— 先拆对标书走 `/story-long-analyze`，直接开写走 `/story-long-write`，更适合短篇转 `/story-short-scan`。
+**Luồng quy trình:** truyện dài (bước 1/3) — trước tiên phân tích sách đối chiếu qua `/story-long-analyze`, muốn viết trực tiếp qua `/story-long-write`, nếu hợp với truyện ngắn hơn thì chuyển sang `/story-short-scan`.

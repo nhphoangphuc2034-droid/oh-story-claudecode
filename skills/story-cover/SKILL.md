@@ -1,58 +1,58 @@
 ---
 name: story-cover
 version: 1.0.0
-description: "小说封面生成与提示词设计。根据书名、作者名和题材构建封面提示词；用户只要提示词时不生图，要求封面图时调用 GPT-Image-2.6，Codex CLI 优先使用内置 ImageGen。触发方式：/story-cover、/封面、「帮我做个封面」「生成封面图」「封面提示词」「封面设计」。"
+description: "Thiết kế prompt và tạo bìa tiểu thuyết mạng. Xây dựng prompt bìa dựa trên tên sách, tên tác giả và đề tài; khi người dùng chỉ cần prompt thì không tạo ảnh, khi cần ảnh bìa thì gọi GPT-Image-2.6, còn Codex CLI ưu tiên dùng ImageGen tích hợp sẵn. Cách kích hoạt: /story-cover, giúp tôi làm một bìa, tạo ảnh bìa, prompt bìa, thiết kế bìa."
 metadata: {"openclaw":{"requires":{"env":["GPT_IMAGE_API_KEY"],"bins":["curl","jq","base64"]},"primaryEnv":"GPT_IMAGE_API_KEY","source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
 ---
-# story-cover：小说封面生成
+# story-cover: Tạo bìa tiểu thuyết mạng
 
-根据书名和题材生成包含书名、笔名的完整封面，让读者一眼看出题材和氛围。
+Dựa trên tên sách và đề tài, tạo một bìa hoàn chỉnh có tên sách và bút danh, để người đọc nhìn một cái là nhận ra đề tài và không khí của tác phẩm.
 
-**仅提示词模式**：用户只要提示词，或 `story-publish` 选了仅提示词时，只做 Step 1-3，交付完整提示词，不需要生图工具、API Key 或输出目录；要封面图才继续 Step 4-6。由 `story-publish` 调用时，它传来的已确认书名、简介、笔名、平台和题材不再重问；结束时返回完整提示词原文，生图成功再附图片路径和质量检查结果，失败就说明原因。
+**Chỉ dùng prompt**: khi người dùng chỉ cần prompt, hoặc `story-publish` đã chọn chế độ chỉ dùng prompt, chỉ làm Step 1-3, giao prompt hoàn chỉnh, không cần công cụ tạo ảnh, API Key hay thư mục đầu ra; muốn có ảnh bìa mới tiếp tục Step 4-6. Khi do `story-publish` gọi, tên sách, phần giới thiệu, bút danh, nền tảng và đề tài đã được xác nhận mà nó truyền sang sẽ không hỏi lại; khi kết thúc thì trả về nguyên văn prompt hoàn chỉnh, tạo ảnh thành công mới đính kèm đường dẫn ảnh và kết quả kiểm tra chất lượng, thất bại thì giải thích nguyên nhân.
 
 ---
 
-## 生成通路
+## Các đường tạo ảnh
 
-- **内置生图（优先）**：当前会话可调 Codex `$imagegen` / `image_gen` 或 Antigravity `generate_image` / `image-generator` 时，直接调用生成并保存，无需 `OPENAI_API_KEY` 或 `GPT_IMAGE_API_KEY`，不跑 `curl`。
-- **API 回退**：仅在无内置工具或用户指定 API 时使用，需 `GPT_IMAGE_API_KEY`；变量和命令见 [references/api-fallback.md](references/api-fallback.md)，走该通路再读。工具缺失不等于订阅不支持生图；内置失败先报错，不会不经提示切到收费 API。
+- **Tạo ảnh bằng công cụ tích hợp sẵn (ưu tiên)**: khi phiên hiện tại gọi được Codex `$imagegen` / `image_gen` hoặc Antigravity `generate_image` / `image-generator`, gọi trực tiếp để tạo và lưu, không cần `OPENAI_API_KEY` hoặc `GPT_IMAGE_API_KEY`, không chạy `curl`.
+- **Dự phòng bằng API**: chỉ dùng khi không có công cụ tích hợp sẵn hoặc người dùng chỉ định dùng API, cần `GPT_IMAGE_API_KEY`; biến và lệnh xem tại [references/api-fallback.md](references/api-fallback.md), khi đi theo đường này mới đọc. Thiếu công cụ không có nghĩa là gói thuê bao không hỗ trợ tạo ảnh; công cụ tích hợp sẵn thất bại thì báo lỗi trước, sẽ không tự ý chuyển sang API thu phí mà không báo cho người dùng.
 
-## 生成流程
+## Quy trình tạo ảnh
 
-### Step 1：收集信息
+### Step 1: Thu thập thông tin
 
-先找当前书：项目根 `.active-book` 指向项目内现有目录即当前书；否则从项目根往下最多 4 层找（跳过 `.` 开头目录、`node_modules`、`拆文库/`、`对标/`），含 `追踪/`、`正文/` 子目录、`正文.md` 文件、`设定/题材定位.md`，或同时含 `设定.md` 与 `小节大纲.md` 的是书目录，多本时请作者选。有 `正文/` 或 `设定/` 子目录为长篇，有 `正文.md` 或 `设定.md` 为短篇。找到后读：
+Trước hết tìm cuốn sách hiện tại: `.active-book` ở thư mục gốc dự án trỏ tới một thư mục đã tồn tại trong dự án thì đó là sách hiện tại; nếu không, từ thư mục gốc dự án tìm xuống tối đa 4 tầng (bỏ qua các thư mục bắt đầu bằng `.`, `node_modules`, `拆文库/`, `对标/`), có thư mục con `追踪/` và `正文/`, có file `正文.md`, có `设定/题材定位.md`, hoặc đồng thời có `设定.md` và `小节大纲.md` thì là thư mục sách, có nhiều cuốn thì mời tác giả chọn. Có thư mục con `正文/` hoặc `设定/` là tiểu thuyết dài kỳ, có `正文.md` hoặc `设定.md` là truyện ngắn. Tìm thấy rồi thì đọc:
 
-- 长篇：`设定/题材定位.md`「基本信息」的书名、题材类型、目标平台、核心梗；
-- 短篇：`设定.md`「基本信息」的标题、目标平台、目标情绪，以及「一句话梗概」「这篇用的套路」（旧书叫「题材招式」）。
+- Tiểu thuyết dài kỳ: tên sách, loại đề tài, nền tảng mục tiêu, điểm nhấn cốt lõi trong phần "Thông tin cơ bản" của file thiết lập `设定/题材定位.md`;
+- Truyện ngắn: tiêu đề, nền tảng mục tiêu, cảm xúc mục tiêu trong phần "Thông tin cơ bản" của `设定.md`, cùng "Tóm tắt một câu" và "Mô típ dùng trong bài này" (sách cũ gọi là "Chiêu thức đề tài").
 
-已有或调用方传入的已确认字段不再问；笔名没有明确提供时才问。没有书目录或缺项时，用宿主可用的提问方式一次问齐缺少的书名、笔名、目标平台。
+Các trường đã có sẵn hoặc bên gọi đã truyền vào và đã xác nhận thì không hỏi lại; bút danh không được cung cấp rõ ràng mới hỏi. Không có thư mục sách hoặc thiếu mục nào, dùng phương thức đặt câu hỏi mà môi trường đang chạy hỗ trợ để hỏi một lần cho đủ tên sách, bút danh, nền tảng mục tiêu còn thiếu.
 
-> **书名和笔名必填**：缺任一时先问作者，不编造或留空（`story-publish` 仅提示词草案可用 `{笔名}` 占位并列待确认，进 Step 4 生图前补齐）。
+> **Tên sách và bút danh là bắt buộc**: thiếu một trong hai thì hỏi tác giả trước, không bịa ra hoặc bỏ trống (`story-publish` ở bản thảo chỉ dùng prompt có thể để `{笔名}` làm chỗ chờ điền và liệt vào danh mục chờ xác nhận, trước khi vào Step 4 để tạo ảnh phải bổ sung cho đủ).
 
-选填：参考图 `REF_IMAGE`（本地路径或 URL）、风格偏好；参考图的用法见 Step 4。
+Tuỳ chọn: ảnh tham khảo `REF_IMAGE` (đường dẫn cục bộ hoặc URL), sở thích phong cách; cách dùng ảnh tham khảo xem Step 4.
 
-**保存位置**：有书目录时存到 `{书目录}/封面/`，不用问；没有书目录时用 `./covers/{书名}/封面/`。下文 `BOOK_DIR` 指 `封面/` 的上一层。
+**Nơi lưu**: có thư mục sách thì lưu vào `{书目录}/封面/`, không cần hỏi; không có thư mục sách thì dùng `./covers/{书名}/封面/`. Bên dưới `BOOK_DIR` chỉ thư mục cấp trên của `封面/`.
 
-**按目标平台定比例和上传尺寸**：番茄、起点、七猫常用 600×800（**3:4**），晋江常用 200×280（约 **5:7**），未说明规格的平台按竖版 **3:4** 或 **2:3** 交付；作者给出上传像素时按该尺寸导出，避免二次裁剪切掉书名或笔名。平台画风见 [references/cover-styles.md](references/cover-styles.md)「平台风格」。
+**Định tỉ lệ và kích thước tải lên theo nền tảng mục tiêu**: 番茄 , 起点 , 七猫 thường dùng 600×800 (**3:4**), 晋江 thường dùng 200×280 (khoảng **5:7**), nền tảng không nêu rõ quy cách thì giao theo bản dọc **3:4** hoặc **2:3**; tác giả đưa số pixel tải lên thì xuất theo kích thước đó, tránh lần cắt thứ hai làm cắt mất tên sách hoặc bút danh. Phong cách vẽ theo nền tảng xem "Phong cách nền tảng" trong [references/cover-styles.md](references/cover-styles.md).
 
-### Step 2：题材判定
+### Step 2: Xác định đề tài
 
-优先沿用作者已确认的封面风格。未定时，主会话看核心梗、主角关系、时代和主冲突。材料不够就读大纲或正文，找到读者最该期待的场面或意象，再从 [references/cover-styles.md](references/cover-styles.md) 选合适的画法。书名、发布分类和频道只作背景信息。
+Ưu tiên giữ phong cách bìa mà tác giả đã xác nhận. Chưa định thì phiên làm việc chính xem điểm nhấn cốt lõi, quan hệ nhân vật chính, thời đại và xung đột chính. Tư liệu không đủ thì đọc đại cương hoặc chính văn, tìm cảnh hoặc hình tượng mà người đọc đáng kỳ vọng nhất, rồi từ [references/cover-styles.md](references/cover-styles.md) chọn cách vẽ phù hợp. Tên sách, phân loại phát hành và kênh chỉ làm thông tin nền.
 
-跨类型作品围绕最能体现主冲突的画面选色彩、构图和字体，库中无合适画法可据原文自定。若仍缺故事或视觉依据，合并到本轮待确认项。交付提示词或 Step 4 方案时，用一句话说清选画面的故事依据。
+Tác phẩm thuộc nhiều thể loại thì quanh hình ảnh thể hiện rõ nhất xung đột chính mà chọn màu sắc, bố cục và kiểu chữ, trong kho không có cách vẽ phù hợp có thể tự định theo nguyên văn. Nếu vẫn thiếu căn cứ về truyện hoặc hình ảnh, gộp vào các mục chờ xác nhận của lượt này. Khi giao prompt hoặc phương án Step 4, dùng một câu nói rõ căn cứ truyện của việc chọn hình ảnh đó.
 
-### Step 3：构建提示词
+### Step 3: Xây dựng prompt
 
-提示词 = **文字层** + **风格层** + **画面层**。设计指令用英文，书名和笔名保留作者提供的原文。所选题材的字体、标签、色彩、人物、背景、光效都在「风格库」同一节里查。
+Prompt = **Lớp chữ** + **Lớp phong cách** + **Lớp hình ảnh**. Chỉ dẫn thiết kế dùng tiếng Anh, tên sách và bút danh giữ nguyên văn tác giả cung cấp. Kiểu chữ, nhãn, màu sắc, nhân vật, nền, hiệu ứng ánh sáng của đề tài đã chọn đều tra trong cùng một mục "Thư viện phong cách".
 
-**文字层**：GPT-Image-2.6 可直接渲染中文。书名上方居中，笔名下方居中；笔名用 `small`、`at bottom center`、底部留白，与书名呼应且不抢焦点，颜色与背景有对比，可加克制细线或微光（极简风可不加）。
+**Lớp chữ**: GPT-Image-2.6 có thể trực tiếp kết xuất chữ tiếng Trung. Tên sách ở phía trên chính giữa, bút danh ở phía dưới chính giữa; bút danh dùng `small` và `at bottom center`, giữ khoảng trắng phía dưới, khớp với tên sách mà không chiếm trọng tâm, màu sắc tương phản với nền, có thể thêm đường kẻ mảnh tiết chế hoặc ánh sáng nhẹ (phong cách tối giản có thể không thêm).
 
-**风格层**：目标平台在「平台风格」表里有对应时取其关键词串；无对应（如黑岩、点众）时省掉。
+**Lớp phong cách**: nền tảng mục tiêu có mục tương ứng trong bảng "Phong cách nền tảng" thì lấy chuỗi từ khóa của nó; không có tương ứng (như 黑岩 , 点众 ) thì bỏ qua.
 
-**画面层**：题材的风格标签、人物、背景、色彩、光效，加一种构图（见「构图变体」）。
+**Lớp hình ảnh**: nhãn phong cách, nhân vật, nền, màu sắc, hiệu ứng ánh sáng của đề tài, cộng thêm một kiểu bố cục (xem "Biến thể bố cục").
 
-完整提示词模板（唯一一份，示例和改版都按它拼）：
+Mẫu prompt hoàn chỉnh (chỉ một bản duy nhất, ví dụ và bản sửa đều lắp theo nó):
 
 ```
 Chinese web novel cover design, [平台风格].
@@ -63,27 +63,27 @@ Author name '{笔名}' at bottom center in [笔名字体].
 Professional book cover, high detail digital painting, portrait [平台比例：如 3:4 / 5:7 / 2:3] ratio, keep title and author name inside the central safe area away from edges (inner ~85%), no watermark, no plastic AI sheen, no cheap neon flare
 ```
 
-仅提示词模式在这里交付 1-3 个完整提示词方案后结束；还没确认的画面细节写成可选方向，不当成小说里的事实。
+Chỉ dùng prompt thì ở đây giao 1-3 phương án prompt hoàn chỉnh rồi kết thúc; chi tiết hình ảnh chưa xác nhận viết thành hướng tuỳ chọn, không coi thành sự thật trong tiểu thuyết mạng.
 
-写法要点：人物写清服饰、姿态、发型、表情、道具（勿只写 `a man`）；背景分前景/中景/远景三层；光效写清方向和颜色；用 `digital painting style` 不用 `photo`。
+Điểm cần chú ý khi viết: nhân vật viết rõ trang phục, tư thế, kiểu tóc, biểu cảm, đạo cụ (đừng chỉ viết `a man`); nền chia ba lớp tiền cảnh / trung cảnh / hậu cảnh; hiệu ứng ánh sáng viết rõ hướng và màu; dùng `digital painting style` thay vì `photo`.
 
-### Step 4：选方案并生成
+### Step 4: Chọn phương án và tạo ảnh
 
-先从「构图变体」里挑 2-3 种适合本题材的构图，每种用一句话描述画面（构图、主色、书名字体），连同 Step 2 定的题材一起给作者挑。作者选定后只生成那一张；作者说「都出」时每个方案单独生成一次。
+Trước hết từ "Biến thể bố cục" chọn ra 2-3 kiểu bố cục phù hợp với đề tài của cuốn này, mỗi kiểu dùng một câu mô tả hình ảnh (bố cục, màu chủ đạo, kiểu chữ tên sách), cùng với đề tài đã định ở Step 2 đưa cho tác giả chọn. Tác giả chọn xong chỉ tạo tấm đó; tác giả nói "làm hết" thì mỗi phương án tạo riêng một lần.
 
-#### 内置生图（Codex / Antigravity，优先）
+#### Tạo ảnh bằng công cụ tích hợp sẵn (Codex / Antigravity, ưu tiên)
 
-1. 用 Step 3 的完整提示词调用 `image_gen`（Codex）或 `generate_image` / `image-generator`（Antigravity）。比例和安全区写进提示词，不传 `GPT_IMAGE_MODEL`、`GPT_IMAGE_SIZE`、`response_format` 等 API 参数。
-2. 有 `REF_IMAGE` 时，本地文件先载入会话（或传给 `image-generator`）；URL 先下载再载入。说明是编辑目标还是风格参考，并列出须保持的内容。
-3. 先创建 `BOOK_DIR/封面/`，把生成的图片复制为 `封面_vN.png`（`N` 自增不覆盖旧版）；保留 `$CODEX_HOME/generated_images/` 等原文件，并存同名 `.prompt.txt`（有参考图再存 `.ref.txt`）。确认可读后把原图绝对路径交给 Step 5。
+1. Dùng prompt hoàn chỉnh của Step 3 để gọi `image_gen` (Codex) hoặc `generate_image` / `image-generator` (Antigravity). Tỉ lệ và vùng an toàn viết vào prompt, không truyền các tham số API như `GPT_IMAGE_MODEL`, `GPT_IMAGE_SIZE`, `response_format`.
+2. Khi có `REF_IMAGE`, file cục bộ nạp vào phiên trước (hoặc truyền cho `image-generator`); URL tải xuống trước rồi mới nạp. Nêu rõ là đối tượng cần sửa hay tham khảo phong cách, và liệt kê những nội dung phải giữ nguyên.
+3. Trước hết tạo `BOOK_DIR/封面/`, sao chép ảnh đã tạo thành `封面_vN.png` (`N` tự tăng không ghi đè bản cũ); giữ lại các file gốc như `$CODEX_HOME/generated_images/`, đồng thời lưu file `.prompt.txt` cùng tên (có ảnh tham khảo lại lưu thêm `.ref.txt`). Xác nhận đọc được rồi giao đường dẫn tuyệt đối của ảnh gốc cho Step 5.
 
-#### API 回退
+#### Dự phòng bằng API
 
-读 [references/api-fallback.md](references/api-fallback.md)，按其中的环境变量和命令生成；没有参考图走文生图，有参考图走图生图。生成后把原图绝对路径交给 Step 5。
+Đọc [references/api-fallback.md](references/api-fallback.md), làm theo biến môi trường và lệnh trong đó để tạo ảnh; không có ảnh tham khảo thì tạo ảnh từ chữ, có ảnh tham khảo thì tạo ảnh từ ảnh tham khảo. Tạo xong giao đường dẫn tuyệt đối của ảnh gốc cho Step 5.
 
-### Step 5：导出平台上传尺寸（平台有固定像素时）
+### Step 5: Xuất kích thước tải lên nền tảng (khi nền tảng có pixel cố định)
 
-平台有固定上传像素（番茄 600×800）时，把原图**居中裁剪+缩放**到精确尺寸，保持画面比例，原图保留并另存 `_上传` 版。`SRC` 填 Step 4 的原图绝对路径，`TARGET` 填 Step 1 的上传尺寸，不依赖上一段 shell 的临时变量：
+Khi nền tảng có số pixel tải lên cố định ( 番茄 600×800), **cắt giữa + thu phóng** ảnh gốc tới kích thước chính xác, giữ tỉ lệ hình ảnh, ảnh gốc giữ lại và lưu thêm bản `_上传`. `SRC` điền đường dẫn tuyệt đối của ảnh gốc ở Step 4, `TARGET` điền kích thước tải lên đã định ở Step 1, không phụ thuộc biến tạm của đoạn shell phía trên:
 
 ```bash
 SRC='<Step 4 生成的原图绝对路径>'
@@ -112,21 +112,21 @@ if [ -n "$TARGET" ] && [ -f "$SRC" ]; then
 fi
 ```
 
-> 提示词中的中心安全区用于减少裁切风险；导出后仍按 Step 6 检查书名和笔名是否完整。
+> Vùng an toàn trung tâm trong prompt dùng để giảm rủi ro bị cắt; xuất xong vẫn kiểm tra theo Step 6 xem tên sách và bút danh có đầy đủ không.
 
-### Step 6：质量检查 + 迭代
+### Step 6: Kiểm tra chất lượng + lặp lại cải tiến
 
-| 检查项 | 标准 |
+| Hạng mục kiểm tra | Tiêu chuẩn |
 |:-------|:-----|
-| 文字渲染 | 书名、笔名清晰可辨，字体风格匹配题材 |
-| 题材匹配 | 视觉风格与本书题材一致 |
-| 构图合理 | 主体突出，文字不遮挡核心画面 |
-| 平台适配 | 符合目标平台的封面风格 |
-| 平台尺寸 | 比例与平台一致；缩放到上传尺寸后书名、笔名完整可见、未被裁切 |
+| Kết xuất chữ | Tên sách, bút danh rõ ràng dễ nhận, kiểu chữ khớp đề tài |
+| Khớp đề tài | Phong cách hình ảnh nhất quán với đề tài của cuốn này |
+| Bố cục hợp lý | Chủ thể nổi bật, chữ không che khuất hình ảnh cốt lõi |
+| Hợp với nền tảng | Phù hợp phong cách bìa của nền tảng mục tiêu |
+| Kích thước nền tảng | Tỉ lệ nhất quán với nền tảng; thu phóng tới kích thước tải lên rồi tên sách, bút danh vẫn thấy đầy đủ, không bị cắt |
 
-未达标或作者希望调整时，可更换构图、色调、字体或平台风格重出；生僻字多次渲染仍错笔时，可征询作者改出无字底图再自行加字。
+Chưa đạt chuẩn hoặc tác giả muốn điều chỉnh, có thể đổi bố cục, tông màu, kiểu chữ hoặc phong cách nền tảng để tạo lại; chữ hiếm nhiều lần kết xuất vẫn sai nét, có thể hỏi tác giả đổi sang xuất ảnh nền không chữ rồi tự thêm chữ.
 
-交付时这样告诉作者；命令、环境变量和接口报错不贴给作者，失败时用一句话说原因和办法（如「生图接口没配好，需要先设置 API Key」）：
+Khi giao, nói với tác giả như vậy; lệnh, biến môi trường và lỗi giao diện không dán cho tác giả, thất bại thì dùng một câu nói nguyên nhân và cách xử lý (như "Giao diện tạo ảnh chưa cấu hình xong, cần đặt API Key trước"):
 
 <!-- author-report -->
 ```md
