@@ -175,6 +175,7 @@ expected_commands = {
     "story-long-analyze",
     "story-long-scan",
     "story-long-write",
+    "story-publish",
     "story-review",
     "story-setup",
     "story-short-analyze",

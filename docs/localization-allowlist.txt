@@ -5,7 +5,6 @@
 # Chốt ở batch B1; danh sách đầy đủ từ code sẽ được duyệt lại ở B2.
 正文/	Đường dẫn thư mục văn bản chính là hợp đồng dữ liệu bất biến (quyết định 5).
 追踪/	Thư mục trạng thái/truy vết là hợp đồng dữ liệu bất biến (quyết định 5).
-追踪/上下文.md	Tệp ngữ cảnh truy vết là hợp đồng dữ liệu bất biến (quyết định 5).
 拆文库/	Thư mục thư viện phân tích đối chiếu là literal đường dẫn bất biến, bao phủ cả 拆文库/对标 (quyết định 5).
 状态修订：	Khớp trạng thái sửa đổi là nhãn hợp đồng dữ liệu trong tệp truy vết (quyết định 5).
 第N章	Mẫu tên chương dạng placeholder schema 第N章 là hợp đồng đặt tên bất biến (quyết định 5).

@@ -95,30 +95,14 @@ REPORT_CITE_RE = re.compile(r"拆文报告·([\u4e00-\u9fff]+?)第")
 EM_TEMPLATE_HEADING = r"^#{2,3}\s+(?:Stage 3\s+|\d+\.\s*)?情绪模块\.md"
 RHYTHM_TEMPLATE_HEADING = r"^#{2,3}\s+(?:Stage 3\s+|\d+\.\s*)?节奏\.md"
 
-# Cầu tạm song ngữ (B2-fix, OH-B2-FIX-001): các file B2 đã dịch sang tiếng Việt trong
-# khi một số references thuộc B3 còn tiếng Trung, và cùng một thuật ngữ gốc được B2
-# dịch thành các cách diễn đạt khác nhau ở các file khác nhau. Các bảng dưới chuẩn
-# hoá mọi biến thể về một dạng canonical duy nhất để so khớp — không thả lỏng: mỗi
-# biến thể vẫn phải khớp đúng một canonical, tên lạ vẫn fail. Khi B3 dịch xong các
-# references còn lại và thuật ngữ được thống nhất trong prose, phải rà lại và bỏ
-# các cầu tạm này.
-EMOTION_ALIASES = {
-    # Gốc Hán (còn trong topic-match thuộc B3) và biến thể tiếng Việt trong bảng
-    # cảm xúc của story-short-scan -> tên canonical trong bảng Phase 1 của
-    # story-short-write (Loại cảm xúc).
-    "意难平": "Khó nguôi",
-    "Khó nguôi ngoai": "Khó nguôi",
-    "反转震撼": "Đảo ngược chấn động",
-    "Chấn động đảo ngược": "Đảo ngược chấn động",
-    "爽感释放": "Sảng cảm phóng thích",
-    "Giải tỏa sảng khoái": "Sảng cảm phóng thích",
-    "治愈温暖": "Chữa lành ấm áp",
-    "细思极恐": "Càng nghĩ càng sợ",
-    "Sợ hãi khi nghĩ kỹ": "Càng nghĩ càng sợ",
-    "共鸣感动": "Cộng minh cảm động",
-    "Đồng cảm cảm động": "Cộng minh cảm động",
-}
-PLATFORM_ALIASES = {"未定": "chưa định", "其他": "Khác", "khác": "Khác"}
+# Sau OH-B2-FIX-002 prose B2 đã thống nhất một dạng canonical duy nhất (6 tên
+# cảm xúc ở dạng story-short-scan; giá trị đích «chưa định»), nên các entry cầu
+# B2<->B2 (EMOTION_ALIASES theo biến thể tiếng Việt, mục «未定» trong
+# PLATFORM_ALIASES) đã gỡ. Chỉ còn hai cầu cục bộ cho file B3 chưa dịch
+# topic-match.md: bảng cảm xúc tiếng Trung trong check_short_scan_handoff và
+# mapping «未定» -> «chưa định» trong check_short_platforms. Gỡ hai cầu cục bộ
+# đó khi B3 dịch topic-match.md. Không thả lỏng: tên lạ vẫn fail.
+PLATFORM_ALIASES = {"其他": "Khác", "khác": "Khác"}
 LENGTH_ALIASES = {"长篇": "Truyện dài", "短篇": "Truyện ngắn"}
 TASK_LABEL_ALIASES = {
     # Nhãn nhiệm vụ khử mùi: writer template (B2) đã Việt, agent-calls (B3) còn Hán.
@@ -129,8 +113,8 @@ SHORT_SCAN_SECTION_ALIASES = {"khớp chọn đề": "选题匹配"}
 
 
 def canon_emotion(name: str) -> str:
-    name = name.strip()
-    return EMOTION_ALIASES.get(name, name)
+    # B2 đã thống nhất canonical trong prose, không còn bảng cầu biến thể VN.
+    return name.strip()
 
 
 def canon_platform(value: str) -> str:
@@ -553,6 +537,9 @@ def check_short_platforms(repo: Repo) -> list[str]:
         failures.append(f"{TOPIC_MATCH}: 缺少「扫榜平台 → 写作目标平台」对照表（表头含「目标平台」的一列）")
         return failures
     header, rows, col = mapping
+    # Cầu B3 cục bộ: topic-match.md (B3, chưa dịch) còn ghi mục tiêu «未定»;
+    # template B2 đã thống nhất «chưa định» (OH-B2-FIX-002). Gỡ khi B3 dịch file này.
+    b3_topic_platform = {"未定": "chưa định"}
     covered: set[str] = set()
     for row in rows:
         if len(row) <= col:
@@ -560,6 +547,7 @@ def check_short_platforms(repo: Repo) -> list[str]:
         covered.update(split_terms(row[0], "/、 "))
         for target in split_terms(row[col], "/、"):
             target = re.sub(r"[（(].*$", "", target).strip()
+            target = b3_topic_platform.get(target, target)
             if target not in choices:
                 failures.append(
                     f"{TOPIC_MATCH}: 对照表把「{row[0]}」推荐到「{target}」，写作端设定模板只认 {' / '.join(choices)}"
@@ -657,8 +645,18 @@ def check_short_scan_handoff(repo: Repo) -> list[str]:
     if not match:
         failures.append(f"{TOPIC_MATCH}: 模板缺「- 目标情绪：{{…}}」，写作端拿它当候选情绪")
     else:
+        # Cầu B3 cục bộ: topic-match.md (B3, chưa dịch) còn liệt kê tên cảm xúc
+        # tiếng Trung; đổi sang canonical B2 tại đây. Gỡ khi B3 dịch file này.
+        b3_topic_emotion = {
+            "意难平": "Khó nguôi ngoai",
+            "反转震撼": "Chấn động đảo ngược",
+            "爽感释放": "Giải tỏa sảng khoái",
+            "治愈温暖": "Chữa lành ấm áp",
+            "细思极恐": "Sợ hãi khi nghĩ kỹ",
+            "共鸣感动": "Đồng cảm cảm động",
+        }
         for choice in split_terms(re.sub(r"[，,].*$", "", match.group(1)), "/"):
-            if canon_emotion(choice) not in emotions:
+            if b3_topic_emotion.get(choice.strip(), choice.strip()) not in emotions:
                 failures.append(f"{TOPIC_MATCH}: 目标情绪可选「{choice}」，写作端情绪表里没有")
     return failures
 
@@ -1399,7 +1397,7 @@ def check_short_l1_l6_pipeline_contracts(repo: Repo) -> list[str]:
             failures.append(f"{SHORT_VALIDATOR}: 读不出 {const_name}")
         for val in vals:
             if val not in contract:
-                failures.append(f"{SHORT_VALIDATOR}: {const_name} 含「{val}」，但 {SHORT_CONTRACT} 未定义该取值")
+                failures.append(f"{SHORT_VALIDATOR}: {const_name} 含「{val}」，但 {SHORT_CONTRACT} 没有该取值")
 
     # 3) 写作手法.md 与 拆文报告.md 强制小节对齐模板与召回脚本
     for heading in ("量化网感体检表", "原文语感切片", "核心手法拆解"):

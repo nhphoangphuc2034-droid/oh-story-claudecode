@@ -30,7 +30,7 @@ Khi người dùng đã cho nền tảng hoặc hướng thì trực tiếp áp 
 
 1. Chỉ đọc một phần của nền tảng đã chọn: [点众](references/platform-dianzhong.md) / [黑岩](references/platform-heiyan.md) / [nền tảng không có kịch bản](references/manual-rank-input.md). Trong đó có địa chỉ trang, lệnh, trường dữ liệu, rà soát sự cố, chiều phân tích nền tảng và định dạng sắp xếp bảng của tác giả.
 2. Mỗi lần quét bảng tạo mới thư mục đầu ra `扫榜/{YYYYMMDD}/` (cùng ngày quét lại thêm `-2`) lưu bảng lần này, không thêm vào thư mục cũ (tổng hợp sẽ lẫn bảng cũ). Kịch bản tự động đặt tên file, bảng của tác giả theo tham khảo nền tảng đặt tên; nền tảng nào thất bại thì bỏ qua. Khi đối chiếu đọc thư mục ngày trước của `扫榜聚合.md`.
-3. Tổng hợp: `node scripts/aggregate-rank.js {输出目录} --out {输出目录}/扫榜聚合.md --sparse 10 --scale short`. **Phiên chính chỉ đọc bản tổng hợp này**, cần phần giới thiệu gốc và thông tin nhân thiết khi đó mới lấy mẫu: `node scripts/aggregate-rank.js {输出目录} --sample {题材/标签/书名词} --n 5`.
+3. Tổng hợp: `node scripts/aggregate-rank.js {输出目录} --out {输出目录}/扫榜聚合.md --sparse 10 --scale short`. **Phiên chính chỉ đọc bản tổng hợp này**, cần phần giới thiệu gốc và thông tin thiết lập nhân vật khi đó mới lấy mẫu: `node scripts/aggregate-rank.js {输出目录} --sample {题材/标签/书名词} --n 5`.
 4. Xem mục «采集情况» của bản tổng hợp: bảng xếp hạng đánh dấu vấn đề (tên sách không giải ra được, không thu thập được, chi tiết không lấy được) theo tham khảo nền tảng rà soát thu thập lại; thu thập lại không được thì trong báo cáo nói rõ kết luận không chứa nó.
 5. Tác giả gửi yêu cầu mời viết bài đến: nguyên văn lưu vào `征稿要求.md` trong thư mục đầu ra, đề tài, số chữ, ngày hết hạn làm điều kiện cứng.
 
@@ -46,8 +46,8 @@ Khi có mẫu thực tế, lấy «chiều phân tích» của bản tổng hợ
 2. **Điểm nóng đề tài**: căn cứ bản tổng hợp tìm tín hiệu lặp lại, rồi đọc mẫu xác nhận tuyến chính, thiết lập hoặc cảnh lặp lại xuất hiện. Cần đề xuất lưu phái thì theo nội dung thực tế nêu ứng viên và viết căn cứ, xem [ghép chủ đề](references/topic-match.md).
 3. **Phân bố độ dài**: phân bố chữ của bản tổng hợp và trung vị số chữ từng đề tài.
 4. **Cách viết phần giới thiệu và tên sách**: lấy mẫu xem phần giới thiệu đưa xung đột lên trước thế nào, giữ hồi hộp ra sao, quy cách tên sách (phân biệt tên ý tượng/khái niệm cực ngắn kiểu 知乎 vs tiêu đề dài ngôi một dạng hai đoạn kiểu nền tảng đại chúng); có thể đối chiếu [real-market-data](references/real-market-data.md) quy luật thực chứng trong đó.
-5. **Loại kết thúc**: theo kết cục nhận diện được thực tế phân loại (thanh toán minh bạch / cháy rụi truy hối / HE phát đường / sợ hãi để lại khoảng trắng khi nghĩ kỹ / khắc chế hồi ngọt / mở, hoặc ghi tắt HE / BE / mở), chỉ khi mẫu nhìn ra kết cục mới thống kê.
-6. **Mô hình nhân thiết**: lấy mẫu xem loại nhân vật chính lặp lại xuất hiện trong phần giới thiệu.
+5. **Loại kết thúc**: theo kết cục nhận diện được thực tế phân loại (thanh toán minh bạch / cháy rụi truy hối / HE (kết thúc có hậu) ngọt ngào / sợ hãi để lại khoảng trắng khi nghĩ kỹ / ngọt ngào tiết chế, dư vị còn đọng / mở, hoặc ghi tắt HE / BE / mở), chỉ khi mẫu nhìn ra kết cục mới thống kê.
+6. **Mô hình thiết lập nhân vật**: lấy mẫu xem loại nhân vật chính lặp lại xuất hiện trong phần giới thiệu.
 
 | Cảm xúc | Xem sau khi xung đột giải quyết lưu lại cho người đọc cảm giác gì |
 |---|---|

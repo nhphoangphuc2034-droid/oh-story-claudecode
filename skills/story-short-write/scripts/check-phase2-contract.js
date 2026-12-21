@@ -120,13 +120,13 @@ function verify(projectDir, options = {}) {
     isImportedSettings || /^#{1,6}[ \t]*Phase 2 设计校验/m.test(settings)
 
   // 正则保留「红果」仅兼容旧项目已写的设定，新项目引导不再列出
-  const platformMatch = settings.match(/目标平台\s*[：:]\s*(知乎(?:盐言|盐选)?|盐[言选]|七猫(?:短篇)?|黑岩|红果|小程序|点众|番茄(?:短篇|短故事)?|未定)/)
+  const platformMatch = settings.match(/目标平台\s*[：:]\s*(知乎(?:盐言|盐选)?|盐[言选]|七猫(?:短篇)?|黑岩|红果|小程序|点众|番茄(?:短篇|短故事)?|未定|chưa định)/)
   checks.push(makeCheck(
     'phase2.platform-declared',
     Boolean(platformMatch),
     settingsName,
     platformMatch ? `目标平台：${platformMatch[1]}` : '未找到常见平台表内的目标平台字段',
-    '建议写明“目标平台：知乎盐言 / 番茄 / 七猫 / 黑岩 / 点众 / 小程序”之一；作者没定平台写“未定”',
+    '建议写明“目标平台：知乎盐言 / 番茄 / 七猫 / 黑岩 / 点众 / 小程序”之一；作者没定平台写“chưa định”',
     ['SKILL.md'],
     '复核目标平台：若是自选其他平台，确认后可保留；否则补进 设定.md 基本信息。',
     'advisory'

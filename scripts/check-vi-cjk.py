@@ -35,7 +35,13 @@ Contract (batch B1, localization spec):
   that cannot be read/decoded is never skipped silently: a warning
   goes to stderr and the run exits 1. An explicitly named file that
   is a meta-artifact or inside an excluded host directory prints an
-  "excluded: <path>" warning (run still exits 0). Exit 1 if any Han
+  "excluded: <path>" warning (run still exits 0). For an explicitly
+  named file outside the repository root, a meta-artifact is also
+  recognised by an exact two-component path tail
+  (docs/localization-inventory.md, docs/localization-allowlist.txt or
+  scripts/check-vi-cjk.py) so an outside copy is reported excluded
+  instead of being scanned fail-closed; a bare basename without that
+  tail does not match and is still scanned. Exit 1 if any Han
   remains outside the allowlist (hits printed as file:line:col,
   capped), exit 0 when clean.
 
@@ -76,6 +82,19 @@ META_ARTIFACTS = {
     # original and is outside the runtime scan set.
     "CHANGELOG.md",
 }
+# Exact tails for recognising meta-artifacts named explicitly outside
+# the repository root. Only multi-component entries qualify; a bare
+# basename such as "localization-inventory.md" alone never matches.
+META_ARTIFACT_TAILS = tuple(
+    tuple(m.split("/")) for m in META_ARTIFACTS if "/" in m
+)
+
+
+def has_meta_artifact_suffix(path) -> bool:
+    parts = Path(path).resolve().parts
+    return any(parts[-len(tail):] == tail for tail in META_ARTIFACT_TAILS)
+
+
 EXTRA_SCAN_FILES = {
     "scripts/README.md",
     "scripts/bench/README.md",
@@ -320,13 +339,19 @@ def main(argv=None) -> int:
         # get a visible warning (still exit 0) so "excluded" is
         # distinguishable from "clean".
         rels = []
+        meta_suffix = args.path is not None and has_meta_artifact_suffix(
+            Path(args.path)
+        )
         for r in explicit_rels:
             excluded_host = any(
                 r.startswith(f"skills/story-setup/references/{host}/")
                 for host in EXCLUDED_HOST_DIRS
             )
-            if r in META_ARTIFACTS or excluded_host:
-                print(f"excluded: {r}", file=sys.stderr)
+            if r in META_ARTIFACTS or excluded_host or meta_suffix:
+                print(
+                    f"excluded: {args.path if meta_suffix else r}",
+                    file=sys.stderr,
+                )
             else:
                 rels.append(r)
     else:

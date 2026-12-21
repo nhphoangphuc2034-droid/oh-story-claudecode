@@ -22,12 +22,12 @@ Cùng phiên chạy hết Phase 1–4, mặc định đọc file này＋gói đ�
 
 ## 2. Bút pháp truyện ngắn mạng và bảng nền tảng
 
-**Tổng quy tắc sắt: trước hết giữ xung lực đau đớn/sảng khoái lúc mở đầu và khẩu ngữ sống có gai, đừng vì muốn tỏ ra vững vàng kiềm chế mà viết xung đột cho phẳng cho mềm. Đoạn đầu một hai đoạn đi thẳng vào xung đột/móc câu, theo điểm bán và kết cục đã định chọn nhịp**: ①**văn sảng đánh mặt** (tích áp đến khi có thể phản kích mới khởi động thanh toán); ②**não động/ngọt yêu** (cà khịa/điểm đường mật độ cao, không cứng tạo phản diện); ③**khó nguôi/chết người/truy phu** (trước lập hy sinh và tỉnh ngộ muộn màng, rồi dựa vào sụp đổ hoặc đảo ngược bằng chứng mới thực hiện); ④**huyền nghi để ngỏ** (cho đủ manh mối công bằng, sau khi vén đáp án có thể lưu dư vị). Cấm phần đầu toàn hồi ức, lặp vòng vo và tẩy trắng mạnh; **kênh nữ chống kiểu nữ tranh giành dầu mỡ**: cấm cách xưng mùi cha chú, giật tóc, van xin tình yêu; thật sự ngoại tình/bạo lực không ép HE, song khiết/nam hai thượng vị/vô CP tiết đầu giao đãi rõ.
+**Tổng quy tắc sắt: trước hết giữ xung lực đau đớn/sảng khoái lúc mở đầu và khẩu ngữ sống có gai, đừng vì muốn tỏ ra vững vàng kiềm chế mà viết xung đột cho phẳng cho mềm. Đoạn đầu một hai đoạn đi thẳng vào xung đột/móc câu, theo điểm bán và kết cục đã định chọn nhịp**: ①**văn sảng đánh mặt** (tích áp đến khi có thể phản kích mới khởi động thanh toán); ②**não động (ý tưởng kỳ lạ, khác thường)/ngọt yêu** (cà khịa/điểm đường mật độ cao, không cứng tạo phản diện); ③**khó nguôi ngoai/chết người/truy phu** (trước lập hy sinh và tỉnh ngộ muộn màng, rồi dựa vào sụp đổ hoặc đảo ngược bằng chứng mới thực hiện); ④**huyền nghi để ngỏ** (cho đủ manh mối công bằng, sau khi vén đáp án có thể lưu dư vị). Cấm phần đầu toàn hồi ức, lặp vòng vo và tẩy trắng mạnh; **kênh nữ chống kiểu nữ tranh giành dầu mỡ**: cấm cách xưng mùi cha chú, giật tóc, van xin tình yêu; thật sự ngoại tình/bạo lực không ép HE, song khiết/nam hai thượng vị/vô CP tiết đầu giao đãi rõ.
 
 1. **Ngôi xưng góc nhìn**: mặc định ngôi thứ nhất «tôi» (ảo tưởng/tiên hiệp hoặc được chỉ định có thể đổi ngôi thứ ba). Cảm xúc viết thẳng, cà khịa tự nhiên, câu kịch thấu cực ít dùng. **Nghiêm cấm chính văn ngôi thứ nhất giữa chừng gắn nhãn cứng cắt sang góc nhìn phản diện** (phản diện sụp đổ phải do nhân vật chính có mặt tận mắt thấy hoặc mượn kênh tự nhiên trong truyện truyền đến, không vắng mặt trong cao trào); ngoại truyện tính riêng.
 2. **Đoạn ngắn lấy hơi và ít sổ sách**: động tác lời thoại tách dòng, lời tàn độc hành, **điểm bùng dùng câu ngắn cắt, trải cảnh, tính chi tiết hoặc đối chất giữ đoạn trọn 40–65 chữ, đừng cứng bẻ vụn** (đơn `\n` cấm Markdown); phi thương chiến chỉ lưu chứng vật then chốt và 1–2 quân bài; 30% đầu viết đủ ủy khuất thật và `？`/`……` tự nhiên, kỵ mở đầu như máy lấy chứng lạnh băng.
 3. **Đối thoại và dấu câu**: văn đánh mặt xung đột mạnh dựa vào đối chất trực diện đẩy cốt truyện, giao phong cốt lõi đi thẳng vào ngoặc kép cấm chuyển thuật; 知乎盐言 não động/huyền nghi có thể viết nhiều cà khịa nội tâm hoặc suy lý. Đối thoại ngắn giòn xuống dòng, kỵ diễn thuyết vén đáy dài đoạn (bẻ ngắn hỏi đáp cãi cọ); kể chuyện thường ngày dùng dấu chấm, ít dùng dấu cảm thán và dấu gạch ngang lời bàng bạch.
-4. **Đoạn dẫn đi thẳng vào vấn đề (150–300 chữ) và 4 cách nối trực tiếp**: không viết «đoạn dẫn», mở đầu đi thẳng vào sự kiện, đối thoại hoặc tiền cược, không viết cảnh đệm; 知乎盐言 đặt trước `1.`, nền tảng phân chương nhúng đầu tiết đầu nối `……`/`1.`/`······`. **Nghiêm cấm sau dấu phân cách lặp lại đoạn dẫn hoặc quay ngược diễn lại động tác đoạn dẫn đã diễn xong**, 4 cách nối trực tiếp: ①theo nguyên lời câu cuối diễn thẳng②cà khịa lạnh phá cục③gấp đôi tiền cược④tại chỗ thử chi tiết ngoại quải; tiết 1 dùng chi tiết sinh hoạt cụ thể và điểm đau viết thấu ủy khuất bất công.
+4. **Đoạn dẫn đi thẳng vào vấn đề (150–300 chữ) và 4 cách nối trực tiếp**: không viết riêng một mục mang nhãn «đoạn dẫn», mở đầu đi thẳng vào sự kiện, đối thoại hoặc tiền cược, không viết cảnh đệm; 知乎盐言 đặt trước `1.`, nền tảng phân chương nhúng đầu tiết đầu nối `……`/`1.`/`······`. **Nghiêm cấm sau dấu phân cách lặp lại đoạn dẫn hoặc quay ngược diễn lại động tác đoạn dẫn đã diễn xong**, 4 cách nối trực tiếp: ①theo nguyên lời câu cuối diễn thẳng②cà khịa lạnh phá cục③gấp đôi tiền cược④tại chỗ thử chi tiết ngoại quải (chi tiết hỗ trợ đặc biệt giúp nhân vật chiếm ưu thế); tiết 1 dùng chi tiết sinh hoạt cụ thể và điểm đau viết thấu ủy khuất bất công.
 5. **Điểm kẹt trả phí (32%–44%) và lưu quân bài mới**: đoạn miễn phí (tiết 1–3) mỗi tiết tập trung **1 cảnh**, khống chế thể lượng phòng nổ đường trả phí; cuối tiết 3–4 (**32%–44%**, 知乎盐言 khoảng bốn thành) kẹt năm kiểu: **đếm ngược chặn cửa / mỉm cười thuận theo lộ chiêu sát / đẩy cửa thấy máu+chứng vật cắt góc nhìn / quân bài đáy nổ sân / ngả bài rồi dừng**, sau trả phí lập tức thực hiện. **Quy tắc sắt: đoạn miễn phí lưu bạch không phô hết quân bài đáy, chứng cứ cốt lõi không lặp lại, phản sát trọng lượng lưu trung hậu đoạn; kiểm tra chéo mùa và thường thức thời đại**, phi tiết cuối lưu móc câu.
 6. **Trọng điểm từng bước vén bài**: lập cục, điểm kẹt, cao trào trường lớn theo «**manh mối/điều bất thường → ngộ phán hoặc phản ứng sơ bộ → tăng áp/chặn trở → vén bài và phản ứng lần hai**» triển khai, đừng hai câu đi thẳng kết quả; tiết quá độ nhẹ nhàng thuận tay lướt qua.
 7. **Thu bằng động tác cụ thể, đầu cuối hô ứng và ba cấm kết đuôi**: phản diện trả giá thực chất và lưu hình ảnh hiện trường thảm trạng cụ thể (đừng toàn dựa vào chuyển thuật đọc kết cục), khéo dùng nguyên vật/nguyên lời đã chôn ở mở đầu **hô ứng đầu cuối**, thế tục có thể kiềm chế hồi ngọt, huyền nghi có thể lưu bạch; **dùng động tác cụ thể hoặc hình ảnh trầm mặc trực tiếp thu đuôi**, **ba cấm**: ①「đúng ngày hôm đó…」trùng hợp đoàn diệt ②dùng tin tức hoặc phán quyết thư qua loa giao đãi kết cục ③đuôi toàn lời nâng hoa trống rỗng kiểu canh gà.
@@ -41,7 +41,7 @@ Cùng phiên chạy hết Phase 1–4, mặc định đọc file này＋gói đ�
 | 点众·mini-app | Sỉ nhục→lật bài→vây xem đánh mặt chu trình nhanh | Đoạn cực ngắn nhiều đối thoại; `###1.`; `“…”` | 10000–13000 | Nhúng đoạn dẫn trong chương đầu, điểm kẹt mạnh cắt chương |
 | 番茄 | Trôi mượt không điểm độc, phản diện tốc thành làm đá lót chân | Đoạn ngắn xen đối thoại; `###第N章`; `“…”` | 8000–12000 | Ba thành thử đọc tiết cuối móc câu đảo ngược mạnh |
 
-Dấu hiệu tiểu tiết độc chiếm một dòng, sau không nối tiểu tiêu đề; chưa định nền tảng viết `未定`, mặc định `###1.`、`“…”`、9500–12000 chữ.
+Dấu hiệu tiểu tiết độc chiếm một dòng, sau không nối tiểu tiêu đề; chưa định nền tảng viết `chưa định`, mặc định `###1.`、`“…”`、9500–12000 chữ.
 
 ---
 
@@ -51,16 +51,16 @@ Dấu hiệu tiểu tiết độc chiếm một dòng, sau không nối tiểu t
 
 Ở 3 cấp thư mục trên dưới (gồm `扫榜/` và `扫榜/{YYYYMMDD}/` thư mục ngày mới nhất) có `短篇扫榜结论.md` mới nhất thì trước đọc mục «khớp chọn đề» đầu tiên được khuyến nghị; quá ngày quét lại thì nhắc quá hạn.
 
-Một câu hỏi rõ cốt lõi mâu thuẫn/não động, nền tảng (知乎盐言/七猫/番茄/黑岩/mini-app/chưa định) và cảm xúc; rõ ràng thì chọn thể loại vào Phase 2, mơ hồ thì theo bảng dưới đây mà định:
+Hãy làm rõ trong một câu cốt lõi mâu thuẫn / não động (ý tưởng kỳ lạ, khác thường), nền tảng (知乎盐言/七猫/番茄/黑岩/mini-app/chưa định) và cảm xúc; rõ ràng thì chọn thể loại vào Phase 2, mơ hồ thì theo bảng dưới đây mà định:
 
 | Loại cảm xúc | Cảnh hợp | Thể loại thường gặp |
 |---|---|---|
-| Khó nguôi | Ngược tình, tiếc nuối, bỏ lỡ | 追妻火葬场 / 古言情缘 / 甜宠 (trước ngược sau ngọt) / 校园青春暗恋 / 亲情温情救赎 |
-| Đảo ngược chấn động | Huyền nghi, lệch vị thân phận, phản sáo lộ công thức | 悬疑 / 脑洞设定流 / 都市玄学奇幻 / 仙侠奇幻 |
-| Sảng cảm phóng thích | Đánh mặt, nghịch tập, phản sát | 世情打脸 / 职场行业反杀 / 复仇打脸 / 总裁豪门 / 娱乐圈明星 / 男频都市反杀 / 男频历史架空 / 男频重生校园 / 男频玄幻高武 / 年代重生打脸 / 宅斗宫斗 / 仙侠奇幻 / 末世重生求生 |
+| Khó nguôi ngoai | Ngược tình, tiếc nuối, bỏ lỡ | 追妻火葬场 / 古言情缘 / 甜宠 (trước ngược sau ngọt) / 校园青春暗恋 / 亲情温情救赎 |
+| Chấn động đảo ngược | Huyền nghi, lệch vị thân phận, phản sáo lộ công thức | 悬疑 / 脑洞设定流 / 都市玄学奇幻 / 仙侠奇幻 |
+| Giải tỏa sảng khoái | Đánh mặt, nghịch tập, phản sát | 世情打脸 / 职场行业反杀 / 复仇打脸 / 总裁豪门 / 娱乐圈明星 / 男频都市反杀 / 男频历史架空 / 男频重生校园 / 男频玄幻高武 / 年代重生打脸 / 宅斗宫斗 / 仙侠奇幻 / 末世重生求生 |
 | Chữa lành ấm áp | Trưởng thành, ngọt yêu, cứu chuộc | 甜宠 / 双男主 / 校园青春暗恋 / 亲情温情救赎 |
-| Càng nghĩ càng sợ | Huyền nghi, quy tắc, dân tục | 悬疑 / 规则民俗怪谈 |
-| Cộng minh cảm động | Hiện thực, gia đình, hôn nhân | 世情打脸 / 亲情温情救赎 / 追妻火葬场 / 校园青春暗恋 |
+| Sợ hãi khi nghĩ kỹ | Huyền nghi, quy tắc, dân tục | 悬疑 / 规则民俗怪谈 |
+| Đồng cảm cảm động | Hiện thực, gia đình, hôn nhân | 世情打脸 / 亲情温情救赎 / 追妻火葬场 / 校园青春暗恋 |
 
 ### Phase 2: Viết `设定.md` và `小节大纲.md`
 
@@ -75,10 +75,10 @@ Trước chạy `slice-genre-pack.js --list` xem tên gói chính thức, lại 
 
 ### 基本信息
 - 标题（暂定）：{}
-- 目标字数：{未定写 9500-12000} 字
-- 目标平台：{知乎盐言 / 番茄 / 七猫 / 黑岩 / 点众 / 小程序 / 未定}
+- 目标字数：{chưa định thì viết 9500-12000} 字
+- 目标平台：{知乎盐言 / 番茄 / 七猫 / 黑岩 / 点众 / 小程序 / chưa định}
 - 平台基调：{视角、节奏、标点与标记引号、首章与付费卡点}
-- 目标情绪：{爽感释放 / 意难平 / 反转震撼 / 治愈温暖 / 细思极恐 / 共鸣感动}
+- 目标情绪：{Giải tỏa sảng khoái / Khó nguôi ngoai / Chấn động đảo ngược / Chữa lành ấm áp / Sợ hãi khi nghĩ kỹ / Đồng cảm cảm động}
 
 ### 一句话梗概
 {开局爆点 + 核心拉扯 + 付费钩子 + 最终清算}
