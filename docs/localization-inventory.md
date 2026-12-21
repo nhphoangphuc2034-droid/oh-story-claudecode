@@ -1,11 +1,11 @@
 # Localization inventory — phân loại tier toàn bộ file .md upstream
 
-Mốc upstream: `e8899cb6a552d985b551452fe7aa645cd70ebd54` (= upstream/main lúc fork ở B0).
-Phạm vi bảng: toàn bộ file `.md` upstream tại mốc trên, lọc bằng `git ls-tree -r -z` — tổng số hàng dữ liệu: 541 (cộng hàng tiêu đề bảng, không tính các ghi chú đầu/cuối file). `fork_path` bằng `upstream_path` ở B1 vì chưa rename file nào.
+Mốc upstream: `9faae63bcde3b071b28221a3a30023385b023b72` (SHA0 đóng băng ở S0 2026-12-21, = upstream/main tại thời điểm merge; mốc cũ `e8899cb6a552d985b551452fe7aa645cd70ebd54` trước S0).
+Phạm vi bảng: toàn bộ file `.md` upstream tại mốc trên, lọc bằng `git ls-tree -r -z` — tổng số hàng dữ liệu: 551 (541 tại mốc cũ + 10 file `.md` upstream thêm mới ở S0, không file nào bị xoá/đổi tên). `fork_path` bằng `upstream_path` vì chưa rename file nào (kể cả sau S0).
 
 Quy tắc tier: `runtime` là mặc định cho file .md thuộc tập quét của `scripts/check-vi-cjk.py` (gồm cả 8 file `skills/story-setup/references/deploy-*.md` — deploy-opencode.md và 7 file deploy cho các host khác đều nằm trong tier runtime/tập quét vì không thuộc 6 thư mục host bị loại trừ); `historical-CHANGELOG` cho CHANGELOG.md; `historical-demo` cho demo/**; `historical-notes` cho .agents/notes/**; `kept-EN` cho *_EN.md ngoài demo; `excluded-host` chỉ cho 6 thư mục skills/story-setup/references/{codex,generic,openclaw,reasonix,zcode,antigravity}/ và ngoại lệ .clawhub/README.md (không có tier trong spec, 0 Hán, giữ nguyên kept-original).
 
-Trạng thái: `translated` áp dụng cho README.md và AGENTS.md đã dịch ở B1, cùng 14 SKILL.md + 7 agent templates + deploy-opencode.md đã dịch ở B2 (literal Hán còn lại trong các file này thuộc allowlist path/schema/platform/genre-filename và mẫu trong fence, phân loại ở handover B2); file runtime còn lại là `pending`; historical/EN/excluded-host là `kept-original`.
+Trạng thái: `translated` áp dụng cho README.md và AGENTS.md đã dịch ở B1, cùng 14 SKILL.md + 7 agent templates + deploy-opencode.md đã dịch ở B2 (literal Hán còn lại trong các file này thuộc allowlist path/schema/platform/genre-filename và mẫu trong fence, phân loại ở handover B2); file runtime còn lại là `pending`; historical/EN/excluded-host là `kept-original`. Sau S0, các file upstream mới thuộc tier runtime (`signal-index.md`, `long-*-rules.md`, `short-plan.md`, `short-delivery.md` và bản copy trong `agent-references/`) là `pending` cho B3; 3 file notes mới là `historical-notes`/`kept-original`.
 
 | upstream_path | fork_path | tier | trạng thái |
 |---|---|---|---|
@@ -45,6 +45,8 @@ Trạng thái: `translated` áp dụng cho README.md và AGENTS.md đã dịch �
 | .agents/notes/implemented/architecture/2026-11-26-real-corpus-excerpts-in-genre-packs.md | .agents/notes/implemented/architecture/2026-11-26-real-corpus-excerpts-in-genre-packs.md | historical-notes | kept-original |
 | .agents/notes/implemented/architecture/2026-12-14-decouple-review-and-deslop.md | .agents/notes/implemented/architecture/2026-12-14-decouple-review-and-deslop.md | historical-notes | kept-original |
 | .agents/notes/implemented/architecture/2026-12-15-agent-selects-genre-pack.md | .agents/notes/implemented/architecture/2026-12-15-agent-selects-genre-pack.md | historical-notes | kept-original |
+| .agents/notes/implemented/architecture/2026-12-19-slim-hot-paths-and-isolate-tracks.md | .agents/notes/implemented/architecture/2026-12-19-slim-hot-paths-and-isolate-tracks.md | historical-notes | kept-original |
+| .agents/notes/implemented/architecture/2026-12-19-split-long-short-code-and-instructions.md | .agents/notes/implemented/architecture/2026-12-19-split-long-short-code-and-instructions.md | historical-notes | kept-original |
 | .agents/notes/implemented/bug-fix/2026-08-22-deployment-manifest-self-copy-guard.md | .agents/notes/implemented/bug-fix/2026-08-22-deployment-manifest-self-copy-guard.md | historical-notes | kept-original |
 | .agents/notes/implemented/bug-fix/2026-09-18-author-memory-query-budget.md | .agents/notes/implemented/bug-fix/2026-09-18-author-memory-query-budget.md | historical-notes | kept-original |
 | .agents/notes/implemented/bug-fix/2026-09-22-inspiration-pipeline-hardening.md | .agents/notes/implemented/bug-fix/2026-09-22-inspiration-pipeline-hardening.md | historical-notes | kept-original |
@@ -79,6 +81,7 @@ Trạng thái: `translated` áp dụng cho README.md và AGENTS.md đã dịch �
 | .agents/notes/implemented/bug-fix/2026-11-21-dashboard-security-and-runtime-bugfixes.md | .agents/notes/implemented/bug-fix/2026-11-21-dashboard-security-and-runtime-bugfixes.md | historical-notes | kept-original |
 | .agents/notes/implemented/bug-fix/2026-12-13-calm-simile-and-deslop-clarity.md | .agents/notes/implemented/bug-fix/2026-12-13-calm-simile-and-deslop-clarity.md | historical-notes | kept-original |
 | .agents/notes/implemented/bug-fix/2026-12-15-v0133-corpus-review-followups.md | .agents/notes/implemented/bug-fix/2026-12-15-v0133-corpus-review-followups.md | historical-notes | kept-original |
+| .agents/notes/implemented/bug-fix/2026-12-18-fix-long-short-mixups.md | .agents/notes/implemented/bug-fix/2026-12-18-fix-long-short-mixups.md | historical-notes | kept-original |
 | .agents/notes/implemented/feature/2026-09-22-inspiration-library-em-pipeline.md | .agents/notes/implemented/feature/2026-09-22-inspiration-library-em-pipeline.md | historical-notes | kept-original |
 | .agents/notes/implemented/feature/2026-09-24-author-facing-reports.md | .agents/notes/implemented/feature/2026-09-24-author-facing-reports.md | historical-notes | kept-original |
 | .agents/notes/implemented/feature/2026-09-24-long-analyze-author-facing-report-and-chart.md | .agents/notes/implemented/feature/2026-09-24-long-analyze-author-facing-report-and-chart.md | historical-notes | kept-original |
@@ -315,6 +318,7 @@ Trạng thái: `translated` áp dụng cho README.md và AGENTS.md đã dịch �
 | skills/story-deslop/references/banned-words.md | skills/story-deslop/references/banned-words.md | runtime | pending |
 | skills/story-deslop/references/deslop-guide.md | skills/story-deslop/references/deslop-guide.md | runtime | pending |
 | skills/story-deslop/references/short-deslop.md | skills/story-deslop/references/short-deslop.md | runtime | pending |
+| skills/story-deslop/references/signal-index.md | skills/story-deslop/references/signal-index.md | runtime | pending |
 | skills/story-deslop/references/style-resolution.md | skills/story-deslop/references/style-resolution.md | runtime | pending |
 | skills/story-import/SKILL.md | skills/story-import/SKILL.md | runtime | translated |
 | skills/story-import/references/deep-analysis.md | skills/story-import/references/deep-analysis.md | runtime | pending |
@@ -459,9 +463,13 @@ Trạng thái: `translated` áp dụng cho README.md và AGENTS.md đã dịch �
 | skills/story-setup/references/agent-references/genre-styles/都市高手修真.md | skills/story-setup/references/agent-references/genre-styles/都市高手修真.md | runtime | pending |
 | skills/story-setup/references/agent-references/genre-styles/都市高武异能.md | skills/story-setup/references/agent-references/genre-styles/都市高武异能.md | runtime | pending |
 | skills/story-setup/references/agent-references/genre-styles/青春校园甜宠.md | skills/story-setup/references/agent-references/genre-styles/青春校园甜宠.md | runtime | pending |
+| skills/story-setup/references/agent-references/long-architect-rules.md | skills/story-setup/references/agent-references/long-architect-rules.md | runtime | pending |
+| skills/story-setup/references/agent-references/long-consistency-rules.md | skills/story-setup/references/agent-references/long-consistency-rules.md | runtime | pending |
 | skills/story-setup/references/agent-references/long-quality.md | skills/story-setup/references/agent-references/long-quality.md | runtime | pending |
+| skills/story-setup/references/agent-references/long-writer-rules.md | skills/story-setup/references/agent-references/long-writer-rules.md | runtime | pending |
 | skills/story-setup/references/agent-references/short-deslop.md | skills/story-setup/references/agent-references/short-deslop.md | runtime | pending |
 | skills/story-setup/references/agent-references/short-quality.md | skills/story-setup/references/agent-references/short-quality.md | runtime | pending |
+| skills/story-setup/references/agent-references/signal-index.md | skills/story-setup/references/agent-references/signal-index.md | runtime | pending |
 | skills/story-setup/references/agent-references/style-resolution.md | skills/story-setup/references/agent-references/style-resolution.md | runtime | pending |
 | skills/story-setup/references/antigravity/rules/oh-story.md | skills/story-setup/references/antigravity/rules/oh-story.md | excluded-host | kept-original |
 | skills/story-setup/references/deploy-antigravity.md | skills/story-setup/references/deploy-antigravity.md | runtime | pending |
@@ -548,6 +556,8 @@ Trạng thái: `translated` áp dụng cho README.md và AGENTS.md đã dịch �
 | skills/story-short-write/references/genre-styles/追妻火葬场.md | skills/story-short-write/references/genre-styles/追妻火葬场.md | runtime | pending |
 | skills/story-short-write/references/genre-styles/通用短篇.md | skills/story-short-write/references/genre-styles/通用短篇.md | runtime | pending |
 | skills/story-short-write/references/genre-styles/都市玄学奇幻.md | skills/story-short-write/references/genre-styles/都市玄学奇幻.md | runtime | pending |
+| skills/story-short-write/references/short-delivery.md | skills/story-short-write/references/short-delivery.md | runtime | pending |
+| skills/story-short-write/references/short-plan.md | skills/story-short-write/references/short-plan.md | runtime | pending |
 | skills/story/SKILL.md | skills/story/SKILL.md | runtime | translated |
 | skills/story/references/dashboard-and-update.md | skills/story/references/dashboard-and-update.md | runtime | pending |
 

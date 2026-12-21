@@ -378,3 +378,7 @@ story-setup/references/agent-references/genre-styles/通用长篇.md	Literal đ�
 古言	Tên hạng mục thể loại trong heading kiểm tra (cổ ngôn).
 宠溺	Từ mẫu hợp lệ trong kiểm tra nhân vật nữ tần (ví dụ từ vựng).
 陆砚深/周砚深/周砚礼/沈砚/林砚/林知微/温知微/林晚/林婉清/苏婉清/苏晚晴/顾沉舟/陆沉舟/周明远/陈默/苏晚	Danh sách tên nhân vật mẫu tần suất cao AI dùng làm ví dụ cấm mặc định trong character-designer.
+
+# --- S0 additions (2026-12-21, sync upstream 9faae63b): new schema/path literals in already-translated files.
+题材与大纲.md	Tên file hợp đồng dữ liệu của dự án ngắn song quỹ đạo (upstream thêm ở S0); tên file là literal đường dẫn bất biến, xuất hiện trong story-review/SKILL.md và consistency-checker.
+人物设计	Tiêu đề mục tham chiếu neo trong gói thể loại (`3. 人物设计`, upstream thêm ở S0 trong character-designer); heading của file B3 chưa dịch, giữ nguyên văn làm neo mục.

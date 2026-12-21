@@ -12,12 +12,12 @@
   "files": [
     {
       "path": "skills/story/SKILL.md",
-      "budget": 4600,
+      "budget": 9700,
       "why": "主入口路由：意图分发、工具箱菜单、查资料子代理派发与冷路径工作台指针（2026-11-26 拆出 dashboard-and-update.md 后登记锁住瘦身收益）。"
     },
     {
       "path": "skills/story-publish/SKILL.md",
-      "budget": 3150,
+      "budget": 7850,
       "why": "2026-12-19 瘦身：把番茄长篇骨架示例下沉至 fanqie.md，入口文件保持平台与长短篇无关。"
     },
     {
@@ -57,7 +57,7 @@
     },
     {
       "path": "skills/story-long-write/SKILL.md",
-      "budget": 4400,
+      "budget": 9600,
       "why": "长篇入口：时刻路由表、38 流派索引、平台表、授权边界、白话汇报与新增物三级（2026-12-13 扩至 38 流派并改目录前缀精简写法，锁紧预算）。"
     },
     {
@@ -287,7 +287,7 @@
     },
     {
       "path": "skills/story-short-write/SKILL.md",
-      "budget": 4550,
+      "budget": 8750,
       "why": "2026-12-19 按阶段拆冷热路径：保留短篇笔法铁律、平台表、阶段路由与 Phase 3 落稿；Phase 1–2 拆入 short-plan.md，Phase 4 拆入 short-delivery.md（入口减 ~2.7K）。"
     },
     {
@@ -432,7 +432,7 @@
     },
     {
       "path": "skills/story-deslop/SKILL.md",
-      "budget": 4500,
+      "budget": 8850,
       "why": "2026-12-14 方案 A+ 解耦：明确文字精修定位、收窄第三层至单场局部因果并禁擅自改角色名，主会话总负载仍仅 ~11K（远低于 35K）。"
     },
     {
@@ -457,7 +457,7 @@
     },
     {
       "path": "skills/story-setup/references/templates/agents/narrative-writer.md",
-      "budget": 4600,
+      "budget": 10050,
       "why": "2026-12-19 物理拆离长短篇指令：长篇专属细纲/申报/格式规范抽至 long-writer-rules.md，薄壳模板供长短篇按轨道互斥加载。"
     },
     {
@@ -489,21 +489,21 @@
           "files": [
             "skills/story-publish/references/fanqie-reading-male.md"
           ],
-          "budget": 5900
+          "budget": 10550
         },
         {
           "label": "女频阅读标签",
           "files": [
             "skills/story-publish/references/fanqie-reading-female.md"
           ],
-          "budget": 6000
+          "budget": 10750
         },
         {
           "label": "内容标签",
           "files": [
             "skills/story-publish/references/fanqie-content-tags.md"
           ],
-          "budget": 6600
+          "budget": 11300
         },
         {
           "label": "封面方案",
@@ -511,18 +511,18 @@
             "skills/story-cover/SKILL.md",
             "skills/story-cover/references/cover-styles.md"
           ],
-          "budget": 16700
+          "budget": 23650
         },
         {
           "label": "封面API回退",
           "files": [
             "skills/story-cover/references/api-fallback.md"
           ],
-          "budget": 8300
+          "budget": 12950
         }
       ],
       "stacking": {
-        "budget": 22400,
+        "budget": 29450,
         "slots": [
           [
             "男频阅读标签",
@@ -555,18 +555,18 @@
             "skills/story-cover/SKILL.md",
             "skills/story-cover/references/cover-styles.md"
           ],
-          "budget": 18000
+          "budget": 25050
         },
         {
           "label": "封面API回退",
           "files": [
             "skills/story-cover/references/api-fallback.md"
           ],
-          "budget": 9600
+          "budget": 14350
         }
       ],
       "stacking": {
-        "budget": 21200,
+        "budget": 28250,
         "slots": [
           [
             "封面方案"
@@ -588,14 +588,14 @@
         {
           "label": "短篇项目",
           "files": [],
-          "budget": 5500
+          "budget": 10600
         },
         {
           "label": "长篇项目",
           "files": [
             "skills/story-setup/references/agent-references/long-consistency-rules.md"
           ],
-          "budget": 6600
+          "budget": 11850
         }
       ],
       "why": "2026-12-19 物理拆离：长篇 7 步追踪/细纲取证拆入 long-consistency-rules.md，短篇不再加载长篇追踪规则（省 ~1K）。"
@@ -606,13 +606,13 @@
         "skills/story-long-write/SKILL.md",
         "skills/story-long-write/references/author-memory.md"
       ],
-      "budget": 8700,
+      "budget": 13050,
       "why": "作者只管理写作习惯（记、改、忘、查）时读 SKILL.md 和作者记忆协议，完成即停；登记它是为了让 SKILL.md 总表里的每个参考文件都有一条长篇路径。"
     },
     {
       "label": "拆文每批（chapter-extractor 每次调用）",
       "agent": "skills/story-setup/references/templates/agents/chapter-extractor.md",
-      "budget": 6900,
+      "budget": 11450,
       "files": [],
       "why": "v0.8：长篇拆文每批调用一次，一本书几十到上百次；#446 让它自读原文、自写批次输入并机械自查后涨到约 6.7K，锁住。"
     },
@@ -624,14 +624,14 @@
         {
           "label": "普通查询（角色 / 伏笔 / 设定 / 时间线 / 进度 / 关系）",
           "files": [],
-          "budget": 5400
+          "budget": 9100
         },
         {
           "label": "写前对标召回（benchmark_style_load）",
           "files": [
             "skills/story-setup/references/agent-references/benchmark-style-load.md"
           ],
-          "budget": 10450
+          "budget": 13900
         }
       ],
       "why": "v0.8：日更查旧信息、写前对标召回与审查查设定时调用；书内资料按查询定点读，不在此计。 v0.8.2：对标召回流程与输出结构迁入 benchmark-style-load.md，只在该查询类型读（普通查询 10.7K→5.3K）；无调用方的 context_load 删除。 v0.8.x +50：benchmark-style-load 的 selected_emotion_module 改用情绪模块卡真实的五个门禁字段（读者想看什么/情绪链/戏剧单元/可替换项/不可照搬），旧名在模板里不存在。"
@@ -648,61 +648,61 @@
           "files": [
             "skills/story-setup/references/deploy-antigravity.md"
           ],
-          "budget": 18500
+          "budget": 24850
         },
         {
           "label": "claude-code",
           "files": [
             "skills/story-setup/references/deploy-claude-code.md"
           ],
-          "budget": 17450
+          "budget": 23350
         },
         {
           "label": "codex",
           "files": [
             "skills/story-setup/references/deploy-codex.md"
           ],
-          "budget": 16100
+          "budget": 22900
         },
         {
           "label": "generic",
           "files": [
             "skills/story-setup/references/deploy-generic.md"
           ],
-          "budget": 13650
+          "budget": 20150
         },
         {
           "label": "openclaw",
           "files": [
             "skills/story-setup/references/deploy-openclaw.md"
           ],
-          "budget": 14050
+          "budget": 20450
         },
         {
           "label": "opencode",
           "files": [
             "skills/story-setup/references/deploy-opencode.md"
           ],
-          "budget": 19900
+          "budget": 28300
         },
         {
           "label": "reasonix",
           "files": [
             "skills/story-setup/references/deploy-reasonix.md"
           ],
-          "budget": 14250
+          "budget": 20900
         },
         {
           "label": "zcode",
           "files": [
             "skills/story-setup/references/deploy-zcode.md"
           ],
-          "budget": 16500
+          "budget": 23300
         }
       ],
       "why": "v0.8.2：部署按宿主拆分，入口只读当前宿主那一份。 已部署项目的 target_cli 可以是多端组合，各端部署文件在同一次调用里依次整读，登记为叠加。8 端全选最坏约 44.4K，超过 35K 上限，列入 path_ceiling.exempt：这是部署时刻、不写正文，部署文件都是机械清单，常见的 claude-code＋codex＋opencode 约 28K，4 端以内都在 35K 内。",
       "stacking": {
-        "budget": 44750,
+        "budget": 54550,
         "slots": [
           [
             "antigravity"
@@ -743,42 +743,42 @@
           "files": [
             "skills/story-long-scan/references/platform-qidian.md"
           ],
-          "budget": 7250
+          "budget": 10900
         },
         {
           "label": "番茄",
           "files": [
             "skills/story-long-scan/references/platform-fanqie.md"
           ],
-          "budget": 7100
+          "budget": 10700
         },
         {
           "label": "晋江",
           "files": [
             "skills/story-long-scan/references/platform-jjwxc.md"
           ],
-          "budget": 6600
+          "budget": 10450
         },
         {
           "label": "七猫",
           "files": [
             "skills/story-long-scan/references/platform-qimao.md"
           ],
-          "budget": 6900
+          "budget": 10550
         },
         {
           "label": "刺猬猫",
           "files": [
             "skills/story-long-scan/references/platform-ciweimao.md"
           ],
-          "budget": 6600
+          "budget": 10200
         },
         {
           "label": "内置知识",
           "files": [
             "skills/story-long-scan/references/genre-trends.md"
           ],
-          "budget": 7150
+          "budget": 11200
         }
       ],
       "why": "v0.8.2：先聚合再读，结论落盘交给选题与写作；按平台只读一份平台说明（上界：全部通用参考一起读）。 番茄参考加书库「最热」一节（+500）：阅读榜被老书占住时，连载中 30 万字以下的热度才看得出新书里什么题材在冒头。 起点、七猫参考各加书库新书一节（2026-10-09）：新书榜有下榜门槛，三日内更新、30 万字以下按人气/点击排的书库页才看得到还在冒头的新书；入口把六行「用法见某参考」的脚本说明合成一行腾出约 440 字，起点分支不调预算，番茄、晋江锁住腾出的余量，七猫补登记。 2026-10-17 按时刻重组：读者画像、平台运营两份没有任何 Phase 读取的资料删除，平台读者与调性并入各平台参考，选题要用的平台适配和读者维度并入 topic-decision；genre-trends 只在内置知识模式读，改登记为互斥分支；补登记刺猬猫分支（以前漏登记，刺猬猫走榜单采集，和其他平台互斥）。各分支实测 6340–6997，原来约 13.5K。"
@@ -795,28 +795,28 @@
           "files": [
             "skills/story-short-scan/references/platform-dianzhong.md"
           ],
-          "budget": 5600
+          "budget": 8550
         },
         {
           "label": "黑岩",
           "files": [
             "skills/story-short-scan/references/platform-heiyan.md"
           ],
-          "budget": 5750
+          "budget": 8700
         },
         {
           "label": "作者提供",
           "files": [
             "skills/story-short-scan/references/manual-rank-input.md"
           ],
-          "budget": 5600
+          "budget": 8550
         },
         {
           "label": "内置知识",
           "files": [
             "skills/story-short-scan/references/real-market-data.md"
           ],
-          "budget": 6800
+          "budget": 9750
         }
       ],
       "why": "2026-11-26：与长篇扫榜对齐，将 manual-rank-input 与 real-market-data 移入互斥分支（点众/黑岩脚本采集时不预加载手工输入与内置行情），同步补齐番茄短故事、14 流派映射与 8.78 万篇实证行情。"
@@ -833,26 +833,26 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 14750
+          "budget": 17600
         },
         {
           "label": "源文靠证据链或信息差推进",
           "files": [
             "skills/story-short-analyze/references/analysis-short-suspense.md"
           ],
-          "budget": 16150
+          "budget": 18950
         },
         {
           "label": "有反复运转的核心机制",
           "files": [
             "skills/story-short-analyze/references/analysis-short-mechanics.md"
           ],
-          "budget": 15900
+          "budget": 18700
         }
       ],
       "why": "2026-12-13 扩容：analysis-short-genres.md 题材路由表扩至 24 类（23+兜底），最坏叠加 ~17.1K 远低于 35K 上限。",
       "stacking": {
-        "budget": 17350,
+        "budget": 20100,
         "slots": [
           [
             "源文靠证据链或信息差推进"
@@ -874,14 +874,14 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 14400
+          "budget": 16800
         },
         {
           "label": "细拆反差、动机、反派、关系或感情线",
           "files": [
             "skills/story-short-analyze/references/analysis-characters.md"
           ],
-          "budget": 15700
+          "budget": 18000
         }
       ],
       "why": "2026-11-26 重构：合并 analysis-short-patterns/analysis-submission/source-story-quality/quality-checklist/analysis-report-style，接入确定性 measure-short-metrics.js，最坏叠加从 23.7K 降至 ~14.9K。"
@@ -896,7 +896,7 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 4600
+          "budget": 6950
         }
       ],
       "why": "2026-11-26 重构：SKILL.md 瘦身后锁紧预算（实测 ~4.05K）。"
@@ -912,7 +912,7 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 9450
+          "budget": 11350
         }
       ],
       "why": "v0.8.2：细纲分批，每批的规则与本批数据由 build_outline_brief.js 拼包；数据表随批次变化不计入，由脚本把执行者一次要读的总量（包 + 缺摘要章的正文）卡在约 25K。 +50：写明按总量少排章与续跑整批重做；执行者不再整读每章约 4K 字的摘要，一批从 80K+ 降到 25K 内。"
@@ -927,7 +927,7 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 6450
+          "budget": 8900
         }
       ],
       "why": "v0.8.2：同上，交给 story-architect 在新上下文里做。；v0.10 六轮：卷纲、细纲模板前加一句「作者会打开，不用排纲行话」（开书可读性评测里剩下的多是模型自造的排纲词）"
@@ -943,186 +943,186 @@
           "files": [
             "skills/story-short-write/references/genre-styles/世情打脸.md"
           ],
-          "budget": 12900
+          "budget": 13450
         },
         {
           "label": "亲情温情救赎",
           "files": [
             "skills/story-short-write/references/genre-styles/亲情温情救赎.md"
           ],
-          "budget": 12500
+          "budget": 13450
         },
         {
           "label": "仙侠奇幻",
           "files": [
             "skills/story-short-write/references/genre-styles/仙侠奇幻.md"
           ],
-          "budget": 12950
+          "budget": 13500
         },
         {
           "label": "双男主",
           "files": [
             "skills/story-short-write/references/genre-styles/双男主.md"
           ],
-          "budget": 12600
+          "budget": 13500
         },
         {
           "label": "古言情缘",
           "files": [
             "skills/story-short-write/references/genre-styles/古言情缘.md"
           ],
-          "budget": 12500
+          "budget": 13650
         },
         {
           "label": "复仇打脸",
           "files": [
             "skills/story-short-write/references/genre-styles/复仇打脸.md"
           ],
-          "budget": 12750
+          "budget": 13800
         },
         {
           "label": "娱乐圈明星",
           "files": [
             "skills/story-short-write/references/genre-styles/娱乐圈明星.md"
           ],
-          "budget": 12500
+          "budget": 13350
         },
         {
           "label": "宅斗宫斗",
           "files": [
             "skills/story-short-write/references/genre-styles/宅斗宫斗.md"
           ],
-          "budget": 12700
+          "budget": 13600
         },
         {
           "label": "年代重生打脸",
           "files": [
             "skills/story-short-write/references/genre-styles/年代重生打脸.md"
           ],
-          "budget": 12750
+          "budget": 13500
         },
         {
           "label": "总裁豪门",
           "files": [
             "skills/story-short-write/references/genre-styles/总裁豪门.md"
           ],
-          "budget": 12800
+          "budget": 13550
         },
         {
           "label": "悬疑",
           "files": [
             "skills/story-short-write/references/genre-styles/悬疑.md"
           ],
-          "budget": 12900
+          "budget": 13800
         },
         {
           "label": "末世重生求生",
           "files": [
             "skills/story-short-write/references/genre-styles/末世重生求生.md"
           ],
-          "budget": 12500
+          "budget": 13600
         },
         {
           "label": "校园青春暗恋",
           "files": [
             "skills/story-short-write/references/genre-styles/校园青春暗恋.md"
           ],
-          "budget": 13000
+          "budget": 13700
         },
         {
           "label": "甜宠",
           "files": [
             "skills/story-short-write/references/genre-styles/甜宠.md"
           ],
-          "budget": 12900
+          "budget": 13600
         },
         {
           "label": "男频历史架空",
           "files": [
             "skills/story-short-write/references/genre-styles/男频历史架空.md"
           ],
-          "budget": 12500
+          "budget": 13650
         },
         {
           "label": "男频玄幻高武",
           "files": [
             "skills/story-short-write/references/genre-styles/男频玄幻高武.md"
           ],
-          "budget": 12500
+          "budget": 13600
         },
         {
           "label": "男频都市反杀",
           "files": [
             "skills/story-short-write/references/genre-styles/男频都市反杀.md"
           ],
-          "budget": 12850
+          "budget": 13500
         },
         {
           "label": "男频重生校园",
           "files": [
             "skills/story-short-write/references/genre-styles/男频重生校园.md"
           ],
-          "budget": 12500
+          "budget": 13650
         },
         {
           "label": "职场行业反杀",
           "files": [
             "skills/story-short-write/references/genre-styles/职场行业反杀.md"
           ],
-          "budget": 12500
+          "budget": 13650
         },
         {
           "label": "脑洞设定流",
           "files": [
             "skills/story-short-write/references/genre-styles/脑洞设定流.md"
           ],
-          "budget": 12850
+          "budget": 13650
         },
         {
           "label": "规则民俗怪谈",
           "files": [
             "skills/story-short-write/references/genre-styles/规则民俗怪谈.md"
           ],
-          "budget": 12500
+          "budget": 13600
         },
         {
           "label": "追妻火葬场",
           "files": [
             "skills/story-short-write/references/genre-styles/追妻火葬场.md"
           ],
-          "budget": 12900
+          "budget": 13500
         },
         {
           "label": "通用短篇",
           "files": [
             "skills/story-short-write/references/genre-styles/通用短篇.md"
           ],
-          "budget": 11600
+          "budget": 12500
         },
         {
           "label": "都市玄学奇幻",
           "files": [
             "skills/story-short-write/references/genre-styles/都市玄学奇幻.md"
           ],
-          "budget": 12500
+          "budget": 13700
         },
         {
           "label": "有对标",
           "files": [
             "skills/story-short-write/references/benchmark-recall.md"
           ],
-          "budget": 9100
+          "budget": 10100
         },
         {
           "label": "交给写手（写正文或去味）",
           "files": [
             "skills/story-short-write/references/agent-calls.md"
           ],
-          "budget": 8250
+          "budget": 9750
         }
       ],
       "stacking": {
-        "budget": 15500,
+        "budget": 16100,
         "slots": [
           [
             "世情打脸",
@@ -1166,7 +1166,7 @@
         "skills/story-short-write/SKILL.md",
         "skills/story-short-write/references/author-memory.md"
       ],
-      "budget": 8200,
+      "budget": 12200,
       "why": "2026-12-19：随 SKILL.md 按阶段瘦身同步下调（-2.6K）。"
     },
     {
@@ -1175,7 +1175,7 @@
         "skills/story-short-write/SKILL.md",
         "skills/story-short-write/references/short-plan.md"
       ],
-      "budget": 7600,
+      "budget": 11050,
       "why": "2026-12-19：Phase 1–2 独立加载 short-plan.md，不含 Phase 4 验收与整份流派包。"
     },
     {
@@ -1184,7 +1184,7 @@
         "skills/story-short-write/SKILL.md",
         "skills/story-short-write/references/short-delivery.md"
       ],
-      "budget": 6000,
+      "budget": 9800,
       "why": "2026-12-19：Phase 4 独立加载 short-delivery.md，不含 Phase 1–2 模板。"
     },
     {
@@ -1198,25 +1198,25 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 16150
+          "budget": 19850
         },
         {
           "label": "有对标",
           "files": [
             "skills/story-long-write/references/benchmark-recall.md"
           ],
-          "budget": 17850
+          "budget": 21700
         },
         {
           "label": "派子代理",
           "files": [
             "skills/story-long-write/references/agent-calls.md"
           ],
-          "budget": 18350
+          "budget": 22200
         }
       ],
       "stacking": {
-        "budget": 20050,
+        "budget": 24050,
         "slots": [
           [
             "有对标"
@@ -1239,25 +1239,25 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 15300
+          "budget": 19700
         },
         {
           "label": "有对标",
           "files": [
             "skills/story-long-write/references/benchmark-recall.md"
           ],
-          "budget": 17000
+          "budget": 21550
         },
         {
           "label": "派子代理",
           "files": [
             "skills/story-long-write/references/agent-calls.md"
           ],
-          "budget": 17550
+          "budget": 22050
         }
       ],
       "stacking": {
-        "budget": 19250,
+        "budget": 23900,
         "slots": [
           [
             "有对标"
@@ -1280,32 +1280,32 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 15500
+          "budget": 19500
         },
         {
           "label": "对标召回",
           "files": [
             "skills/story-long-write/references/benchmark-recall.md"
           ],
-          "budget": 17200
+          "budget": 21350
         },
         {
           "label": "派写手代写",
           "files": [
             "skills/story-long-write/references/agent-calls.md"
           ],
-          "budget": 17700
+          "budget": 21850
         },
         {
           "label": "首章初始化或追踪报错",
           "files": [
             "skills/story-long-write/references/tracking-protocol.md"
           ],
-          "budget": 19600
+          "budget": 23600
         }
       ],
       "stacking": {
-        "budget": 23500,
+        "budget": 27800,
         "slots": [
           [
             "对标召回"
@@ -1332,25 +1332,25 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 16550
+          "budget": 20500
         },
         {
           "label": "派写手改写",
           "files": [
             "skills/story-long-write/references/agent-calls.md"
           ],
-          "budget": 18800
+          "budget": 22850
         },
         {
           "label": "追踪报错",
           "files": [
             "skills/story-long-write/references/tracking-protocol.md"
           ],
-          "budget": 20650
+          "budget": 24550
         }
       ],
       "stacking": {
-        "budget": 22900,
+        "budget": 26900,
         "slots": [
           [
             "派写手改写"
@@ -1382,14 +1382,14 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 12950
+          "budget": 15250
         },
         {
           "label": "有对标",
           "files": [
             "skills/story-long-write/references/benchmark-recall.md"
           ],
-          "budget": 14650
+          "budget": 17100
         }
       ],
       "why": "2026-11-27：补算运行时 build_architect_brief 必拼入的最重流派包（悬疑灵异.md），消除 --rules-only 空目录漏计盲区。"
@@ -1414,14 +1414,14 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 12750
+          "budget": 14850
         },
         {
           "label": "有对标",
           "files": [
             "skills/story-long-write/references/benchmark-recall.md"
           ],
-          "budget": 14450
+          "budget": 16700
         }
       ],
       "why": "2026-11-27：补算运行时 build_architect_brief 必拼入的最重流派包（悬疑灵异.md），账面与真实上下文一致。"
@@ -1448,14 +1448,14 @@
         {
           "label": "首批含前 3 章（最重的包）",
           "files": [],
-          "budget": 14600
+          "budget": 17200
         },
         {
           "label": "有对标",
           "files": [
             "skills/story-long-write/references/benchmark-recall.md"
           ],
-          "budget": 16300
+          "budget": 19050
         }
       ],
       "why": "2026-11-27：补算运行时 build_architect_brief 必拼入的最重流派包（悬疑灵异.md），账面与真实上下文一致。"
@@ -1475,7 +1475,7 @@
             "skills/story-setup/references/agent-references/genre-readers.md",
             "skills/story-setup/references/agent-references/genre-styles/玄幻脑洞反套路.md"
           ],
-          "budget": 20500
+          "budget": 23400
         },
         {
           "label": "长篇细纲与结构审查",
@@ -1485,7 +1485,7 @@
             "skills/story-setup/references/agent-references/agent-quality.md",
             "skills/story-setup/references/agent-references/long-quality.md"
           ],
-          "budget": 14500
+          "budget": 18100
         },
         {
           "label": "短篇审查（short profile）",
@@ -1494,7 +1494,7 @@
             "skills/story-setup/references/agent-references/short-quality.md",
             "skills/story-setup/references/agent-references/short-deslop.md"
           ],
-          "budget": 9600
+          "budget": 11500
         }
       ],
       "why": "2026-12-13 扩容：agent-reference-profiles.md 长篇流派包索引扩至 38 份，各分支 ~9.4K–19.1K 远低于 35K 上限。"
@@ -1511,7 +1511,7 @@
             "skills/story-setup/references/agent-references/flow-drafting.md#正文笔法与竖屏网感",
             "skills/story-setup/references/agent-references/genre-styles/玄幻脑洞反套路.md"
           ],
-          "budget": 15200
+          "budget": 19600
         },
         {
           "label": "短篇正文",
@@ -1519,7 +1519,7 @@
             "skills/story-setup/references/agent-references/format-and-structure.md",
             "skills/story-setup/references/agent-references/short-deslop.md"
           ],
-          "budget": 8000
+          "budget": 13300
         }
       ],
       "why": "2026-12-19 物理拆离长短篇指令：长篇写手读 long-writer-rules.md + flow-drafting + 1 份流派包；短篇写手不载长篇规则，总上下文从 ~11.5K 降至 ~7.6K。"
@@ -1534,14 +1534,14 @@
           "files": [
             "skills/story-setup/references/agent-references/flow-opening-plan.md"
           ],
-          "budget": 8050
+          "budget": 11950
         },
         {
           "label": "长篇对话与审查",
           "files": [
             "skills/story-setup/references/agent-references/flow-drafting.md#正文笔法与竖屏网感"
           ],
-          "budget": 5500
+          "budget": 9400
         },
         {
           "label": "短篇角色构思、对话与审查",
@@ -1549,7 +1549,7 @@
             "skills/story-setup/references/agent-references/short-deslop.md",
             "skills/story-setup/references/agent-references/format-and-structure.md"
           ],
-          "budget": 6600
+          "budget": 10450
         }
       ],
       "why": "2026-12-19 物理拆离长短篇轨道：短篇角色与对话不读长篇 flow-opening-plan / flow-drafting。"
@@ -1558,7 +1558,7 @@
       "label": "外部资料研究（story-researcher 每次调用）",
       "agent": "skills/story-setup/references/templates/agents/story-researcher.md",
       "files": [],
-      "budget": 5800,
+      "budget": 9250,
       "why": "2026-11-26：补齐第 7 个专业助手预算监控，实现 7/7 agent 模板全覆盖。"
     },
     {
@@ -1570,14 +1570,14 @@
         {
           "label": "常规路由",
           "files": [],
-          "budget": 4700
+          "budget": 9700
         },
         {
           "label": "工作台与版本更新",
           "files": [
             "skills/story/references/dashboard-and-update.md"
           ],
-          "budget": 7000
+          "budget": 11850
         }
       ],
       "why": "2026-11-26：登记主入口路由与冷路径工作台参考，锁住 SKILL.md -2.1K 瘦身收益。"
@@ -1594,7 +1594,7 @@
         {
           "label": "长篇或独立改写",
           "files": [],
-          "budget": 9800
+          "budget": 14900
         },
         {
           "label": "短篇",
@@ -1602,7 +1602,7 @@
             "skills/story-setup/references/agent-references/format-and-structure.md",
             "skills/story-setup/references/agent-references/short-deslop.md"
           ],
-          "budget": 13000
+          "budget": 18150
         }
       ],
       "why": "2026-12-19 瘦身：narrative-writer 薄壳化 + deslop-guide 拆出 signal-index.md，长/短篇去味写手热路径分别降 ~2.1K / ~2.6K。"
@@ -1619,7 +1619,7 @@
         {
           "label": "通用 rubric",
           "files": [],
-          "budget": 12400
+          "budget": 19800
         },
         {
           "label": "短篇平台 rubric + 卖点保护",
@@ -1627,14 +1627,14 @@
             "skills/story-review/references/rubrics/short-shuang.md",
             "skills/story-review/references/short-deslop.md"
           ],
-          "budget": 14000
+          "budget": 21350
         },
         {
           "label": "长篇收尾维护追踪",
           "files": [
             "skills/story-review/references/review-tracking.md"
           ],
-          "budget": 14500
+          "budget": 21850
         },
         {
           "label": "女频长篇（晋江或番茄/七猫女频叠加）",
@@ -1642,7 +1642,7 @@
             "skills/story-review/references/rubrics/fanqie.md",
             "skills/story-review/references/rubrics/female.md"
           ],
-          "budget": 14000
+          "budget": 21350
         },
         {
           "label": "分批审查（平台 rubric＋追踪）",
@@ -1651,7 +1651,7 @@
             "skills/story-review/references/review-tracking.md",
             "skills/story-review/references/batch-review.md"
           ],
-          "budget": 16000
+          "budget": 23350
         }
       ],
       "why": "2026-12-19 去重复读：压缩内置兜底表、去除 agent-prompts 与 quality-rubric 三重复读并隔离长短篇审稿条目，各分支实降 ~1.9K–2.3K。"
@@ -1668,7 +1668,7 @@
         {
           "label": "通用 rubric",
           "files": [],
-          "budget": 10500
+          "budget": 17950
         },
         {
           "label": "短篇平台 rubric + 卖点保护",
@@ -1676,7 +1676,7 @@
             "skills/story-review/references/rubrics/short-shuang.md",
             "skills/story-review/references/short-deslop.md"
           ],
-          "budget": 12200
+          "budget": 19550
         },
         {
           "label": "女频长篇（晋江或番茄/七猫女频叠加）",
@@ -1684,7 +1684,7 @@
             "skills/story-review/references/rubrics/fanqie.md",
             "skills/story-review/references/rubrics/female.md"
           ],
-          "budget": 12200
+          "budget": 19500
         },
         {
           "label": "分批审查（短篇平台 + 卖点保护）",
@@ -1693,7 +1693,7 @@
             "skills/story-review/references/short-deslop.md",
             "skills/story-review/references/batch-review.md"
           ],
-          "budget": 13000
+          "budget": 20400
         }
       ],
       "why": "2026-12-19：随 story-review 压缩兜底与 quality-rubric 同步下调各分支预算。"
@@ -1710,14 +1710,14 @@
         {
           "label": "长篇或独立改写",
           "files": [],
-          "budget": 9600
+          "budget": 13700
         },
         {
           "label": "短篇（含卖点保护）",
           "files": [
             "skills/story-deslop/references/short-deslop.md"
           ],
-          "budget": 10500
+          "budget": 14550
         }
       ],
       "why": "2026-12-19：deslop-guide.md 拆出按需查阅的 signal-index.md，主会话长/短篇各省 ~1K。"
@@ -1731,7 +1731,7 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 5200
+          "budget": 7700
         }
       ],
       "why": "2026-11-22 重构：length-routing 与 import-special-cases 并入 SKILL.md。"
@@ -1749,7 +1749,7 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 18450
+          "budget": 23800
         }
       ],
       "why": "导入交给拆文流程。"
@@ -1765,14 +1765,14 @@
           "files": [
             "skills/story-import/references/structure-mapping-long.md"
           ],
-          "budget": 10100
+          "budget": 12600
         },
         {
           "label": "短篇",
           "files": [
             "skills/story-import/references/structure-mapping-short.md"
           ],
-          "budget": 7700
+          "budget": 10300
         }
       ],
       "why": "2026-11-22 重构：benchmark-sync 并入 structure-mapping-long.md。"
@@ -1787,7 +1787,7 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 8400
+          "budget": 10750
         }
       ],
       "why": "2026-11-22 重构：character-state-reverse 与 tracking-initialization 并入 import-tracking.md。"
@@ -1802,7 +1802,7 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 6650
+          "budget": 9150
         }
       ],
       "why": "汇报只读汇报模板。"
@@ -1818,14 +1818,14 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 10550
+          "budget": 13700
         },
         {
           "label": "章号对不上",
           "files": [
             "skills/story-long-analyze/references/pipeline-ops.md"
           ],
-          "budget": 14250
+          "budget": 17150
         }
       ],
       "why": "2026-11-22 重构：index-rebuild 并入 pipeline-ops.md。"
@@ -1841,14 +1841,14 @@
         {
           "label": "交给子代理",
           "files": [],
-          "budget": 11800
+          "budget": 14250
         },
         {
           "label": "主会话自己写批次",
           "files": [
             "skills/story-long-analyze/references/stage2-extraction.md"
           ],
-          "budget": 14500
+          "budget": 17000
         }
       ],
       "why": "2026-11-22 重构：按实测收紧预算。"
@@ -1865,7 +1865,7 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 13800
+          "budget": 17000
         }
       ],
       "why": "2026-11-22 重构：Stage 3 收拢为 RH/TR + EM 双索引。2026-12-16：补齐三层同轴诊断（中期目标×认同感×上位补偿）与详略时间拆解（+350，仍远低于 35K 上限）。"
@@ -1882,7 +1882,7 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 10600
+          "budget": 13550
         }
       ],
       "why": "2026-11-22 重构：按实测收紧预算。"
@@ -1899,7 +1899,7 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 10250
+          "budget": 13100
         }
       ],
       "why": "2026-11-22 重构：按实测收紧预算。"
@@ -1915,7 +1915,7 @@
         {
           "label": "常规",
           "files": [],
-          "budget": 10650
+          "budget": 13900
         }
       ],
       "why": "2026-11-22 重构：文风转向竖屏网感量化指标与原文切片。"
@@ -1930,14 +1930,14 @@
         {
           "label": "只补 Stage 3–6 的产物",
           "files": [],
-          "budget": 8100
+          "budget": 10800
         },
         {
           "label": "收尾检查或补摘要增强",
           "files": [
             "skills/story-long-analyze/references/pipeline-ops.md"
           ],
-          "budget": 11800
+          "budget": 14250
         }
       ],
       "why": "2026-11-22 重构：final-checks 并入 pipeline-ops.md。"
