@@ -1,6 +1,6 @@
 ---
 name: story-setup
-version: 1.3.16
+version: 1.3.18
 description: "Triển khai và kiểm tra hạ tầng của bộ công cụ viết truyện mạng. Cung cấp bộ thích ứng tích hợp cho Claude Code / OpenCode / Codex / Google Antigravity / ZCode / OpenClaw / Reasonix; Web AI / Agent thông dụng có thể dùng chế độ tệp skills + AGENTS.md. Cách kích hoạt: /story-setup, $story-setup, \"chuẩn bị viết sách\", \"giúp tôi dựng một chút môi trường\", \"cấu hình dự án viết\", \"kiểm tra môi trường viết\"."
 metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
 ---
@@ -26,9 +26,9 @@ Thứ tự triển khai lần đầu của tác giả: phán đoán host hiện 
 > Tiêu chí phán đoán là 「có `SKILL.md` hay không」: chỉ xem `SKILL.md` đang thực thi và thư mục `references/` cùng cấp với nó. `.claude/skills/story-setup/`, `.codex/skills/story-setup/` trong dự án và `skills/story-setup/` của OpenCode chỉ có `references/agent-references/`, không chứa `SKILL.md`, sẽ không phải là thư mục thực thi, cũng đừng lấy chúng ra đối chiếu. Bản sao trong dự án của Antigravity / ZCode / OpenClaw / Reasonix / generic là bản sao toàn bộ skill, tự mang theo `SKILL.md`, 9 thư mục con vốn đã đầy đủ, cứ đối chiếu như thường là được.
 
 1. Kiểm tra thư mục hiện tại đã triển khai qua chưa (tồn tại `.story-deployed`)
-   - `agents_version` thiếu, không phải số nguyên hoặc nhỏ hơn `48` → đánh dấu là chờ cập nhật, tiếp tục thực thi triển khai hiện tại
-   - `agents_version: 48` → dùng cách hỏi khả dụng của host để xác nhận có triển khai lại hay không; trong lời nhắc ghi rõ việc triển khai lại chỉ dùng **gói skill cục bộ hiện tại** để làm mới tệp dự án, muốn lấy phiên bản mới của chính skill thì phải cập nhật oh-story-claudecode trước (`npx skills add` hoặc marketplace), rồi quay lại chạy tiếp
-   - `agents_version` lớn hơn `48` → story-setup hiện tại cũ hơn bản đã triển khai trong dự án; dừng lại để tránh ghi đè xuống phiên bản cũ, nhắc cập nhật oh-story-claudecode trước, không viết bất kỳ tệp triển khai nào
+   - `agents_version` thiếu, không phải số nguyên hoặc nhỏ hơn `50` → đánh dấu là chờ cập nhật, tiếp tục thực thi triển khai hiện tại
+   - `agents_version: 50` → dùng cách hỏi khả dụng của host để xác nhận có triển khai lại hay không; trong lời nhắc ghi rõ việc triển khai lại chỉ dùng **gói skill cục bộ hiện tại** để làm mới tệp dự án, muốn lấy phiên bản mới của chính skill thì phải cập nhật oh-story-claudecode trước (`npx skills add` hoặc marketplace), rồi quay lại chạy tiếp
+   - `agents_version` lớn hơn `50` → story-setup hiện tại cũ hơn bản đã triển khai trong dự án; dừng lại để tránh ghi đè xuống phiên bản cũ, nhắc cập nhật oh-story-claudecode trước, không viết bất kỳ tệp triển khai nào
    - Đồng thời đọc trường `target_cli`. **Dự án đã triển khai lấy giá trị trong sentinel làm chuẩn**: khi giá trị không trống (tổ hợp đa host phân cách bằng dấu phẩy thì giữ nguyên như cũ) thì các host đó vẫn triển khai lại như thường, không còn để tác giả chọn nữa; **Bước 4 vẫn phán đoán host hiện tại** — giá trị trong sentinel chỉ là host đã triển khai lần trước, không tương đương với việc lần này bạn đang ở trong phần mềm nào: nếu phán đoán ra host hiện tại và host đó không nằm trong danh sách đã triển khai (tác giả đã đổi phần mềm) → dùng cách hỏi khả dụng của host để hỏi 「file này trước đây là cho {tên host đã triển khai}, bạn hiện tại dùng là {tên host hiện tại}, có muốn dùng thêm không?」 (các lựa chọn: 「Cùng cài lên (khuyến nghị)」, 「Chỉ cập nhật host cũ」), chọn lựa chọn trước thì thêm vào `target_cli`; nếu phán đoán không ra thì không hỏi. Trường này thiếu hoặc trống mới đi các Bước 4-6. Khi người dùng yêu cầu rõ ràng thêm hoặc bớt host đích, dùng cách hỏi khả dụng của host để sửa trên cơ sở giá trị hiện có, ghi giá trị đã sửa trở lại sentinel.
    - `target_cli` không chứa opencode, nhưng trong dự án có `.opencode/plugins/story-hooks.ts` hoặc `.opencode/agents/` (khi triển khai đa host, OpenCode từng bị cổng phiên bản chặn lại) → dùng cách hỏi khả dụng của host để hỏi có đưa OpenCode trở lại hay không; nếu chọn đưa trở lại thì trước tiên qua 「điều kiện tiên quyết trước triển khai」 trong [references/deploy-opencode.md](references/deploy-opencode.md), thông qua rồi ghi trở lại `target_cli`
 2. Kiểm tra có thư mục tên sách không (thư mục chứa thư mục con `追踪/`, hoặc cấu trúc do người dùng tự định nghĩa)
@@ -91,8 +91,8 @@ Khi triển khai đa host, mấy host dùng chung `AGENTS.md` ở thư mục g�
 - Viết các trường sau (định dạng YAML `key: value`, do hook của Claude/Codex/OpenCode/ZCode/Antigravity đọc):
   ```
   deployed_at: <date -u +"%Y-%m-%dT%H:%M:%SZ">
-  agents_version: 48
-  setup_skill_version: 1.3.16
+  agents_version: 50
+  setup_skill_version: 1.3.18
   target_cli: claude-code（或 opencode、codex、antigravity、zcode、openclaw、reasonix、generic，或其任意组合）
   resolver_strategy: project-local-skill-reference
   references_dir: .claude/skills/story-setup/references/agent-references（Codex 写 .codex/skills/...；Antigravity 写 .agents/skills/...；ZCode 写 .zcode/skills/...；OpenCode / OpenClaw / Reasonix / generic 写 skills/...；多端用逗号分隔）

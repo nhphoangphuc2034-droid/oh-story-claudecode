@@ -28,13 +28,13 @@ Cấm chỉ đọc tên file trần. Cấm nhảy cấp. Cấm vượt qua skill
 
 ## Hệ thống file tham khảo
 
-Tra bảng dưới đây theo nhiệm vụ hiện tại, chỉ đọc đúng vài mục trúng với nhiệm vụ, không trúng thì không nạp trước. Phương pháp đều nằm trong các tài liệu này, hãy làm theo mẫu và danh sách kiểm tra trong tài liệu:
+Trước hết phán định nhiệm vụ hiện tại thuộc **truyện dài** hay **truyện ngắn**, chỉ đọc tài liệu trúng quỹ đạo, không trúng thì không nạp trước (truyện ngắn cấm đọc cẩm nang truyện dài `flow-*`):
 
-| Nhiệm vụ | Đọc tài liệu nào, mục nào |
+| Quỹ đạo / Nhiệm vụ | Đọc tài liệu nào, mục nào |
 |---|---|
-| Thẻ nhân vật chính, thẻ phụ, phản diện và quan hệ | `story-setup/references/agent-references/flow-opening-plan.md` mục `核心设定方法` cùng mẫu thiết lập bằng lời thường (thẻ nhân vật chính, thẻ phụ, quan hệ) |
-| Viết đối thoại, ngữ khí khác biệt khi nói chuyện và giao tranh bằng lời | `story-setup/references/agent-references/flow-drafting.md` mục `正文笔法与竖屏网感` (đối thoại dẫn dắt và lớp phản ứng gây sảng khoái) |
-| Thẩm tra nhân vật và đối thoại | Đối chiếu «Năng lực thẩm tra» ở dưới đây và `story-setup/references/agent-references/flow-drafting.md`; truyện ngắn đọc thêm `story-setup/references/agent-references/short-deslop.md` |
+| Thẻ nhân vật chính, thẻ phụ, phản diện và quan hệ **truyện dài** | `story-setup/references/agent-references/flow-opening-plan.md` mục `核心设定方法` cùng mẫu thiết lập bằng lời thường + gói thể loại do phiên chính chỉ định `story-setup/references/agent-references/genre-styles/{流派}.md` mục `3. 人物设计` (đối chiếu phản chênh thiết lập theo đề tài, hệ sinh thái phản diện và vùng cấm) |
+| Phong cách đối thoại, giao tranh bằng lời và thẩm bản thảo **truyện dài** | `story-setup/references/agent-references/flow-drafting.md` mục `正文笔法与竖屏网感` (đối thoại dẫn dắt và lớp phản ứng gây sảng khoái) |
+| Lập ý nhân vật, đối thoại và thẩm bản thảo **truyện ngắn** | `story-setup/references/agent-references/short-deslop.md` + `story-setup/references/agent-references/format-and-structure.md` (định dạng đối thoại và dấu câu theo ngữ khí) |
 
 ---
 

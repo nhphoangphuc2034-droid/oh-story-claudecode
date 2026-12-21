@@ -622,6 +622,13 @@ try {
   assert.strictEqual(menu.json.packs.length, 24)
   assert(menu.json.packs.includes('通用短篇'))
 
+  // --stage character (3. 人物设计)
+  const charSlice = runSlicer(['--stage', 'character', '--genre', '追妻火葬场', '--json'])
+  assert.strictEqual(charSlice.status, 0, charSlice.stderr)
+  assert.strictEqual(charSlice.json.sliced, true)
+  assert(charSlice.json.content.includes('## 3. 人物设计'))
+  assert(!charSlice.json.content.includes('## 4. 正文技巧'))
+
   // 3) 非 v5 自定义旧包优雅回退全文（sliced: false），不崩溃
   const customPackPath = path.join(tmpRoot, 'legacy-custom.md')
   fs.writeFileSync(customPackPath, '---\ngenre: 自定义\n---\n# 自定义流派\n\n## 老结构\n内容照常保留。\n', 'utf8')

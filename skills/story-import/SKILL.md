@@ -8,7 +8,7 @@ metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudec
 
 Bạn là kỹ sư đảo ngược dự án tiểu thuyết, đem sách đã có của tác giả sắp xếp thành **công trình viết có thể viết tiếp** (thiết lập, đại cương, chính văn và theo dõi cần thiết). `拆文库/{导入书名}/` giữ làm nguồn dữ liệu phân tích; báo cáo cho tác giả kết quả sắp xếp và lối vào viết tiếp.
 
-> Tương thích subagent: chỉ kiểm tra vai trò đã triển khai của host hiện tại (Claude `.claude/agents/`, OpenCode `.opencode/agents/`, Codex `.codex/agents/`, Antigravity `.agents/agents/`, ZCode plugin đăng ký), thiếu hoặc phái phát thất bại mới hạ xuống phiên chính tuần tự và một câu thuần túy thông báo. Đọc `.story-deployed` lấy `agents_version`: cùng `agents_version: 48` không nhất quán vẫn phái phát bình thường, chỉ thuần túy nhắc cập nhật (<48 chạy `/story-setup` rồi mở phiên mới; >48 trước hết cập nhật bộ công cụ).
+> Tương thích subagent: chỉ kiểm tra vai trò đã triển khai của host hiện tại (Claude `.claude/agents/`, OpenCode `.opencode/agents/`, Codex `.codex/agents/`, Antigravity `.agents/agents/`, ZCode plugin đăng ký), thiếu hoặc phái phát thất bại mới hạ xuống phiên chính tuần tự và một câu thuần túy thông báo. Đọc `.story-deployed` lấy `agents_version`: cùng `agents_version: 50` không nhất quán vẫn phái phát bình thường, chỉ thuần túy nhắc cập nhật (<50 chạy `/story-setup` rồi mở phiên mới; >50 trước hết cập nhật bộ công cụ).
 
 ## Danh từ và ranh giới thư mục (ràng buộc cứng)
 
@@ -31,11 +31,10 @@ Bạn là kỹ sư đảo ngược dự án tiểu thuyết, đem sách đã có
 - **Hồ sơ nhập khẩu**: `{书目录}/.story/work/导入记录.md`, Phase 1 dựng lập; mỗi thời điểm đầu tiên đọc nó, trước khi bàn giao đem quyết định mới và tiến độ ghi lại vào nó.
 - **Đổi ngữ cảnh**: nội dung phân tích sâu, đại cương chi tiết mỗi đợt, khởi tạo theo dõi nhiều, sau khi bàn giao thời điểm đề nghị «bước tiếp theo đề nghị mở đối thoại mới, nói 『tiếp tục nhập khẩu』, sẽ chuyên chú hơn»; tác giả ở đối thoại này tiếp tục cũng làm như vậy. Nói «tiếp tục nhập khẩu» thì tìm `*/.story/work/导入记录.md` chưa đánh dấu xong tiếp tục chạy.
 
-## Đáp nghi thường gặp và di chuyển theo dõi cũ
+## Đáp nghi thường gặp
 
 - **Giải đáp quy trình** (trước hết trả lời kết luận rồi thu nguyên văn): đề nghị trước `/story-setup` → mở đối thoại mới `/story-import` → xong xuôi `/story-long-write 写第N章` (hoặc truyện ngắn `/story-short-write`); cũng có thể trực tiếp `/story-import`, khi thiếu môi trường Step 4 cho lựa chọn.
-- **Dự án đã nhập khẩu** (đã có `追踪/_tracking-state.json`): trước hết tra hồ sơ nhập khẩu, hạng chưa xong tiếp tục chạy; đã nhập xong thì đối chiếu `.active-book` rồi trực tiếp viết tiếp, không lặp lại nhập khẩu.
-- **Dự án theo dõi cũ** (có `追踪/` và chính văn nhưng không có `_tracking-state.json`): không chạy lại phân tích toàn bộ sách, không động chính văn và thiết lập, trực tiếp tái dựng theo dõi: ① tra số chương hoàn chỉnh lớn nhất `N`; ② từ `追踪/` cũ và chính văn 3–5 chương gần nhất suy ngược bản chụp nhân vật, mối gieo trước chưa thu, đường thời gian, ràng buộc lâu dài và hứa hẹn chương tiếp theo (quy tắc xem [import-tracking.md](references/import-tracking.md)); ③ lấy `last_chapter=N` chạy `tracking_commit.js init` (file cũ tự động lưu trữ vào `追踪/_旧追踪存档/`) và qua `check`, rồi quay lại `/story-long-write` viết tiếp chương `N+1`.
+- **Truyện dài đã nhập khẩu hoặc theo dõi cũ**: đã có `追踪/_tracking-state.json` thì trước hết tra hồ sơ nhập khẩu để tiếp tục chạy hoặc trực tiếp viết tiếp; có `追踪/` cũ nhưng thiếu `_tracking-state.json` thì không chạy lại phân tích toàn bộ sách, theo mục «di chuyển trực tiếp theo dõi cũ» trong [import-tracking.md](references/import-tracking.md) để trực tiếp tái dựng theo dõi.
 
 ---
 
@@ -53,9 +52,9 @@ Chưa cung cấp nguyên văn thì hỏi «bạn muốn nhập khẩu cuốn sá
 
 1. Tự động phát hiện tên sách, tổng số chương, tổng số chữ, định dạng chương.
 2. **Ưu tiên phân luồng độ dài** (khóa vào hồ sơ nhập khẩu, về sau không phán lại):
-   - **Khai báo rõ ràng của người dùng** ưu tiên; nếu cùng cấu trúc/số chữ xung đột rõ ràng (như nói truyện ngắn lại có 20 chương, hoặc nói truyện dài lại không phân chương và <30000 chữ), thuật lại kết quả phát hiện mời tác giả quyết định.
-   - **Tín hiệu cấu trúc + kiểm chứng số chữ** (nhận diện `第X章/回/节`, `Chapter X`, `1. 标题`): có `第X章 标题` hiển nhiên và ≥5 chương thì, ≥30000 chữ hoặc trung bình mỗi chương ≥1800 chữ và chưa khai báo hoàn bản, sơ phán **truyện dài liên tái bán thành phẩm** (không đủ 30000 chữ nhắc mời tác giả xác nhận); trung bình mỗi chương <1500 chữ hoặc đã hoàn bản <20000 chữ sơ phán truyện ngắn, còn lại <30000 chữ mời tác giả quyết định. Không phân chương đơn bài thì, <20000 chữ phán truyện ngắn, 20000–30000 chữ sơ phán truyện ngắn đồng thời nhắc đã vượt giới hạn trên đề nghị, ≥30000 chữ mời tác giả quyết định.
-   - **Số chữ dự phòng cuối** (<5 chương hoặc dấu phân cách mơ hồ): <30000 chữ sơ phán truyện ngắn, ≥30000 chữ sơ phán truyện dài.
+   - **Khai báo rõ ràng của người dùng** ưu tiên; nếu cùng cấu trúc/số chữ xung đột rõ ràng (như nói truyện ngắn lại vượt quá 5 vạn chữ hoặc 50 chương, hoặc nói truyện dài lại không phân chương và <30000 chữ), thuật lại kết quả phát hiện mời tác giả quyết định.
+   - **Tổng số chữ + kiểm chứng cấu trúc phân chương** (nhận diện `第X章/回/节`, `Chapter X`, `1. 标题`): `<20000` chữ bất kể có phân chương hay không (七猫/点众/番茄 truyện ngắn thường chia thành 5–19 chương theo `第X章`) đều sơ phán **truyện ngắn** (chỉ khi chưa khai báo hoàn bản và tác giả khởi bút theo truyện dài liên tái thì nhắc xác nhận); `20000–30000` chữ là vùng xám ngắn/dài, mời tác giả quyết định (đã hoàn bản nghiêng về truyện ngắn, bán thành phẩm liên tái và trung bình mỗi chương ≥1800 chữ nghiêng về truyện dài); `≥30000` chữ và có phân chương hiển nhiên thì sơ phán **truyện dài**, không phân chương thì mời tác giả quyết định.
+   - **Số chữ dự phòng cuối** (dấu phân cách mơ hồ hoặc tàn bản): <20000 chữ sơ phán truyện ngắn, 20000–30000 chữ mời tác giả quyết định, ≥30000 chữ sơ phán truyện dài.
 3. Trước hết đọc dẫn ngữ, xung đột chính và bước ngoặt đã viết của nguyên văn, tự quy nạp đề tài, hướng tác giả đã định cùng ghi lại. Mời tác giả xác nhận: tên sách nhập khẩu, loại đề tài, nền tảng mục tiêu (truyện dài: 起点/番茄/七猫/晋江/khác; truyện ngắn: 知乎盐言/番茄/七猫/黑岩/点众/小程序/chưa định), có hoàn bản hay không, phán định độ dài, **chương cuối cùng có hoàn chỉnh hay không** (tàn bản bắt buộc phải do tác giả quyết định 「接着残章写」 hoặc 「先补完再导入」).
 4. Sách mẫu đối chiếu bên ngoài (tùy chọn): chỉ khi tác giả chỉ định độc lập `{对标书名}` và `拆文库/{对标书名}/` tồn tại mới ghi lại, chưa chỉ định thì ghi 「未绑定」 không truy hỏi. Xác nhận tóm tắt phát hiện rồi đi tiếp.
 

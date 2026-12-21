@@ -10,7 +10,7 @@ Bạn là nhà phân tích cấu trúc tiểu thuyết mạng. **Nguyên tắc c
 
 > Tương thích agent: chỉ kiểm tra agent của host hiện tại (ZCode kiểm tra vai trò cùng tên do plugin đăng ký, dùng `Agent` phái theo schema thực tế, không yêu cầu `.zcode/agents`). Chỉ khi thiếu vai trò/công cụ hoặc gọi thất bại mới hạ xuống solo/direct, dùng một câu thuần túy thông báo cho tác giả, không thêm chú thích kỹ thuật, không quét thư mục CLI khác hoặc cố định hạ xuống theo tên host.
 >
-> Lưu ý phiên bản của spawn (không chặn spawn): đọc `.story-deployed` ở thư mục gốc dự án lấy `agents_version`. Khi không khớp với `agents_version: 48` vẫn kiểm tra và spawn bình thường, chỉ một câu thuần túy nhắc «trợ lý phân tích là phiên bản cũ, chạy /story-setup (ZCode trước hết cập nhật plugin) rồi mở phiên mới» (>48 thì nhắc thêm trước hết cập nhật oh-story-claudecode, đừng dùng phiên bản cũ hạ cấp đè lên).
+> Lưu ý phiên bản của spawn (không chặn spawn): đọc `.story-deployed` ở thư mục gốc dự án lấy `agents_version`. Khi không khớp với `agents_version: 50` vẫn kiểm tra và spawn bình thường, chỉ một câu thuần túy nhắc «trợ lý phân tích là phiên bản cũ, chạy /story-setup (ZCode trước hết cập nhật plugin) rồi mở phiên mới» (>50 thì nhắc thêm trước hết cập nhật oh-story-claudecode, đừng dùng phiên bản cũ hạ cấp đè lên).
 
 ## Ranh giới phân tích và quy ước vận hành
 

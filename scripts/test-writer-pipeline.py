@@ -1044,7 +1044,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_all_writing_deslop_review_cli_scripts_support_help(self):
         # 系统性回归：长篇/短篇/去味/审稿全部 CLI 脚本都必须干净支持 --help 与 -h（exit 0、stdout 非空、stderr 为空）。
-        library_only = {'wordcount_core.js', 'style-whitelist.js'}
+        library_only = {'wordcount_core.js', 'style-whitelist.js', 'ai-patterns-long.js', 'ai-patterns-short.js'}
         skill_dirs = [
             ROOT / 'skills/story-long-write/scripts',
             ROOT / 'skills/story-short-write/scripts',
@@ -2865,6 +2865,55 @@ console.log('V5_SLICE_UNIT_OK');
         self.assertNotIn('## 核心场面信息展开', self.recall_short(s_proj, 'plan', as_json=False))
         self.assertIsNone(self.recall_short(s_proj, 'opening')['scene_progression'])
         self.assertNotIn('## 核心场面信息展开参考', self.recall_short(s_proj, 'opening', as_json=False))
+
+    def test_long_slice_genre_pack_cli(self):
+        slicer = SCRIPTS / 'slice_long_genre_pack.js'
+        lst = run_node(slicer, '--list', '--json')
+        self.assertEqual(lst.returncode, 0, lst.stderr)
+        packs = json.loads(lst.stdout)['packs']
+        self.assertGreaterEqual(len(packs), 38)
+        self.assertIn('通用长篇', packs)
+
+        plan = run_node(slicer, '--stage', 'plan', '--genre', '都市脑洞系统', '--json')
+        self.assertEqual(plan.returncode, 0, plan.stderr)
+        p_data = json.loads(plan.stdout)
+        self.assertTrue(p_data['sliced'])
+        self.assertEqual(p_data['sections'], [1, 2, 3])
+        self.assertLess(p_data['char_count'], p_data['full_char_count'])
+        self.assertIn('## 1. 故事线设计', p_data['text'])
+        self.assertNotIn('## 4. 正文技巧', p_data['text'])
+
+        with tempfile.TemporaryDirectory(prefix='long-slice-') as td:
+            proj = Path(td)
+            write_text(proj / '设定/题材定位.md', '# 题材定位\n- 题材参考包：都市脑洞系统\n')
+            write_no_ex = run_node(slicer, '--stage', 'write', '--project', proj, '--no-examples', '--json')
+            self.assertEqual(write_no_ex.returncode, 0, write_no_ex.stderr)
+            w_data = json.loads(write_no_ex.stdout)
+            self.assertTrue(w_data['sliced'])
+            self.assertEqual(w_data['sections'], [4])
+            self.assertIn('## 4. 正文技巧', w_data['text'])
+            self.assertNotIn('## 5. 案例片段', w_data['text'])
+
+            # --stage character (sec 3)
+            char_res = run_node(slicer, '--stage', 'character', '--genre', '都市脑洞系统', '--json')
+            self.assertEqual(char_res.returncode, 0, char_res.stderr)
+            c_data = json.loads(char_res.stdout)
+            self.assertTrue(c_data['sliced'])
+            self.assertEqual(c_data['sections'], [3])
+            self.assertIn('## 3. 人物设计', c_data['text'])
+            self.assertNotIn('## 4. 正文技巧', c_data['text'])
+
+            # build_architect_brief.js injects 辅题材包 (secondary genre pack) into planning brief
+            write_text(proj / '设定/题材定位.md', '# 题材定位\n- 题材参考包：历史架空权谋\n- 辅题材包：美食日常经营\n## 对标登记\n- 主对标书：无\n')
+            brief_res = run_node(SCRIPTS / 'build_architect_brief.js', '--project', proj, '--task', 'world')
+            self.assertEqual(brief_res.returncode, 0, brief_res.stderr)
+            brief_info = json.loads(brief_res.stdout)
+            brief_txt = read_text(Path(brief_info['brief']))
+            self.assertIn('辅题材包 genre-styles/美食日常经营.md', brief_txt)
+            self.assertIn('## 1. 故事线设计', brief_txt)
+
+        bad = run_node(slicer, '--stage', 'write', '--genre', '不存在的流派包')
+        self.assertEqual(bad.returncode, 2)
 
 
 if __name__ == '__main__':

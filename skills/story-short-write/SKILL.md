@@ -6,15 +6,18 @@ metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudec
 ---
 # story-short-write：Viết tiểu thuyết ngắn trên mạng
 
-## 1. Quy tắc đọc (đọc trước viết sau)
+## 1. Quy tắc đọc (đọc khi cần theo giai đoạn, đọc trước viết sau)
 
-Cùng phiên chạy hết Phase 1–4, mặc định đọc file này＋gói đề tài: dùng `node {skill 根}/scripts/slice-genre-pack.js --stage plan|write` lấy đoạn (`plan` lấy **1–3 tiết**, `write` lấy **4–5 tiết**).
+Cùng phiên chạy hết Phase 1–4, mặc định đọc file này＋lát cắt gói đề tài (dùng `node {skill 根}/scripts/slice-genre-pack.js --stage plan|write`, `plan` lấy **1–3 tiết**, `write` lấy **4–5 tiết**).
 
 24 thể loại (`references/genre-styles/`): 追妻火葬场、总裁豪门、世情打脸、职场行业反杀、宅斗宫斗、古言情缘、年代重生打脸、脑洞设定流、复仇打脸、甜宠、亲情温情救赎、娱乐圈明星、双男主、男频都市反杀、男频历史架空、男频重生校园、男频玄幻高武、校园青春暗恋、仙侠奇幻、末世重生求生、都市玄学奇幻、悬疑、规则民俗怪谈、通用短篇.
 
-3 tài liệu phụ trợ **đọc khi cần**: có `对标/`/`拆文库/`/sách tham chiếu → `references/benchmark-recall.md`; quản thói quen → `references/author-memory.md` (xong thì dừng); phái trợ thủ → `references/agent-calls.md`.
+**Đọc theo giai đoạn và điều kiện** (chưa tới giai đoạn hoặc chưa trúng điều kiện thì không nạp trước):
+- **Phase 1–2 (chọn đề, chọn gói, viết `设定.md` và `小节大纲.md`)** → [references/short-plan.md](references/short-plan.md)
+- **Phase 4 (tự kiểm sau viết, khử mùi truyện ngắn, nghiệm thu script và giao phó)** → [references/short-delivery.md](references/short-delivery.md)
+- Có `对标/`/`拆文库/`/sách tham chiếu → [references/benchmark-recall.md](references/benchmark-recall.md); quản thói quen → [references/author-memory.md](references/author-memory.md) (xong thì dừng); phái trợ thủ → [references/agent-calls.md](references/agent-calls.md).
 
-> Phái theo host: Claude `.claude/agents` (`subagent_type`), OpenCode `.opencode/agents` (`subagent`), Codex `.codex/agents` TOML (`agent_type`), Antigravity `.agents/agents` (`invoke_subagent`), ZCode vai trò đăng ký plugin (`Agent`); OpenClaw/Reasonix hoặc thiếu vai trò thì trực tiếp tự viết chỉ nói «lần này tôi tự viết». Khi `.story-deployed` có `agents_version` ≠ `agents_version: 48` thì phái như thường, chỉ nhắc nâng `/story-setup` (>48 cập nhật kho trước). Có bộ nhớ tác giả thì trước khi viết chạy `node {skill 根}/scripts/author_memory_commit.js query --workspace {工作区} --book-root {项目目录} --kind prose_style --kind story_design [--genre {题材}] [--workflow 短篇]` (khử mùi chỉ `prose_style`), `lines` làm khuynh hướng, phần không chứa hết thì báo bằng nguyên lời giao bản thảo.
+> Phái theo host: Claude `.claude/agents` (`subagent_type`), OpenCode `.opencode/agents` (`subagent`), Codex `.codex/agents` TOML (`agent_type`), Antigravity `.agents/agents` (`invoke_subagent`), ZCode vai trò đăng ký plugin (`Agent`); OpenClaw/Reasonix hoặc thiếu vai trò thì trực tiếp tự viết chỉ nói «lần này tôi tự viết». Khi `.story-deployed` có `agents_version` ≠ `agents_version: 50` thì phái như thường, chỉ nhắc nâng `/story-setup` (>50 cập nhật kho trước). Có bộ nhớ tác giả thì trước khi viết chạy `node {skill 根}/scripts/author_memory_commit.js query --workspace {工作区} --book-root {项目目录} --kind prose_style --kind story_design [--genre {题材}] [--workflow 短篇]` (khử mùi chỉ `prose_style`), `lines` làm khuynh hướng, phần không chứa hết thì báo bằng nguyên lời giao bản thảo.
 
 Ưu tiên: yêu cầu lần này ＞ mục `文风约定`、`作者已定` trong `设定.md` ＞ bộ nhớ tác giả ＞ lát cắt nguyên văn sách đối chiếu ＞ gói đề tài ＞ mặc định của file này.
 
@@ -45,120 +48,18 @@ Dấu hiệu tiểu tiết độc chiếm một dòng, sau không nối tiểu t
 
 ---
 
-## 3. Phase 1–2: Định điểm bán và quy hoạch nhẹ
+## 3. Thực thi theo giai đoạn
 
-### Phase 1: Định móc câu cốt lõi, nền tảng và thể loại
+- **Phase 1–2 (định điểm bán và quy hoạch nhẹ)**: đọc [references/short-plan.md](references/short-plan.md), hoàn thành chọn thể loại, viết `设定.md`, `小节大纲.md` và nghiệm thu hợp đồng Phase 2; xác nhận xong **cùng phiên vào Phase 3**.
+- **Phase 3 (theo lát cắt hiệu chỉnh ngữ cảm, liên tục hạ bản thảo)**:
+  - **Sách đã nhập vào**: đọc `已写部分的写法`, chính văn từ tiết N+1 viết tiếp, không sửa tiết đã viết.
 
-Ở 3 cấp thư mục trên dưới (gồm `扫榜/` và `扫榜/{YYYYMMDD}/` thư mục ngày mới nhất) có `短篇扫榜结论.md` mới nhất thì trước đọc mục «khớp chọn đề» đầu tiên được khuyến nghị; quá ngày quét lại thì nhắc quá hạn.
-
-Hãy làm rõ trong một câu cốt lõi mâu thuẫn / não động (ý tưởng kỳ lạ, khác thường), nền tảng (知乎盐言/七猫/番茄/黑岩/mini-app/chưa định) và cảm xúc; rõ ràng thì chọn thể loại vào Phase 2, mơ hồ thì theo bảng dưới đây mà định:
-
-| Loại cảm xúc | Cảnh hợp | Thể loại thường gặp |
-|---|---|---|
-| Khó nguôi ngoai | Ngược tình, tiếc nuối, bỏ lỡ | 追妻火葬场 / 古言情缘 / 甜宠 (trước ngược sau ngọt) / 校园青春暗恋 / 亲情温情救赎 |
-| Chấn động đảo ngược | Huyền nghi, lệch vị thân phận, phản sáo lộ công thức | 悬疑 / 脑洞设定流 / 都市玄学奇幻 / 仙侠奇幻 |
-| Giải tỏa sảng khoái | Đánh mặt, nghịch tập, phản sát | 世情打脸 / 职场行业反杀 / 复仇打脸 / 总裁豪门 / 娱乐圈明星 / 男频都市反杀 / 男频历史架空 / 男频重生校园 / 男频玄幻高武 / 年代重生打脸 / 宅斗宫斗 / 仙侠奇幻 / 末世重生求生 |
-| Chữa lành ấm áp | Trưởng thành, ngọt yêu, cứu chuộc | 甜宠 / 双男主 / 校园青春暗恋 / 亲情温情救赎 |
-| Sợ hãi khi nghĩ kỹ | Huyền nghi, quy tắc, dân tục | 悬疑 / 规则民俗怪谈 |
-| Đồng cảm cảm động | Hiện thực, gia đình, hôn nhân | 世情打脸 / 亲情温情救赎 / 追妻火葬场 / 校园青春暗恋 |
-
-### Phase 2: Viết `设定.md` và `小节大纲.md`
-
-Trước chạy `slice-genre-pack.js --list` xem tên gói chính thức, lại xem phần mở đầu và điểm bán cốt lõi của gói ứng cử. Dùng xung đột chính, thực hiện mà độc giả muốn chờ nhất và kết cục chọn một gói. Ví dụ cùng viết hào môn, tranh quyền cổ phần chọn「总裁豪门」, sau quyết liệt truy hối chọn「追妻火葬场」. Thật không có gói chuyên thì chọn「通用短篇」, yếu tố thêm ghi vào tóm tắt. Định tốt rồi ghi vào `题材：`, dùng `--stage plan --genre {正式包名}` lấy **1–3 tiết**; có sách đối chiếu theo `benchmark-recall.md` hạch đối cốt truyện, nhân vật và trường hợp.
-
-**Sách đã nhập vào**: khi có `已写部分的写法` thì chỉ bổ sung `[待补充]`, giữ lại các tiết đã viết. Khi đề tài là `[待补充]`, biệt danh cũ hoặc mô tả tự do, trước khi viết tiếp căn cứ chính văn đã có chọn lại tên gói chính thức. Đường dẫn tương đối đầy đủ của gói đã có cũng có thể giữ lại. Đặt tên tránh các tên sáo AI thường gặp, trừ khi tác giả chỉ định.
-
-<!-- Máy đọc theo tên: `目标平台`, `目标字数`, `平台基调`, `一句话梗概`, `这篇靠什么撑住`, `这篇用的套路`, `文风约定`, `作者已定`, `构思要点` (`题材`, `反派五字段`, `反转类型`, `反转在`, `付费点`); tên năm cột của đại cương tiểu tiết và `原样出现的原话`. Đổi tên phải đồng bộ kiểm tra script và template nhập vào. -->
-
-```markdown template=短篇设定
-## 短篇核心框架
-
-### 基本信息
-- 标题（暂定）：{}
-- 目标字数：{chưa định thì viết 9500-12000} 字
-- 目标平台：{知乎盐言 / 番茄 / 七猫 / 黑岩 / 点众 / 小程序 / chưa định}
-- 平台基调：{视角、节奏、标点与标记引号、首章与付费卡点}
-- 目标情绪：{Giải tỏa sảng khoái / Khó nguôi ngoai / Chấn động đảo ngược / Chữa lành ấm áp / Sợ hãi khi nghĩ kỹ / Đồng cảm cảm động}
-
-### 一句话梗概
-{开局爆点 + 核心拉扯 + 付费钩子 + 最终清算}
-
-### 导语草稿
-{开门见山导语初稿 150-300 字：前3句直接进事件/对白/赌注，零纯景物}
-
-### 这篇靠什么撑住
-- 整体走向：{先压后扬 / 一路上扬 / 几起几落 / 先甜后崩 / 最后急转}
-- 最后兑现什么：{明账清算、打脸结果或核心真相}
-- 前面怎么铺：{赌注、暗牌或信息差}
-
-### 人设速写
-- {主角}：{辨识度标签}；腔调：{}；底牌：{}
-- {反派}：{辨识度标签、说话特点与出场立场}
-- 关系：{核心冲突与围观/帮凶位置}
-
-### 这篇用的套路
-- {限 2–3 条；套路1}：{落在第几节、怎么打响}
-- {套路2}：{落在第几节、怎么升级翻盘}
-
-### 文风约定
-- {口语、人称或标点要求；无写「无」}
-
-### 作者已定
-- {红线、偏好或否掉方案；无写「无」}
-
-### 参考的书（有对标时）
-| 书名 | 主要参考 / 顺带参考 | 同题材 / 不同题材 | 能学的写法 |
-|---|---|---|---|
-> 参考片段（仅该书登记为同题材时贴，只学断段和口语节奏）
-
-## 构思要点
-- 题材：{一个正式流派包名}
-- 反派：
-  - 身份：{}
-  - 动机：{}
-  - 作恶方式：{}
-  - 致命弱点：{}
-  - 报应：{}
-- 反转类型：{身份反转 / 视角反转 / 动机反转 / 时间线反转 / 信息反转 / 认知反转 / 无反转}
-- 反转在：第 {X} 节（共 {Y} 节）
-- 付费点：第 {N} 节末
-```
-
-Không có phản diện thì viết `- 反派：没有（{原因}）`; không có đảo ngược truyền thống thì viết `- 反转类型：无反转` và `- 反转在：不适用（{原因}）`.
-
-```markdown template=小节大纲
-| 在全篇哪一段 | 这节发生的事 | 情绪 | 节尾停在哪 | 目标字数 |
-|---|---|---|---|---|
-```
-
-- `在全篇哪一段`：`开局入局` / `免费升级` / `付费卡点` / `连环反击`（hoặc `反转`）/ `清算收尾`.
-- `这节发生的事`: đoạn miễn phí (tiết 1–3) mỗi tiết tập trung 1 cảnh, viết rõ xung đột và thay đổi cục diện và phản diện thật sự chặn trở/phản cắn (cấm gom góp đủ số mục và đổi vỏ đưa đầu); trường lớn theo «manh mối→phản ứng sơ bộ→tăng áp→vén bài và phản ứng lần hai» viết ý đồ động tác, cấm viết câu thành phẩm phòng sao chép lại, tiết thường/nhẹ nhàng quá độ được miễn.
-- `节尾停在哪`: viết **ý đồ động tác điểm kẹt hoặc cục diện, ít viết nguyên câu lời thoại**, lưu cho chính văn tại hiện trường phát huy (nguyên lời thật sự phải từng chữ vào chính văn thì liệt kê riêng dưới `原样出现的原话：` ở cuối đại cương, từng dòng thụt lề); tiết 3–4 đánh dấu `付费点`; tiết cuối viết hình ảnh thanh toán.
-- Chạy `node {skill 根}/scripts/check-phase2-contract.js --json {短篇目录}`: lỗi cứng (exit 1) định hướng sửa ≤2 vòng, vẫn không qua thì dừng báo tác giả; exit 2 hoặc chưa chạy thành cấm xưng thông qua; nhắc mềm theo nhu cầu hạch. Báo bằng lời thường tóm tắt, đoạn dẫn và điểm kẹt trả phí (không nhắc tên script, trường hoặc số cột), xác nhận xong **cùng phiên vào Phase 3**.
-
----
-
-## 4. Phase 3: Theo lát cắt hiệu chỉnh ngữ cảm, liên tục hạ bản thảo
-
-**Sách đã nhập vào**: đọc `已写部分的写法`, chính văn từ tiết N+1 viết tiếp, không sửa tiết đã viết.
-
-1. **Khóa tham số**: phạm vi số chữ của tác giả ưu tiên (số lẻ lấy 95%–105%, chưa cho lấy `设定.md` và số tiết đại cương). Trước khi viết chạy `check-delivery-contract.js --json --check-contract --min-chars {MIN} --max-chars {MAX} --sections {N} {短篇目录}` (exit 2 điều tham số).
-2. **Hiệu chỉnh ngữ cảm**: mỗi lô trước chạy `slice-genre-pack.js --stage write --project {短篇目录}` đọc **tiết 4–5** hiệu chỉnh nhịp. Đăng ký đồng đề tài và triệu hồi nguyên văn thành công thì cắt gói thêm `--no-examples` miễn trùng lặp. Thiếu mất hoặc đề tài không hợp lệ phải chọn lại rồi mới viết.
-3. **2–3 tiết/lô viết `正文.md`** (viết tiếp đọc lại đoạn dẫn và 400 chữ đuôi; **trước 2 tiết, điểm kẹt trả phí và mỗi lô sau chạy `check-delivery-contract.js --counts --json` với `recall_short_benchmark.js --stage state-check`**, theo dõi `avg_chars ≤26`, trả phí tích lũy ≤`目标×0.44` và tên người/số tiền/thời gian tự nhất quán): đoạn dẫn nối thẳng tiết 1 (cấm lặp lại) → tiết 2 đến điểm kẹt trả phí bậc thang tăng áp → sau trả phí lập tức thực hiện → đoạn cuối thanh toán hoặc hô ứng đầu cuối.
-4. **Đường đỏ**: kể chuyện/đối thoại/tâm lý cấm `第X章`/`上一章`/`本章`/`前文`/`后文`/`伏笔`/`细纲`/`读者` (chỉ tiêu đề và dấu hiệu tiết được dùng); thiếu chữ thì mở rộng đối thoại tại hiện trường, vượt chữ thì ép giải thích lặp lại.
-
-## Số chữ thống kê
-
-Số chữ toàn truyện, từng tiết và đoạn dẫn lấy `check-delivery-contract.js --counts [--json] {短篇目录}` làm chuẩn.
-
----
-
-## 5. Phase 4: Kiểm nhanh, truyện ngắn khử mùi và giao phó
-
-1. **Tự kiểm sau viết (bắt buộc hạch 3 mục)**: có sách đối chiếu thì chạy `recall_short_benchmark.js --stage revise --project {短篇目录}` hạch dữ liệu và né hố; tự kiểm tra đoạn dẫn có thực hiện không và hạch 3 mục (có thể phái `consistency-checker`): ①mối gieo trước vượt tiết, số ngày tuyến thời gian và sổ sách đạo cụ khép kín (**ngoại viện, thực chứng hoặc quân bài đáy phản sát cần dùng lúc cao trào vén bài phải đến giữa đoạn trước bằng hành động chuẩn bị cụ thể, tuyệt đối không đột nhiên rơi từ trên trời xuống, trước khi phơi chứng cứ đừng để phản diện vô cớ hoảng trước**); ②nhân vật có mặt, góc nhìn và lời khai nhất quán (cấm giữa chừng cứng cắt góc nhìn phản diện, không có mặt không được vô cớ biết tình); ③địa vực, thời đại và thường thức ngành nghề không lòi sơ hở (không quen chuyên môn thì viết đấu trí hằng ngày, cấm cứng bịa đặt).
-2. **Khử mùi truyện ngắn**: chỉ chém ①giọng công văn/diễn thuyết dài đoạn ②đuôi trữ tình kiểu canh gà và lời bình điện ảnh ③bày biện chất liệu ăn mặc môi trường vô dụng và từ khí quyển dầu mỡ ④câu vụn toàn động tác và thuật lại ⑤từ công trình. **Phóng hành** viết thẳng phản ứng cảm xúc (`脸色一变/心口一沉`), kịch thấu, vây xem, cà khịa và `！`/`？` tự nhiên. `.deslop-whitelist` (một dòng một câu, dòng trên `# 来源：…`) **chỉ ghi cách viết tác giả nêu rõ, cấm tự ý phóng hành**.
-3. **Nghiệm thu chế độ truyện ngắn** (script nằm tại `{skill 根}/scripts/`): lần lượt chạy `node …/normalize-punctuation.js --mode=short {短篇目录}/正文.md` (khi dùng lẫn dấu ngoặc của 知乎盐言 thì thêm `--quote-mode=yan`, còn lại thêm `--quote-mode=curly`), `node …/check-ai-patterns.js --mode=short --check --fail-on=review_required {短篇目录}/正文.md`, `node …/check-degeneration.js --check --fail-on=blocking {短篇目录}/正文.md`, `node …/check-outline-copy.js --outline {短篇目录}/小节大纲.md {短篇目录}/正文.md` (câu phải hô ứng nguyên dạng ghi cuối đại cương `原样出现的原话：`, từng dòng thụt lề) cùng `node …/check-delivery-contract.js --json --min-chars {MIN} --max-chars {MAX} --sections {N} {短篇目录}`. Lỗi cứng (exit 1) tối đa sửa 2 vòng, vẫn không qua thì dừng báo tác giả; exit 2 hoặc chưa chạy thành không được xưng thông qua; chính văn cấm lưu `<!-- 自检 -->`.
-4. **Giao phó bằng lời thường**: chỉ báo số chữ, số tiết, điểm sáng và bước tiếp, cấm nhắc tên script và số hiệu.
+  1. **Khóa tham số**: phạm vi số chữ của tác giả ưu tiên (số lẻ lấy 95%–105%, chưa cho lấy `设定.md` và số tiết đại cương). Trước khi viết chạy `check-delivery-contract.js --json --check-contract --min-chars {MIN} --max-chars {MAX} --sections {N} {短篇目录}` (exit 2 điều tham số).
+  2. **Hiệu chỉnh ngữ cảm**: mỗi lô trước chạy `slice-genre-pack.js --stage write --project {短篇目录}` đọc **tiết 4–5** hiệu chỉnh nhịp. Đăng ký đồng đề tài và triệu hồi nguyên văn thành công thì cắt gói thêm `--no-examples` miễn trùng lặp. Thiếu mất hoặc đề tài không hợp lệ phải chọn lại rồi mới viết.
+  3. **2–3 tiết/lô viết `正文.md`** (viết tiếp đọc lại đoạn dẫn và 400 chữ đuôi; **trước 2 tiết, điểm kẹt trả phí và mỗi lô sau chạy `check-delivery-contract.js --counts --json` với `recall_short_benchmark.js --stage state-check`**, theo dõi `avg_chars ≤26`, trả phí tích lũy ≤`目标×0.44` và tên người/số tiền/thời gian tự nhất quán): đoạn dẫn nối thẳng tiết 1 (cấm lặp lại) → tiết 2 đến điểm kẹt trả phí bậc thang tăng áp → sau trả phí lập tức thực hiện → đoạn cuối thanh toán hoặc hô ứng đầu cuối.
+  4. **Đường đỏ**: kể chuyện/đối thoại/tâm lý cấm `第X章`/`上一章`/`本章`/`前文`/`后文`/`伏笔`/`细纲`/`读者` (chỉ tiêu đề và dấu hiệu tiết được dùng); thiếu chữ thì mở rộng đối thoại tại hiện trường, vượt chữ thì ép giải thích lặp lại.
+  5. **Thống kê số chữ**: số chữ toàn truyện, từng tiết và đoạn dẫn lấy `check-delivery-contract.js --counts [--json] {短篇目录}` làm chuẩn.
+- **Phase 4 (kiểm nhanh, khử mùi truyện ngắn và giao phó)**: sau khi hạ xong chính văn thì đọc [references/short-delivery.md](references/short-delivery.md) để hoàn thành tự kiểm sau viết, khử mùi và nghiệm thu script.
 
 ## Nối tiếp quy trình
 

@@ -56,53 +56,7 @@ File này sau này sẽ được chương trình đọc để điền biểu m�
 - Giá trị trường chỉ có ba loại: giá trị đã xác nhận; `（不填）`, nghĩa là tác giả quyết định không điền (ngoại lệ là `## 封面` ở trường `模式`, khi chưa chọn thì trực tiếp để trống); để trống, nghĩa là chưa chốt, và liệt kê trong `待作者确认`. Tên sách chưa chốt thì tiêu đề viết thành `# 书本名称：`, giới thiệu chưa chốt thì mục nhỏ để trống. Đề xuất, giải thích và từ giữ chỗ đều không viết vào giá trị trường.
 - Bản thảo đề xuất như tên sách ứng viên, giới thiệu, nhãn, cùng các việc cần tác giả đến giao diện trang quản trị xem, đều đặt vào `## 待作者确认`; quy tắc thiếu hoặc phạm vi áp dụng không rõ đặt vào `## 待平台核实`; hai mục này không có việc gì thì viết `无`. Nguồn và căn cứ xác minh đặt vào `## 来源说明` ở cuối.
 
-Ví dụ truyện dài ( 番茄小说 ):
-
-```markdown
-> 格式版本：1
-> 目标平台：番茄小说
-> 作品类型：长篇
-> 核验：2026-10-29；标签对照 Web 创建作品弹窗，App 与提交结果未核验
-
-# 书本名称：<书名>
-
-- 作者/笔名：
-- 签约模式：<连载模式/完本模式；未决时留空>
-- 目标读者：
-- 主角1：
-- 主角2：
-
-## 封面
-
-- 模式：<直接生成/仅提示词/暂缓；未选时留空>
-- 状态：<分开写，如「提示词已生成，图片未生成」，勿写「暂无」>
-- 提示词：<完整提示词原文>
-- 图片：<已保存的图片路径>
-
-## 阅读标签
-
-- 主分类：
-- 主题：
-- 角色：
-- 情节：
-
-## 内容标签
-
-- 情节：
-- 情感：
-- 人设：
-- 世界观：
-
-## 作品简介
-
-## 待作者确认
-
-## 待平台核实
-
-## 来源说明
-```
-
-Prompt dài có thể đặt trong khối mã (ngay dòng dưới `- 提示词：`). Không liệt kê danh sách ứng viên đầy đủ, trừ khi tác giả yêu cầu.
+Ví dụ khung từng nền tảng/loại tác phẩm xem tham khảo tương ứng (truyện dài 番茄: [references/fanqie.md](references/fanqie.md); truyện ngắn 番茄: [references/fanqie-short.md](references/fanqie-short.md)). Prompt dài đặt trong khối mã (ngay dưới `- 提示词：`). Không liệt kê đầy đủ ứng viên, trừ khi tác giả yêu cầu.
 
 ## Kiểm tra định dạng
 

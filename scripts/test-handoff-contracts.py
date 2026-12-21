@@ -60,7 +60,7 @@ SHORT_STAGE46 = "skills/story-short-analyze/references/stage4-6-reversal-summary
 SHORT_CONTRACT = "skills/story-short-analyze/references/output-contract.md"
 IMPORT_DEEP = "skills/story-import/references/deep-analysis.md"
 SHORT_RECALL = "skills/story-short-write/references/benchmark-recall.md"
-SHORT_DESIGN = "skills/story-short-write/SKILL.md"
+SHORT_DESIGN = "skills/story-short-write/references/short-plan.md"
 SHORT_DRAFT = "skills/story-short-write/SKILL.md"
 PHASE2_CHECK = "skills/story-short-write/scripts/check-phase2-contract.js"
 SHORT_SCAN_SKILL = "skills/story-short-scan/SKILL.md"
@@ -102,7 +102,11 @@ RHYTHM_TEMPLATE_HEADING = r"^#{2,3}\s+(?:Stage 3\s+|\d+\.\s*)?节奏\.md"
 # topic-match.md: bảng cảm xúc tiếng Trung trong check_short_scan_handoff và
 # mapping «未定» -> «chưa định» trong check_short_platforms. Gỡ hai cầu cục bộ
 # đó khi B3 dịch topic-match.md. Không thả lỏng: tên lạ vẫn fail.
-PLATFORM_ALIASES = {"其他": "Khác", "khác": "Khác"}
+# S0 (sync upstream 9faae63b): short-plan.md (B3 chưa dịch) nay giữ bảng cảm xúc
+# tiếng Trung và giá trị «未定» trong template — cầu B3 cục bộ cho emotion
+# (canon_emotion) và platform (PLATFORM_ALIASES) mở rộng sang file này; gỡ khi
+# B3 dịch short-plan.md. Không thả lỏng: tên lạ vẫn fail.
+PLATFORM_ALIASES = {"其他": "Khác", "khác": "Khác", "未定": "chưa định"}  # «未定» là cầu B3 (short-plan/topic-match còn Hán)
 LENGTH_ALIASES = {"长篇": "Truyện dài", "短篇": "Truyện ngắn"}
 TASK_LABEL_ALIASES = {
     # Nhãn nhiệm vụ khử mùi: writer template (B2) đã Việt, agent-calls (B3) còn Hán.
@@ -112,9 +116,22 @@ TASK_LABEL_ALIASES = {
 SHORT_SCAN_SECTION_ALIASES = {"khớp chọn đề": "选题匹配"}
 
 
+# Cầu B3 cục bộ (S0): short-plan.md chưa dịch còn bảng cảm xúc tiếng Trung;
+# canonical B2 là dạng VI ở story-short-scan. Gỡ mục Hán khi B3 dịch short-plan.md.
+EMOTION_CN_BRIDGE = {
+    "意难平": "Khó nguôi ngoai",
+    "反转震撼": "Chấn động đảo ngược",
+    "爽感释放": "Giải tỏa sảng khoái",
+    "治愈温暖": "Chữa lành ấm áp",
+    "细思极恐": "Sợ hãi khi nghĩ kỹ",
+    "共鸣感动": "Đồng cảm cảm động",
+}
+
+
 def canon_emotion(name: str) -> str:
-    # B2 đã thống nhất canonical trong prose, không còn bảng cầu biến thể VN.
-    return name.strip()
+    # B2 đã thống nhất canonical trong prose VI; mục Hán là cầu B3 cho short-plan.md.
+    stripped = name.strip()
+    return EMOTION_CN_BRIDGE.get(stripped, stripped)
 
 
 def canon_platform(value: str) -> str:
@@ -521,7 +538,7 @@ def check_short_platforms(repo: Repo) -> list[str]:
     match = re.search(r"- 目标平台：\{([^}]+)\}", design)
     if not match:
         return failures + [f"{SHORT_DESIGN}: 没找到设定模板的「目标平台」取值，确认写法后更新本测试"]
-    choices = split_terms(match.group(1), "/")
+    choices = [canon_platform(c) for c in split_terms(match.group(1), "/")]
     for choice in choices:
         if not accepted.match(choice):
             failures.append(f"{SHORT_DESIGN}: 目标平台可选「{choice}」，check-phase2-contract.js 不认")
@@ -570,7 +587,7 @@ def check_short_platforms(repo: Repo) -> list[str]:
 
 # ---------- 短篇扫榜结论 → 写作端 Phase 1 ----------
 
-SHORT_WRITE_SKILL = "skills/story-short-write/SKILL.md"
+SHORT_WRITE_SKILL = "skills/story-short-write/references/short-plan.md"
 
 
 def short_write_emotions(repo: Repo) -> list[str]:
@@ -1030,7 +1047,7 @@ def check_review_checker_fields(repo: Repo) -> list[str]:
 # ---------- 去味 → 写手 ----------
 
 DESLOP_DETECTOR = "skills/story-deslop/scripts/check-ai-patterns.js"
-DESLOP_EXPRESSION = "skills/story-deslop/references/deslop-guide.md"
+DESLOP_EXPRESSION = "skills/story-deslop/references/signal-index.md"
 DESLOP_GATES = "skills/story-deslop/references/deslop-guide.md"
 WRITER_TEMPLATE = f"{AGENT_TEMPLATES}/narrative-writer.md"
 # 派 narrative-writer 去味的调用方；任务标签必须是写手「被调用协议」认得的那个。
@@ -1578,7 +1595,7 @@ NEGATIVE_CASES = (
     ("导入短篇设定改了「这篇靠什么撑住」小节名", IMPORT_SHORT, "### 这篇靠什么撑住", "### 核心支点", "这篇靠什么撑住"),
     ("导入短篇设定丢了付费点字段", IMPORT_SHORT, "- 付费点：第 {N} 节末\n", "", "付费点"),
     ("导入短篇设定没写反派", IMPORT_SHORT, "- 反派：没有（{原因}）\n", "", "villain-contract"),
-    ("短篇构思不认导入的续写基线", SHORT_DESIGN, "khi có `已写部分的写法` thì", "khi có `基线续写` thì", "只补缺项"),
+    ("短篇构思不认导入的续写基线", SHORT_DESIGN, "有「已写部分的写法」", "有续写基线", "只补缺项"),
     ("短篇写正文不从导入的下一节接着写", SHORT_DRAFT, "chính văn từ tiết N+1 viết tiếp", "chính văn viết tiếp", "tiết N+1"),
     ("路由派查资料助手用了模板不认的字段", ROUTER, "查询参数：{", "查询内容：{", "查询内容"),
     ("资料研究助手模板丢了 cdp_port", RESEARCHER, "- `cdp_port`: số cổng CDP (tùy chọn, mặc định 9222)\n", "", "cdp_port"),
@@ -1587,7 +1604,7 @@ NEGATIVE_CASES = (
     ("导入卷纲剧情段丢了这段让读者图什么", IMPORT_LONG, "- 这段让读者图什么：", "- 情绪引擎：", "这段让读者图什么"),
     ("审稿平台映射漏了晋江", REVIEW_SKILL, "| Truyện dài | 晋江 | `story-review/references/rubrics/female.md` |\n", "", "晋江"),
     ("审稿平台映射漏了黑岩", REVIEW_SKILL, "七猫, 黑岩, 小程序", "七猫, 小程序", "黑岩"),
-    ("审稿端不给 consistency-checker 传修订号", REVIEW_PROMPTS, "  state_revision：", "  修订号：", "state_revision"),
+    ("审稿端不给 consistency-checker 传修订号", REVIEW_PROMPTS, "state_revision：", "修订号：", "state_revision"),
     ("去味索引漏了一类 blocking", DESLOP_EXPRESSION, "**`em-dash`**", "**`em_dash`**", "em-dash"),
     ("短篇派写手用了写手不认的去味标签", "skills/story-short-write/references/agent-calls.md",
      "任务描述：审查+去AI味", "任务描述：去AI味+格式检查", "写手不认得"),
