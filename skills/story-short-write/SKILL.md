@@ -2,7 +2,7 @@
 name: story-short-write
 version: 2.0.0
 description: "Viết truyện ngắn trên mạng. Hướng tới sáng tác truyện ngắn thương mại trên các nền tảng 知乎盐言, 七猫, 番茄短故事, 黑岩, 点众, tập trung nhịp nhanh màn dọc, kéo cảm xúc mạnh và điểm sảng đánh mặt mật độ cao, từ chọn đề tài, đoạn dẫn đến thanh toán thành phẩm hoàn thành một trạm. Cách kích hoạt: /story-short-write, /viết truyện ngắn, «giúp tôi viết một truyện ngắn», «viết một truyện 知乎盐言»."
-metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
+metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 ---
 # story-short-write：Viết tiểu thuyết ngắn trên mạng
 
@@ -17,7 +17,7 @@ Cùng phiên chạy hết Phase 1–4, mặc định đọc file này＋lát c�
 - **Phase 4 (tự kiểm sau viết, khử mùi truyện ngắn, nghiệm thu script và giao phó)** → [references/short-delivery.md](references/short-delivery.md)
 - Có `对标/`/`拆文库/`/sách tham chiếu → [references/benchmark-recall.md](references/benchmark-recall.md); quản thói quen → [references/author-memory.md](references/author-memory.md) (xong thì dừng); phái trợ thủ → [references/agent-calls.md](references/agent-calls.md).
 
-> Phái theo host: Claude `.claude/agents` (`subagent_type`), OpenCode `.opencode/agents` (`subagent`), Codex `.codex/agents` TOML (`agent_type`), Antigravity `.agents/agents` (`invoke_subagent`), ZCode vai trò đăng ký plugin (`Agent`); OpenClaw/Reasonix hoặc thiếu vai trò thì trực tiếp tự viết chỉ nói «lần này tôi tự viết». Khi `.story-deployed` có `agents_version` ≠ `agents_version: 50` thì phái như thường, chỉ nhắc nâng `/story-setup` (>50 cập nhật kho trước). Có bộ nhớ tác giả thì trước khi viết chạy `node {skill 根}/scripts/author_memory_commit.js query --workspace {工作区} --book-root {项目目录} --kind prose_style --kind story_design [--genre {题材}] [--workflow 短篇]` (khử mùi chỉ `prose_style`), `lines` làm khuynh hướng, phần không chứa hết thì báo bằng nguyên lời giao bản thảo.
+> Phái theo host: Claude `.claude/agents` (`subagent_type`), OpenCode `.opencode/agents` (`subagent`), Codex `.codex/agents` TOML (`agent_type`), Antigravity `.agents/agents` (`invoke_subagent`), ZCode vai trò đăng ký plugin (`Agent`); OpenClaw/Reasonix hoặc thiếu vai trò thì trực tiếp tự viết chỉ nói «lần này tôi tự viết». Khi `.story-deployed` có `agents_version` ≠ `agents_version: 51` thì phái như thường, chỉ nhắc nâng `/story-setup` (>51 cập nhật kho trước). Có bộ nhớ tác giả thì trước khi viết chạy `node {skill 根}/scripts/author_memory_commit.js query --workspace {工作区} --book-root {项目目录} --kind prose_style --kind story_design [--genre {题材}] [--workflow 短篇]` (khử mùi chỉ `prose_style`), `lines` làm khuynh hướng, phần không chứa hết thì báo bằng nguyên lời giao bản thảo.
 
 Ưu tiên: yêu cầu lần này ＞ mục `文风约定`、`作者已定` trong `设定.md` ＞ bộ nhớ tác giả ＞ lát cắt nguyên văn sách đối chiếu ＞ gói đề tài ＞ mặc định của file này.
 

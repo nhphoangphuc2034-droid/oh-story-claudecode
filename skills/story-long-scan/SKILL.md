@@ -2,7 +2,7 @@
 name: story-long-scan
 version: 1.0.0
 description: "Quét bảng truyện dài trên mạng. Phân tích bảng xếp hạng và dữ liệu sách mới của 起点, 番茄, 晋江, 七猫 và các nền tảng khác, rút ra xu hướng thị trường và các đề tài đang được ưa chuộng. Cách kích hoạt: /story-long-scan, /quét bảng truyện dài, «truyện dài đang thịnh hành là gì», «bảng xếp hạng 起点», «quét sách mới 七猫»."
-metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
+metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 ---
 # story-long-scan: Quét bảng truyện dài trên mạng
 

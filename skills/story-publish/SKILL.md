@@ -1,7 +1,7 @@
 ---
 name: story-publish
 description: "Chuẩn bị tài liệu phát hành tiểu thuyết: gọi là tạo và lưu tài liệu phát hành, trường thiếu để trống; sắp xếp theo nền tảng tên sách, bút danh, phân loại, nhãn và giới thiệu cần thiết. Cách kích hoạt: /story-publish, “điền tài liệu dựng sách trên nền tảng”, “biểu mẫu dựng sách”, “đặt tên sách/viết giới thiệu/chọn nhãn để phát hành”; chính văn tích lũy khoảng 2 vạn chữ, chuẩn bị lên kệ cũng áp dụng. Hiện thích ứng truyện dài của 番茄小说 và truyện ngắn 番茄短故事 (truyện ngắn không cần giới thiệu), không thay điền biểu ở trang quản trị hoặc phát hành thực tế."
-metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
+metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 ---
 
 # story-publish: Chuẩn bị tài liệu phát hành

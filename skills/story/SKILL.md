@@ -1,7 +1,7 @@
 ---
 name: story
 description: "Hộp công cụ tiểu thuyết mạng — cổng chính. Tự động định tuyến tới skill tương ứng theo nhu cầu của người dùng, đồng thời có thể khởi động Dashboard cục bộ. Cách kích hoạt: /story, $story, /story dashboard, /网文, “tôi muốn viết tiểu thuyết”, “ghi nhớ thói quen viết của tôi”, “mở bàn làm việc”, “kiểm tra cập nhật”."
-metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
+metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 ---
 # story: Hộp công cụ tiểu thuyết mạng — định tuyến
 
@@ -98,7 +98,7 @@ cdp_port：{可选：Chrome 调试端口不是 9222 时写}
 
 ### Trợ lý có dùng được không
 
-> Phiên bản: trước hết đọc `.story-deployed` ở thư mục gốc dự án, lấy `agents_version` trong đó. Khi không nhất quán với `agents_version: 50` của bản này (thiếu dấu hiệu, thiếu trường/không phải số nguyên, nhỏ hơn hoặc lớn hơn 50) thì **vẫn kiểm tra và spawn như thường theo nguồn vai trò của host hiện tại**, chỉ dùng một câu bằng lời thường nhắc tác giả «trợ lý tra tài liệu là bản cũ, hãy chạy /story-setup (ZCode cập nhật plugin trước) rồi mở phiên mới»; khi lớn hơn 50, còn phải nhắc trước hết cập nhật oh-story-claudecode, không dùng setup cũ ở bản địa để hạ cấp ghi đè. Chỉ khi vai trò của host hiện tại bị thiếu hoặc không phơi bày năng lực gọi thì mới hạ cấp solo/direct, theo một câu bằng lời thường ở dưới đây báo cho tác giả, không thêm dòng ghi chú kỹ thuật nào khác.
+> Phiên bản: trước hết đọc `.story-deployed` ở thư mục gốc dự án, lấy `agents_version` trong đó. Khi không nhất quán với `agents_version: 51` của bản này (thiếu dấu hiệu, thiếu trường/không phải số nguyên, nhỏ hơn hoặc lớn hơn 51) thì **vẫn kiểm tra và spawn như thường theo nguồn vai trò của host hiện tại**, chỉ dùng một câu bằng lời thường nhắc tác giả «trợ lý tra tài liệu là bản cũ, hãy chạy /story-setup (ZCode cập nhật plugin trước) rồi mở phiên mới»; khi lớn hơn 51, còn phải nhắc trước hết cập nhật oh-story, không dùng setup cũ ở bản địa để hạ cấp ghi đè. Chỉ khi vai trò của host hiện tại bị thiếu hoặc không phơi bày năng lực gọi thì mới hạ cấp solo/direct, theo một câu bằng lời thường ở dưới đây báo cho tác giả, không thêm dòng ghi chú kỹ thuật nào khác.
 
 Trước khi dùng trợ lý, chỉ làm kiểm tra khả dụng của đầu này: hiện không nằm trong subagent, có công cụ gọi của đầu này, và vai trò tương ứng dùng được (Claude `.claude/agents/*.md`, OpenCode `.opencode/agents/*.md`, Codex `.codex/agents/*.toml`, Antigravity `.agents/agents/agent-name/agent.md`; ZCode tra vai trò cùng tên do plugin đăng ký, không yêu cầu `.zcode/agents`) → có thể thử spawn. Antigravity dùng `invoke_subagent` + `TypeName` cùng tên, ZCode dùng `Agent` để phái phát theo schema thực tế, không phán đoán sai vì khác đầu. Bất kỳ mục nào không thỏa mãn hoặc trả về unknown agent thì xử lý hạ cấp:
 

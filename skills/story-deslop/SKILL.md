@@ -2,7 +2,7 @@
 name: story-deslop
 version: 1.0.0
 description: "Khử mùi AI trong tiểu thuyết mạng và tinh tu chữ nghĩa (mặc định sửa bản thảo). Chuyên quản biểu đạt, cách dùng bút trong cảnh và chỗ đứt gãy nhân quả cục bộ kiểu AI, dọn giọng AI và phần nước, giữ văn phong của tác giả và cốt truyện đã định. Cách kích hoạt: /story-deslop, /khử mùi AI, “khử mùi AI”, “bài này quá AI rồi”, “khử mùi AI cho tiểu thuyết mạng”."
-metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
+metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 ---
 # story-deslop: Khử mùi AI trong tiểu thuyết mạng (tinh tu chữ nghĩa · mặc định sửa bản thảo)
 
@@ -54,7 +54,7 @@ Từng điều ghi lại vị trí nguyên văn, tổn thất cho cảm giác đ
 
 ### Phase 3: Sửa bản thảo theo ủy quyền
 
-> Host và phiên bản: chỉ kiểm tra `narrative-writer` của host hiện tại: Claude `.claude/agents/{agent}.md` (`subagent_type`), OpenCode `.opencode/agents/{agent}.md` (`subagent` với trường `agent` tương ứng), Codex `.codex/agents/{agent}.toml` (`agent_type`), Antigravity `.agents/agents/agent-name/agent.md` (`invoke_subagent` + `TypeName`), vai trò do plugin ZCode đăng ký (`Agent` theo schema hiện tại). Trước đọc file `.story-deployed` ở gốc dự án, lấy trường `agents_version`: không khớp với `agents_version: 50` thì vẫn kiểm tra và spawn như thường, dùng một câu lời thường nhắc cập nhật (nhỏ hơn 50 thì nhắc chạy `/story-setup` rồi mở phiên mới, lớn hơn 50 thì nhắc trước tiên cập nhật plugin / kho mã, không dùng bản cũ hạ cấp ghi đè). Chỉ khi vai trò của host hiện tại thiếu hoặc không gọi được mới hạ cấp sửa trực tiếp, dùng lời thường nói với tác giả “lần này do tôi trực tiếp sửa”, không thêm dòng ghi chú kỹ thuật.
+> Host và phiên bản: chỉ kiểm tra `narrative-writer` của host hiện tại: Claude `.claude/agents/{agent}.md` (`subagent_type`), OpenCode `.opencode/agents/{agent}.md` (`subagent` với trường `agent` tương ứng), Codex `.codex/agents/{agent}.toml` (`agent_type`), Antigravity `.agents/agents/agent-name/agent.md` (`invoke_subagent` + `TypeName`), vai trò do plugin ZCode đăng ký (`Agent` theo schema hiện tại). Trước đọc file `.story-deployed` ở gốc dự án, lấy trường `agents_version`: không khớp với `agents_version: 51` thì vẫn kiểm tra và spawn như thường, dùng một câu lời thường nhắc cập nhật (nhỏ hơn 51 thì nhắc chạy `/story-setup` rồi mở phiên mới, lớn hơn 51 thì nhắc trước tiên cập nhật plugin / kho mã, không dùng bản cũ hạ cấp ghi đè). Chỉ khi vai trò của host hiện tại thiếu hoặc không gọi được mới hạ cấp sửa trực tiếp, dùng lời thường nói với tác giả “lần này do tôi trực tiếp sửa”, không thêm dòng ghi chú kỹ thuật.
 
 Trước khi sửa file, trước tiên sao lưu nguyên văn vào `.story/work/去味原稿/{YYYYMMDD}_{原文件名}` trong sách, để Phase 4 đối chiếu và tác giả rút lại. Đã ở trong `narrative-writer` hoặc host không có vai trò khả dụng thì sửa trực tiếp; nếu không thì phái `narrative-writer` của host hiện tại thực thi (phương pháp do người viết nạp theo bảng đọc của chính mình, không chép nguyên văn quy tắc):
 

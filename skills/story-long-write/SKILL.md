@@ -2,7 +2,7 @@
 name: story-long-write
 version: 2.0.0
 description: "Quy hoạch và viết tiểu thuyết mạng dài. Hỗ trợ chỉ thảo luận cấu trúc, chỉ viết đại cương hoặc đại cương chi tiết chỉ định, sau khi yêu cầu rõ ràng viết chính văn mới viết chương. Cách kích hoạt: /story-long-write, /viết truyện dài, «giúp tôi mở sách», «định thiết lập», «ra đại cương quyển», «quy hoạch cốt truyện», «viết đại cương», «bổ sung đại cương chi tiết», «đăng hằng ngày», «viết tiếp», «tiếp tục viết», «sửa chương X», «nấu lại», «viết lại chương X»."
-metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
+metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 ---
 # story-long-write：Viết tiểu thuyết mạng dài
 
@@ -27,7 +27,7 @@ Trước khi đặt bút, đọc xong theo bảng dưới đây cẩm nang của
 
 > Agent chuyên nghiệp chỉ kiểm tra host hiện tại: Claude `.claude/agents`, OpenCode `.opencode/agents`, Codex `.codex/agents` TOML, Antigravity `.agents/agents` (`invoke_subagent` + `TypeName` cùng tên); ZCode kiểm tra các vai trò đã đăng ký trong plugin đã bật, dùng công cụ `Agent` phái theo schema thực tế, không yêu cầu `.zcode/agents`. Khi trả về unknown agent thì xử lý theo hạ cấp, không vì thư mục của host khác tồn tại mà hạ cấp.
 >
-> Phiên bản: khi `.story-deployed` ở thư mục gốc dự án có `agents_version` không khớp với `agents_version: 50` thì vẫn kiểm tra và spawn như thường, chỉ nhắc một câu «trợ lý viết là phiên bản cũ, chạy /story-setup (ZCode cập nhật plugin trước) rồi mở phiên mới»; khi lớn hơn 50 thì bổ sung nhắc cập nhật oh-story-claudecode trước. Chỉ khi vai trò của host hiện tại thiếu hoặc không có khả năng gọi mới hạ cấp solo/direct, với tác giả chỉ nói «lần này tôi tự viết».
+> Phiên bản: khi `.story-deployed` ở thư mục gốc dự án có `agents_version` không khớp với `agents_version: 51` thì vẫn kiểm tra và spawn như thường, chỉ nhắc một câu «trợ lý viết là phiên bản cũ, chạy /story-setup (ZCode cập nhật plugin trước) rồi mở phiên mới»; khi lớn hơn 51 thì bổ sung nhắc cập nhật oh-story trước. Chỉ khi vai trò của host hiện tại thiếu hoặc không có khả năng gọi mới hạ cấp solo/direct, với tác giả chỉ nói «lần này tôi tự viết».
 
 ## Bảng tra nhanh nền tảng và kênh nam/nữ
 

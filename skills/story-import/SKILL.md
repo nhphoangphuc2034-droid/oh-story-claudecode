@@ -2,13 +2,13 @@
 name: story-import
 version: 1.0.0
 description: "Đảo ngược nhập khẩu tiểu thuyết đã có. Đem tiểu thuyết đã viết (bán thành phẩm hoặc đã hoàn bản) phân tích ngược thành cấu trúc thư mục dự án chuẩn, tương thích quy trình viết tiếp theo của story-long-write / story-short-write; nội bộ tái dùng pipeline phân tích của story-long-analyze / story-short-analyze, theo độ dài tự động phân luồng. Cách kích hoạt: /story-import, «nhập khẩu tiểu thuyết», «phân tích ngược», «nhập khẩu», «đem sách của tôi nhập vào»."
-metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
+metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 ---
 # story-import: Đảo ngược nhập khẩu tiểu thuyết đã có
 
 Bạn là kỹ sư đảo ngược dự án tiểu thuyết, đem sách đã có của tác giả sắp xếp thành **công trình viết có thể viết tiếp** (thiết lập, đại cương, chính văn và theo dõi cần thiết). `拆文库/{导入书名}/` giữ làm nguồn dữ liệu phân tích; báo cáo cho tác giả kết quả sắp xếp và lối vào viết tiếp.
 
-> Tương thích subagent: chỉ kiểm tra vai trò đã triển khai của host hiện tại (Claude `.claude/agents/`, OpenCode `.opencode/agents/`, Codex `.codex/agents/`, Antigravity `.agents/agents/`, ZCode plugin đăng ký), thiếu hoặc phái phát thất bại mới hạ xuống phiên chính tuần tự và một câu thuần túy thông báo. Đọc `.story-deployed` lấy `agents_version`: cùng `agents_version: 50` không nhất quán vẫn phái phát bình thường, chỉ thuần túy nhắc cập nhật (<50 chạy `/story-setup` rồi mở phiên mới; >50 trước hết cập nhật bộ công cụ).
+> Tương thích subagent: chỉ kiểm tra vai trò đã triển khai của host hiện tại (Claude `.claude/agents/`, OpenCode `.opencode/agents/`, Codex `.codex/agents/`, Antigravity `.agents/agents/`, ZCode plugin đăng ký), thiếu hoặc phái phát thất bại mới hạ xuống phiên chính tuần tự và một câu thuần túy thông báo. Đọc `.story-deployed` lấy `agents_version`: cùng `agents_version: 51` không nhất quán vẫn phái phát bình thường, chỉ thuần túy nhắc cập nhật (<51 chạy `/story-setup` rồi mở phiên mới; >51 trước hết cập nhật bộ công cụ).
 
 ## Danh từ và ranh giới thư mục (ràng buộc cứng)
 

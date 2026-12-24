@@ -176,11 +176,11 @@ function checkVersionUpdate(root) {
   if (now - last < 86400) return ""
 
   latest = ""
-  let latestRepo = "zenstory-ai/oh-story-claudecode"
+  let latestRepo = "zenstory-ai/oh-story"
   try {
     const res = spawnSync(
       "curl",
-      ["-fsSL", "--max-time", "5", "https://api.github.com/repos/zenstory-ai/oh-story-claudecode/releases/latest"],
+      ["-fsSL", "--max-time", "5", "https://api.github.com/repos/zenstory-ai/oh-story/releases/latest"],
       { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], windowsHide: true }
     )
     if (res.status === 0 && res.stdout) {
@@ -269,7 +269,7 @@ function handleSessionStart(core) {
         if (!hasTopLevelMarkdown(resolved)) missingRefs.push(entry)
       }
       if (missingRefs.length) {
-        output += `[WARN] Gói tư liệu tham khảo của story-setup bị thiếu hoặc trống: ${missingRefs.join(", ")}. Chạy lại /story-setup; nếu chạy lại vẫn báo dòng này, là gói skill bản thân chưa cài đủ, hãy cài lại oh-story-claudecode theo cách cài của bạn (npx skills add hoặc bảng marketplace) rồi triển khai.\n\n`
+        output += `[WARN] Gói tư liệu tham khảo của story-setup bị thiếu hoặc trống: ${missingRefs.join(", ")}. Chạy lại /story-setup; nếu chạy lại vẫn báo dòng này, là gói skill bản thân chưa cài đủ, hãy cài lại oh-story theo cách cài của bạn (npx skills add hoặc bảng marketplace) rồi triển khai.\n\n`
       }
     }
   } else {

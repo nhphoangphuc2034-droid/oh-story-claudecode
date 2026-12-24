@@ -1,7 +1,7 @@
 ---
 name: browser-cdp
 description: "Dùng skill này khi cần điều khiển trình duyệt Chrome qua CDP (Chrome DevTools Protocol) để tái sử dụng trạng thái đăng nhập sẵn có. Bao gồm: khởi động Chrome ở chế độ debug, mở URL, chờ trang tải, thực thi JavaScript, chụp snapshot và trích xuất auth token. Trigger phrases: browser automation, CDP, agent-browser, Chrome CDP, extract token from browser."
-metadata: {"openclaw":{"requires":{"bins":["agent-browser"]},"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
+metadata: {"openclaw":{"requires":{"bins":["agent-browser"]},"source":"https://github.com/zenstory-ai/oh-story"}}
 ---
 # Công cụ thao tác trình duyệt bằng Browser CDP
 

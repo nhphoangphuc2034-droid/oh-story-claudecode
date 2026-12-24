@@ -2,7 +2,7 @@
 name: story-cover
 version: 1.0.0
 description: "Thiết kế prompt và tạo bìa tiểu thuyết mạng. Xây dựng prompt bìa dựa trên tên sách, tên tác giả và đề tài; khi người dùng chỉ cần prompt thì không tạo ảnh, khi cần ảnh bìa thì gọi GPT-Image-2.6, còn Codex CLI ưu tiên dùng ImageGen tích hợp sẵn. Cách kích hoạt: /story-cover, giúp tôi làm một bìa, tạo ảnh bìa, prompt bìa, thiết kế bìa."
-metadata: {"openclaw":{"requires":{"env":["GPT_IMAGE_API_KEY"],"bins":["curl","jq","base64"]},"primaryEnv":"GPT_IMAGE_API_KEY","source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
+metadata: {"openclaw":{"requires":{"env":["GPT_IMAGE_API_KEY"],"bins":["curl","jq","base64"]},"primaryEnv":"GPT_IMAGE_API_KEY","source":"https://github.com/zenstory-ai/oh-story"}}
 ---
 # story-cover: Tạo bìa tiểu thuyết mạng
 

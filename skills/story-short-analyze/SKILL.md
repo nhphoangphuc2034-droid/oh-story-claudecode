@@ -2,7 +2,7 @@
 name: story-short-analyze
 version: 3.3.0
 description: "Phân tích tiểu thuyết mạng ngắn. Phân tích hạch truyện, nhịp điệu năm đoạn, điểm kẹt trả phí, cảm xúc sảng ngược, thanh toán kết thúc và ngữ cảm màn dọc của truyện ngắn thương mại như 番茄短故事, 知乎盐言, 七猫, 黑岩, 点众, cho ra báo cáo phân tích, nút cốt truyện và thủ pháp viết gồm bảng khám sức khỏe thực đo và lát cắt ngữ cảm. Cách kích hoạt: /story-short-analyze, /phân tích truyện ngắn, «phân tích truyện ngắn», «phân tích bài ngắn này», «phân tích truyện ngắn», «phân tích tinh tế truyện ngắn», «phân tích bài ngắn này»."
-metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
+metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 ---
 # story-short-analyze: Phân tích tiểu thuyết mạng ngắn
 

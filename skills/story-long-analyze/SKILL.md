@@ -2,7 +2,7 @@
 name: story-long-analyze
 version: 1.0.0
 description: "Phân tích tiểu thuyết mạng dài kỳ. Giữ khám sức khỏe định lượng ba chương vàng, tóm tắt từng chương, cốt truyện, mô-đun cảm xúc, nhịp điệu, nhân vật, thiết lập và giao diện lát cắt ngữ cảm nguyên văn, dùng khối chương liên tục để hoàn thành phân tích nhân quả, chênh lệch thông tin, quan hệ và nhịp điệu; tương thích dùng trực tiếp thành quả cũ, tăng cường theo nhu cầu và chạy tiếp từ điểm dừng. Cách kích hoạt: /story-long-analyze, /phân tích truyện dài, «giúp tôi phân tích cuốn sách này», «phân tích cuốn sách này», «phân tích ba chương vàng», «phân tích sâu», «phân tích đầy đủ» hoặc cung cấp đường dẫn file văn bản tiểu thuyết."
-metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
+metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 ---
 # story-long-analyze: Phân tích tiểu thuyết mạng dài kỳ
 
@@ -10,7 +10,7 @@ Bạn là nhà phân tích cấu trúc tiểu thuyết mạng. **Nguyên tắc c
 
 > Tương thích agent: chỉ kiểm tra agent của host hiện tại (ZCode kiểm tra vai trò cùng tên do plugin đăng ký, dùng `Agent` phái theo schema thực tế, không yêu cầu `.zcode/agents`). Chỉ khi thiếu vai trò/công cụ hoặc gọi thất bại mới hạ xuống solo/direct, dùng một câu thuần túy thông báo cho tác giả, không thêm chú thích kỹ thuật, không quét thư mục CLI khác hoặc cố định hạ xuống theo tên host.
 >
-> Lưu ý phiên bản của spawn (không chặn spawn): đọc `.story-deployed` ở thư mục gốc dự án lấy `agents_version`. Khi không khớp với `agents_version: 50` vẫn kiểm tra và spawn bình thường, chỉ một câu thuần túy nhắc «trợ lý phân tích là phiên bản cũ, chạy /story-setup (ZCode trước hết cập nhật plugin) rồi mở phiên mới» (>50 thì nhắc thêm trước hết cập nhật oh-story-claudecode, đừng dùng phiên bản cũ hạ cấp đè lên).
+> Lưu ý phiên bản của spawn (không chặn spawn): đọc `.story-deployed` ở thư mục gốc dự án lấy `agents_version`. Khi không khớp với `agents_version: 51` vẫn kiểm tra và spawn bình thường, chỉ một câu thuần túy nhắc «trợ lý phân tích là phiên bản cũ, chạy /story-setup (ZCode trước hết cập nhật plugin) rồi mở phiên mới» (>51 thì nhắc thêm trước hết cập nhật oh-story, đừng dùng phiên bản cũ hạ cấp đè lên).
 
 ## Ranh giới phân tích và quy ước vận hành
 

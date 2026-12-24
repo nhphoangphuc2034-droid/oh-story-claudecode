@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Tệp này là hướng dẫn phát triển riêng cho kho oh-story-claudecode, dành cho coding agent bảo trì bộ kỹ năng này. Nó không phải bản AGENTS.md được triển khai vào dự án viết của người dùng; AGENTS.md / CLAUDE.md của dự án người dùng do story-setup tạo theo `skills/story-setup/references/*/AGENTS.md.tmpl`, không liên quan tới tệp này.
+Tệp này là hướng dẫn phát triển riêng cho kho oh-story, dành cho coding agent bảo trì bộ kỹ năng này. Nó không phải bản AGENTS.md được triển khai vào dự án viết của người dùng; AGENTS.md / CLAUDE.md của dự án người dùng do story-setup tạo theo `skills/story-setup/references/*/AGENTS.md.tmpl`, không liên quan tới tệp này.
 
 ## Kho này là gì
 

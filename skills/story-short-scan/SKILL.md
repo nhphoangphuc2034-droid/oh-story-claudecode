@@ -2,7 +2,7 @@
 name: story-short-scan
 version: 1.1.0
 description: "Quét bảng truyện ngắn trên mạng. Phân tích dữ liệu truyện ngắn nóng trên các nền tảng 番茄短故事, 知乎盐言, 七猫, 黑岩, 点众, nắm bắt đề tài đang ở đầu gió. Cách kích hoạt: /story-short-scan, /quét bảng truyện ngắn, «truyện ngắn đang hot là gì», «xếp hạng truyện 知乎», «xếp hạng truyện ngắn 番茄短故事»."
-metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story-claudecode"}}
+metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 ---
 # story-short-scan: Quét bảng tiểu thuyết mạng ngắn
 

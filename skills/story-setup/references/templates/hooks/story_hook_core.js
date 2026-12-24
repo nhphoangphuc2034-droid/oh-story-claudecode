@@ -4,7 +4,7 @@ const fs = require("node:fs")
 const path = require("node:path")
 const { spawnSync } = require("node:child_process")
 
-const CURRENT_AGENTS_VERSION = 50
+const CURRENT_AGENTS_VERSION = 51
 
 function readSentinel(root) {
   const file = path.join(root, ".story-deployed")
@@ -43,7 +43,7 @@ function agentsVersionNotice(root, options = {}) {
     return `[WARN] story-setup agents_version=${version} thấp hơn v${CURRENT_AGENTS_VERSION}. Hãy chạy lại ${setupCmd} để làm mới hooks, agents và references (sau triển khai cần mở phiên mới).`
   }
   if (version > CURRENT_AGENTS_VERSION) {
-    return `[WARN] story-setup agents_version=${version} cao hơn v${CURRENT_AGENTS_VERSION} mà hook này hỗ trợ. Đừng hạ cấp ghi đè; hãy cập nhật oh-story-claudecode trước.`
+    return `[WARN] story-setup agents_version=${version} cao hơn v${CURRENT_AGENTS_VERSION} mà hook này hỗ trợ. Đừng hạ cấp ghi đè; hãy cập nhật oh-story trước.`
   }
   return ""
 }

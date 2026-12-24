@@ -21,20 +21,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zenstory-ai/oh-story-claudecode/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/zenstory-ai/oh-story-claudecode?style=flat-square&color=22D3EE&logo=github&logoColor=white&label=Stars"></a>
-  <a href="https://github.com/zenstory-ai/oh-story-claudecode/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/zenstory-ai/oh-story-claudecode?style=flat-square&color=081431&label=Release"></a>
+  <a href="https://github.com/zenstory-ai/oh-story/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/zenstory-ai/oh-story?style=flat-square&color=22D3EE&logo=github&logoColor=white&label=Stars"></a>
+  <a href="https://github.com/zenstory-ai/oh-story/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/zenstory-ai/oh-story?style=flat-square&color=081431&label=Release"></a>
   <img alt="Skills 14" src="https://img.shields.io/badge/Skills-14-081431?style=flat-square">
   <a href="./LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-1F6FEB?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="https://t.me/ohstoryclaudecode"><img alt="Nhóm giao lưu Telegram" src="https://img.shields.io/badge/Telegram%20%E4%BA%A4%E6%B5%81%E7%BE%A4-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
-  <a href="https://github.com/zenstory-ai/oh-story-claudecode/discussions"><img alt="GitHub Discussions" src="https://img.shields.io/badge/GitHub%20Discussions-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="https://github.com/zenstory-ai/oh-story/discussions"><img alt="GitHub Discussions" src="https://img.shields.io/badge/GitHub%20Discussions-181717?style=for-the-badge&logo=github&logoColor=white"></a>
 </p>
 
 ## Đây là gì
 
-Oh Story bao phủ toàn bộ quy trình tiểu thuyết mạng dài kỳ và ngắn kỳ: **quét bảng chọn đề tài → phân tích tác phẩm nổi bật → dựng cương viết chính văn → khử mùi AI → tạo ảnh bìa**. Nó được lắp vào coding Agent bạn đang dùng dưới dạng 14 skill, dùng trực tiếp mô hình của công cụ đó. Đây là bản dịch tiếng Việt từ kho zenstory-ai/oh-story-claudecode (MIT).
+Oh Story bao phủ toàn bộ quy trình tiểu thuyết mạng dài kỳ và ngắn kỳ: **quét bảng chọn đề tài → phân tích tác phẩm nổi bật → dựng cương viết chính văn → khử mùi AI → tạo ảnh bìa**. Nó được lắp vào coding Agent bạn đang dùng dưới dạng 14 skill, dùng trực tiếp mô hình của công cụ đó. Đây là bản dịch tiếng Việt từ kho zenstory-ai/oh-story (MIT).
 
 - **Dùng hệ thống tệp làm bộ nhớ** — bối cảnh, cương, chính văn, truy vết được lưu theo thư mục riêng, dữ liệu truy vết thống nhất ghi trong `追踪/_tracking-state.json`, tự động sinh thẻ trạng thái, danh sách manh mối, trạng thái nhân vật và hai đường thời gian “sự thật của tác giả / điều độc giả đã biết”; sau khi nén ngữ cảnh hoặc đổi phiên mới vẫn tiếp tục viết từ tệp được.
 - **7 vai trò chuyên trách và lớp bảo vệ đọc-ghi** — cương, chính văn, kiểm tra nhất quán, dựng nhân vật, tra cứu tư liệu, truy xuất bản thảo, trích xuất phân tích sách mỗi người một việc; tích hợp sẵn **62 gói đề tài năm đoạn** (38 dài kỳ + 24 ngắn kỳ) đọc theo phân đoạn dựng cương/viết chính văn, thành quả phân tích dài ngắn kỳ tự động mang vào dựng cương và viết chính văn; dài kỳ thiếu cương chi tiết (hỗ trợ cương một chương và cương theo khoảng chương) hoặc trạng thái truy vết bất thường thì trước tiên chặn lại, chương trước chưa vào sổ và các điều kiện mềm khác nhắc trước khi viết, viết xong tự động quét chương cụt nửa chừng, từ cương lọt vào chính văn và giọng AI thường gặp (chi tiết xem [Giải thích kiến trúc và cấu trúc thư mục](docs/architecture.md), [Danh mục kho kiến thức](docs/knowledge-base.md)).
@@ -48,7 +47,7 @@ Trước tiên **quét bảng** nắm bắt xu hướng đề tài, nhân vật 
 ## Cài đặt
 
 ```bash
-npx skills add zenstory-ai/oh-story-claudecode -y -g
+npx skills add zenstory-ai/oh-story -y -g
 ```
 
 `-g` cài toàn cục, mọi thư mục đều dùng được; bỏ `-g` chỉ cài vào thư mục hiện tại. **Khi cập nhật thì chạy lại đúng lệnh này là được.**
@@ -56,12 +55,12 @@ npx skills add zenstory-ai/oh-story-claudecode -y -g
 Cũng có thể trực tiếp nói một câu với coding Agent (các công cụ hỗ trợ nhập kho GitHub hoặc skill đều áp dụng, như WorkBuddy chẳng hạn, xem [thực hành mở sách mới](https://zhuanlan.zhihu.com/p/2087452622655592204) do cộng đồng viết):
 
 ```
-Cài đặt skill này https://github.com/zenstory-ai/oh-story-claudecode
+Cài đặt skill này https://github.com/zenstory-ai/oh-story
 ```
 
 Cài xong, ở gốc dự án viết chạy `/story-setup` (Codex dùng `$story-setup`) để triển khai hooks, subagent và tài liệu tham khảo mà công cụ hiện tại hỗ trợ, **rồi mở phiên mới**. Cũng có thể tìm trên [ClawHub](https://clawhub.ai/), phạm vi phát hành xem [Danh sách phát hành ClawHub](.clawhub/publish.json).
 
-> Khác biệt triển khai của từng coding Agent, hạn chế đã biết và tra lỗi cài đặt (Windows `ENOENT`, Antigravity `agy -p`, thư mục cũ sót lại, v.v.) xem **[Triển khai và tra lỗi cài đặt](docs/hosts.md)**. Nhật ký phiên bản xem [CHANGELOG.md](CHANGELOG.md) và [Releases](https://github.com/zenstory-ai/oh-story-claudecode/releases), dự án cũ cập nhật xem [Hướng dẫn nâng cấp](skills/story-setup/UPGRADING.md).
+> Khác biệt triển khai của từng coding Agent, hạn chế đã biết và tra lỗi cài đặt (Windows `ENOENT`, Antigravity `agy -p`, thư mục cũ sót lại, v.v.) xem **[Triển khai và tra lỗi cài đặt](docs/hosts.md)**. Nhật ký phiên bản xem [CHANGELOG.md](CHANGELOG.md) và [Releases](https://github.com/zenstory-ai/oh-story/releases), dự án cũ cập nhật xem [Hướng dẫn nâng cấp](skills/story-setup/UPGRADING.md).
 
 ## Xem hiệu quả thực tế
 
@@ -322,7 +321,7 @@ Oh Story là một phần của bộ công cụ sáng tác và chuyển thể c�
 
 | Dự án | Công dụng |
 | --- | --- |
-| [oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode) | Bộ kỹ năng viết tiểu thuyết mạng: quét bảng, phân tích văn, cương dài ngắn kỳ, viết dài ngắn kỳ, truy vết manh mối, khử mùi AI và tạo ảnh bìa (kho này) |
+| [oh-story](https://github.com/zenstory-ai/oh-story) | Bộ kỹ năng viết tiểu thuyết mạng: quét bảng, phân tích văn, cương dài ngắn kỳ, viết dài ngắn kỳ, truy vết manh mối, khử mùi AI và tạo ảnh bìa (kho này) |
 | [drama-skills](https://github.com/zenstory-ai/drama-skills) | Bộ kỹ năng chế tác phim ngắn AI và hoạt kịch: phân tích nguyên tác và đối chiếu, kịch bản, thiết lập hình ảnh, phân cảnh, sinh hình/sinh video gợi ý, xác nhận rồi sản xuất và cắt nối thành phim |
 | [novel-to-game](https://github.com/zenstory-ai/novel-to-game) | Bộ kỹ năng tiểu thuyết cải game: thông đọc sách mẫu, thiết kế lối chơi và mỹ thuật, xây dựng code và nghiệm thu mù chơi, hỗ trợ web, ảnh động tương tác và trò chơi nhỏ WeChat/Douyin/TapTap |
 | [video-recap-skills](https://github.com/zenstory-ai/video-recap-skills) | Bộ kỹ năng giải thích video AI: tự động cắt cảnh, xem hình viết lời giải, phối âm hòa âm tổng hợp phụ đề cứng thành phim, và có thể xuất bản nháp Jianying / CapCut |
