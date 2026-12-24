@@ -1,7 +1,7 @@
 # Localization inventory — phân loại tier toàn bộ file .md upstream
 
-Mốc upstream: `9faae63bcde3b071b28221a3a30023385b023b72` (SHA0 đóng băng ở S0 2026-12-21, = upstream/main tại thời điểm merge; mốc cũ `e8899cb6a552d985b551452fe7aa645cd70ebd54` trước S0).
-Phạm vi bảng: toàn bộ file `.md` upstream tại mốc trên, lọc bằng `git ls-tree -r -z` — tổng số hàng dữ liệu: 551 (541 tại mốc cũ + 10 file `.md` upstream thêm mới ở S0, không file nào bị xoá/đổi tên). `fork_path` bằng `upstream_path` vì chưa rename file nào (kể cả sau S0).
+Mốc upstream: `808b521c84823b7631ddad72049358ef2b0605ac` (SHA1 đóng băng ở S1 2026-12-24, = upstream/main tại thời điểm merge; các mốc cũ: SHA0 `9faae63bcde3b071b28221a3a30023385b023b72` đóng băng ở S0 2026-12-21 và `e8899cb6a552d985b551452fe7aa645cd70ebd54` trước S0).
+Phạm vi bảng: toàn bộ file `.md` upstream tại mốc trên, lọc bằng `git ls-tree -r -z` — tổng số hàng dữ liệu: 551 (giữ nguyên từ S0: 541 tại mốc trước S0 + 10 file `.md` upstream thêm mới ở S0; khoảng S0→S1 là 0 A/D/R nên vẫn 551 hàng). `fork_path` bằng `upstream_path` vì chưa rename file nào (kể cả sau S1).
 
 Quy tắc tier: `runtime` là mặc định cho file .md thuộc tập quét của `scripts/check-vi-cjk.py` (gồm cả 8 file `skills/story-setup/references/deploy-*.md` — deploy-opencode.md và 7 file deploy cho các host khác đều nằm trong tier runtime/tập quét vì không thuộc 6 thư mục host bị loại trừ); `historical-CHANGELOG` cho CHANGELOG.md; `historical-demo` cho demo/**; `historical-notes` cho .agents/notes/**; `kept-EN` cho *_EN.md ngoài demo; `excluded-host` chỉ cho 6 thư mục skills/story-setup/references/{codex,generic,openclaw,reasonix,zcode,antigravity}/ và ngoại lệ .clawhub/README.md (không có tier trong spec, 0 Hán, giữ nguyên kept-original).
 
