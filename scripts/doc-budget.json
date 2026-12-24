@@ -1006,21 +1006,21 @@
           "files": [
             "skills/story-short-write/references/genre-styles/总裁豪门.md"
           ],
-          "budget": 13550
+          "budget": 13750
         },
         {
           "label": "悬疑",
           "files": [
             "skills/story-short-write/references/genre-styles/悬疑.md"
           ],
-          "budget": 13800
+          "budget": 14200
         },
         {
           "label": "末世重生求生",
           "files": [
             "skills/story-short-write/references/genre-styles/末世重生求生.md"
           ],
-          "budget": 13600
+          "budget": 13900
         },
         {
           "label": "校园青春暗恋",
@@ -1041,21 +1041,21 @@
           "files": [
             "skills/story-short-write/references/genre-styles/男频历史架空.md"
           ],
-          "budget": 13650
+          "budget": 13900
         },
         {
           "label": "男频玄幻高武",
           "files": [
             "skills/story-short-write/references/genre-styles/男频玄幻高武.md"
           ],
-          "budget": 13600
+          "budget": 13750
         },
         {
           "label": "男频都市反杀",
           "files": [
             "skills/story-short-write/references/genre-styles/男频都市反杀.md"
           ],
-          "budget": 13500
+          "budget": 13650
         },
         {
           "label": "男频重生校园",
@@ -1122,7 +1122,7 @@
         }
       ],
       "stacking": {
-        "budget": 16100,
+        "budget": 16550,
         "slots": [
           [
             "世情打脸",
